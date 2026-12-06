@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ArrowRight, Check, Clock, FileText, Globe, MessageSquare } from "lucide-react";
@@ -6,7 +7,6 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
-import { SpoolPlaceholder } from "@/components/ui/spool-placeholder";
 import { POPULAR_SPOOL_LENGTHS_KM, SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
 import { getPublicSettings } from "@/lib/settings/public";
 import { JsonLd, organizationLd } from "@/lib/seo/json-ld";
@@ -72,9 +72,20 @@ export default async function HomePage() {
               </Button>
             </div>
           </div>
-          <div className="mx-auto hidden w-full max-w-sm lg:block">
-            <SpoolPlaceholder className="text-graphite-700" />
-          </div>
+          <Link
+            href={{ pathname: "/product/[slug]", params: { slug: "spool-case-tmfiber" } }}
+            className="group mx-auto block w-full max-w-sm overflow-hidden rounded border border-graphite-700 hover:border-olive-500"
+          >
+            <Image
+              src="/home/spool-cases.jpg"
+              alt={t("hero.imageAlt")}
+              width={896}
+              height={1172}
+              priority
+              sizes="(min-width: 1024px) 24rem, 100vw"
+              className="h-auto w-full"
+            />
+          </Link>
         </Container>
       </section>
 
