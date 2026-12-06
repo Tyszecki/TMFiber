@@ -1,6 +1,6 @@
 import "server-only";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { parsePublicSettings, type PublicSettings } from "@/lib/settings/schema";
+import { createAdminClient, isAdminConfigured } from "@/lib/supabase/admin";
+import { DEFAULT_PUBLIC_SETTINGS, parsePublicSettings, type PublicSettings } from "@/lib/settings/schema";
 import type { BankAccount } from "@/lib/email/order-emails";
 
 export type PrivateSettings = {
@@ -20,6 +20,13 @@ const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => ty
 
 /** All settings (public + private), uncached – for checkout, webhooks and the admin panel. */
 export async function loadAllSettings(): Promise<{ public: PublicSettings; private: PrivateSettings }> {
+  // No database configured (e.g. a build without secrets): defaults = sales off, shop not ready.
+  if (!isAdminConfigured()) {
+    return {
+      public: DEFAULT_PUBLIC_SETTINGS,
+      private: { bankAccounts: { PLN: null, EUR: null }, notificationEmails: { orders: [], verification: [], rfq: [], withdrawals: [] } },
+    };
+  }
   const supabase = createAdminClient();
   const { data, error } = await supabase.from("settings").select("key, value, is_public");
   if (error) throw new Error(`Failed to load settings: ${error.message}`);

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { ActionForm, inputCls, textareaCls } from "@/components/admin/action-form";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
 import { saveSettingAction } from "@/lib/admin/actions/settings";
@@ -18,6 +19,7 @@ function Field({ name, label, value, type = "text" }: { name: string; label: str
 const major = (v: number | null | undefined) => (v == null ? "" : (v / 100).toFixed(2));
 
 export default async function AdminSettings() {
+  await connection(); // admin data is read at request time only (never during the build)
   const [t, { public: s, private: p }] = await Promise.all([adminT(), loadAllSettings()]);
   const form = (key: string, title: string, children: React.ReactNode, hint?: string) => (
     <Card title={title}>

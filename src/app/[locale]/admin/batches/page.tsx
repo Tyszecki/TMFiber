@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getFormatter } from "next-intl/server";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { unbatchedPaidItems } from "@/lib/admin/queries.server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export default async function AdminBatches() {
+  await connection(); // admin data is read at request time only (never during the build)
   const [t, format, orders, { data: batches }] = await Promise.all([
     adminT(),
     getFormatter(),

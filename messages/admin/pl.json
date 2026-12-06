@@ -92,6 +92,7 @@
       "salesChange": "Zmień w ustawieniach"
     },
     "goLive": {
+      "database": "Brak połączenia z bazą danych (zmienne Supabase)",
       "legal_docs_approved": "Dokumenty prawne nie są zatwierdzone (Ustawienia → Dokumenty prawne)",
       "company_details": "Brak pełnych danych firmy (nazwa, adres, NIP, e-mail)",
       "shipping_rates": "Brak stawek wysyłki lub są oznaczone jako testowe",

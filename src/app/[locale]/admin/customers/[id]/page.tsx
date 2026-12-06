@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getFormatter } from "next-intl/server";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
@@ -8,6 +9,7 @@ import { toMajor } from "@/lib/pricing/money";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export default async function AdminCustomer({ params }: PageProps<"/[locale]/admin/customers/[id]">) {
+  await connection(); // admin data is read at request time only (never during the build)
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = createAdminClient();

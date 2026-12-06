@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
@@ -14,9 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function CheckoutContent({ searchParams }: { searchParams: PageProps<"/[locale]/checkout">["searchParams"] }) {
-  const [params, settings, blocked] = await Promise.all([searchParams, getPublicSettings(), isCheckoutBlocked()]);
-
-  if (blocked) return <SalesSoon />;
+  // Request time only: never touches the database during the build.
+  await connection();
+  if (await isCheckoutBlocked()) return <SalesSoon />;
+  const [params, settings] = await Promise.all([searchParams, getPublicSettings()]);
 
   const product = typeof params.product === "string" ? params.product : null;
   const qty = Number(typeof params.qty === "string" ? params.qty : 1);

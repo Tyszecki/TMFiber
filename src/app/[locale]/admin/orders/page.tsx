@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getFormatter } from "next-intl/server";
 import { AdminPageTitle } from "@/components/admin/admin-shell";
 import { OrderStatusBadge } from "@/components/account/status-badge";
@@ -10,6 +11,7 @@ import { Constants, type Enums } from "@/lib/supabase/database.types";
 const selectCls = "h-10 rounded border border-graphite-700 bg-graphite-950 px-3 text-sm";
 
 export default async function AdminOrders({ searchParams }: PageProps<"/[locale]/admin/orders">) {
+  await connection(); // admin data is read at request time only (never during the build)
   const params = await searchParams;
   const status = Constants.public.Enums.order_status.find((s) => s === params.status) as Enums<"order_status"> | undefined;
   const country = typeof params.country === "string" && /^[A-Z]{2}$/.test(params.country) ? params.country : undefined;

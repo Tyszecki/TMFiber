@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ActionForm, inputCls, textareaCls } from "@/components/admin/action-form";
@@ -34,6 +35,7 @@ function Address({ a }: { a: Addr }) {
 }
 
 export default async function AdminOrder({ params }: PageProps<"/[locale]/admin/orders/[id]">) {
+  await connection(); // admin data is read at request time only (never during the build)
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = createAdminClient();

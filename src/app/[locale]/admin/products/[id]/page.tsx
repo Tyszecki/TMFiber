@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ActionForm, inputCls, textareaCls } from "@/components/admin/action-form";
@@ -24,6 +25,7 @@ function NumField({ name, label, value, step = "any" }: { name: string; label: s
 }
 
 export default async function AdminProduct({ params }: PageProps<"/[locale]/admin/products/[id]">) {
+  await connection(); // admin data is read at request time only (never during the build)
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { data: p } = await createAdminClient()

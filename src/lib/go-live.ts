@@ -1,6 +1,7 @@
 import type { PublicSettings } from "@/lib/settings/schema";
 
 export type GoLiveCheck =
+  | "database"
   | "legal_docs_approved"
   | "company_details"
   | "shipping_rates"

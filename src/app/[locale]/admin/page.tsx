@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getFormatter } from "next-intl/server";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +10,7 @@ import { toMajor } from "@/lib/pricing/money";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export default async function AdminDashboard() {
+  await connection(); // admin data is read at request time only (never during the build)
   const supabase = createAdminClient();
   const [t, format, paid, held, rfq, withdrawals, toOrder, missing, settings] = await Promise.all([
     adminT(),

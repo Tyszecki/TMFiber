@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getFormatter } from "next-intl/server";
 import { ActionForm, inputCls, textareaCls } from "@/components/admin/action-form";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
@@ -7,6 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { Constants } from "@/lib/supabase/database.types";
 
 export default async function AdminRfq() {
+  await connection(); // admin data is read at request time only (never during the build)
   const [t, format, { data }] = await Promise.all([
     adminT(),
     getFormatter(),
