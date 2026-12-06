@@ -6,7 +6,9 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 ## Marka i firma
 - [x] Nazwa marki: TMfiber
 - [ ] Domena sklepu – zmienna `NEXT_PUBLIC_SITE_URL`
-- [ ] Pełna nazwa firmy, adres, NIP, e-mail i telefon kontaktowy
+- [x] Nazwa firmy: TMfiber
+- [x] Telefony: +48 691 109 100, +48 514 259 564
+- [ ] Adres firmy, NIP, e-mail kontaktowy (oraz pełna nazwa rejestrowa, jeśli inna niż TMfiber)
 - [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
 - [ ] Adres do zwrotów towaru (odstąpienie od umowy)
 - [ ] Importer / osoba odpowiedzialna w UE (dane do bloku GPSR na karcie produktu)

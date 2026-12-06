@@ -1,6 +1,6 @@
 /**
  * Company details shown in the footer and documents.
- * Stage 1: static placeholders. From stage 2 on these come from `settings.company`.
+ * Known values are filled in; the rest are placeholders. From stage 2 on these come from `settings.company`.
  * TODO(owner): fill in – see docs/TODO-wlasciciel.md.
  */
 export type CompanyInfo = {
@@ -12,9 +12,9 @@ export type CompanyInfo = {
 };
 
 export const PLACEHOLDER_COMPANY: CompanyInfo = {
-  legalName: null,
+  legalName: "TMfiber",
   addressLine: null,
   vatId: null,
   email: null,
-  phone: null,
+  phone: "+48 691 109 100, +48 514 259 564",
 };
