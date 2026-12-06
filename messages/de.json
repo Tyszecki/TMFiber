@@ -320,6 +320,17 @@
       "intro": "vielen Dank für Ihre Großhandelsanfrage. Wir bestätigen den Eingang.",
       "next": "Das Angebot mit Lieferzeit senden wir Ihnen nach Prüfung der Anfrage.",
       "items": "Produkte"
+    },
+    "status": {
+      "subject": "Bestellung {number} – {status}",
+      "intro": "der Status Ihrer Bestellung {number} hat sich geändert: {status}.",
+      "shipped": "Ihr Paket wurde versendet. Die Sendungsdaten finden Sie unten.",
+      "delivered": "Ihr Paket wurde zugestellt. Vielen Dank für Ihren Einkauf.",
+      "cancelled": "Die Bestellung wurde storniert. Bei Fragen kontaktieren Sie uns bitte.",
+      "carrier": "Versanddienstleister",
+      "trackingNumber": "Sendungsnummer",
+      "trackingLink": "Sendungsverfolgung",
+      "accountHint": "Die Bestelldetails finden Sie in Ihrem Kundenkonto."
     }
   },
   "Proforma": {

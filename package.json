@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "db:types": "node scripts/gen-db-types.mjs",
     "db:types:remote": "supabase gen types typescript --linked --schema public > src/lib/supabase/database.types.ts",
-    "db:seed:generate": "node scripts/generate-seed.mjs"
+    "db:seed:generate": "node scripts/generate-seed.mjs",
+    "make-admin": "node --env-file=.env.local scripts/make-admin.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

@@ -134,6 +134,19 @@ export const routing = defineRouting({
     },
     "/cookies": "/cookies",
     "/styleguide": "/styleguide",
+    // Admin panel: Polish only, same path in every locale.
+    "/admin": "/admin",
+    "/admin/orders": "/admin/orders",
+    "/admin/orders/[id]": "/admin/orders/[id]",
+    "/admin/batches": "/admin/batches",
+    "/admin/batches/[id]": "/admin/batches/[id]",
+    "/admin/products": "/admin/products",
+    "/admin/products/[id]": "/admin/products/[id]",
+    "/admin/rfq": "/admin/rfq",
+    "/admin/withdrawals": "/admin/withdrawals",
+    "/admin/customers": "/admin/customers",
+    "/admin/customers/[id]": "/admin/customers/[id]",
+    "/admin/settings": "/admin/settings",
   },
 });
 

@@ -320,6 +320,17 @@
       "intro": "grazie per la richiesta all’ingrosso. Ne confermiamo la ricezione.",
       "next": "Invieremo un’offerta con i tempi di evasione dopo l’analisi della richiesta.",
       "items": "Prodotti"
+    },
+    "status": {
+      "subject": "Ordine {number} – {status}",
+      "intro": "lo stato del vostro ordine {number} è cambiato in: {status}.",
+      "shipped": "Il pacco è stato spedito. I dati di tracciamento sono riportati di seguito.",
+      "delivered": "Il pacco è stato consegnato. Grazie per l’acquisto.",
+      "cancelled": "L’ordine è stato annullato. Per domande contattateci.",
+      "carrier": "Corriere",
+      "trackingNumber": "Numero di spedizione",
+      "trackingLink": "Traccia il pacco",
+      "accountHint": "I dettagli dell’ordine sono disponibili nell’account cliente."
     }
   },
   "Proforma": {

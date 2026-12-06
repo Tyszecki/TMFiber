@@ -320,6 +320,17 @@
       "intro": "thank you for your wholesale enquiry. We confirm that we have received it.",
       "next": "We will send a quote with the lead time after reviewing your enquiry.",
       "items": "Products"
+    },
+    "status": {
+      "subject": "Order {number} – {status}",
+      "intro": "the status of your order {number} has changed to: {status}.",
+      "shipped": "Your parcel has been dispatched. Tracking details are below.",
+      "delivered": "Your parcel has been delivered. Thank you for your order.",
+      "cancelled": "The order has been cancelled. If you have any questions, please contact us.",
+      "carrier": "Carrier",
+      "trackingNumber": "Tracking number",
+      "trackingLink": "Track parcel",
+      "accountHint": "Order details are available in your customer account."
     }
   },
   "Proforma": {

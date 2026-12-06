@@ -320,6 +320,17 @@
       "intro": "kiitos tukkutarjouspyynnöstä. Vahvistamme, että olemme vastaanottaneet sen.",
       "next": "Lähetämme tarjouksen ja toimitusajan, kun olemme käsitelleet pyynnön.",
       "items": "Tuotteet"
+    },
+    "status": {
+      "subject": "Tilaus {number} – {status}",
+      "intro": "tilauksesi {number} tila on muuttunut: {status}.",
+      "shipped": "Paketti on lähetetty. Seurantatiedot ovat alla.",
+      "delivered": "Paketti on toimitettu. Kiitos tilauksesta.",
+      "cancelled": "Tilaus on peruttu. Ota tarvittaessa yhteyttä.",
+      "carrier": "Kuljetusyhtiö",
+      "trackingNumber": "Seurantanumero",
+      "trackingLink": "Seuraa pakettia",
+      "accountHint": "Tilauksen tiedot löytyvät asiakastililtä."
     }
   },
   "Proforma": {

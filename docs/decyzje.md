@@ -79,3 +79,11 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   edytować bez programisty. Generator szkieletów nie nadpisuje istniejących plików.
 - 2026-12-06 – **Nagłówki bezpieczeństwa**: CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy.
   CSP dopuszcza skrypty inline (wymagane przez Next.js przy stronach statycznych).
+- 2026-12-06 – **Panel administratora po polsku** pod adresem `/pl/admin` (osobny układ bez nagłówka sklepu).
+  Osoby bez uprawnień widzą zwykłą stronę „nie znaleziono” – panel nie zdradza, że istnieje.
+- 2026-12-06 – **Zdjęcia i dokumenty produktów** są wysyłane z przeglądarki prosto do Supabase Storage (uprawnienia admina),
+  bo Vercel ogranicza rozmiar żądań do ok. 4,5 MB.
+- 2026-12-06 – **Ceny w panelu**: zapis nie zmienia historii cen, jeśli cena się nie zmieniła (ważne dla „najniższej ceny z 30 dni”).
+- 2026-12-06 – **Zamówienie u dostawcy (CSV/PDF)** po angielsku – dostawca jest za granicą. CSV z separatorem „;” i BOM (otwiera się poprawnie w Excelu).
+- 2026-12-06 – **Specyfikacja produktu**: nazwy parametrów po polsku i angielsku (inne języki opcjonalne – w razie braku
+  pokazywana jest wersja angielska), wartość wspólna dla wszystkich języków.

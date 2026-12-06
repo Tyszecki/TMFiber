@@ -70,7 +70,8 @@ Pliki bazy:
    Bez tego linki z e-maili (potwierdzenie konta, logowanie linkiem, reset hasła) nie zadziałają.
 2. Wbudowana poczta Supabase wysyła e-maile tylko do członków zespołu projektu i ma niski limit – do testów wystarczy,
    na produkcję ustaw własny serwer SMTP przez Resend (sekcja „E-maile”).
-3. Pierwszy administrator: `npm run make-admin -- email@domena` (etap 5).
+3. Pierwszy administrator: załóż konto w sklepie, potwierdź e-mail, potem `npm run make-admin -- email@domena`.
+   Panel: `/pl/admin`. Obsługa panelu krok po kroku: `docs/admin.md`.
 
 ## Płatności (Stripe) – tryb testowy
 

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
 
+/** Fallback 404 outside the storefront layout (e.g. the admin area for non-admins). */
 export default async function NotFound() {
   const t = await getTranslations("NotFound");
   const tCommon = await getTranslations("Common");

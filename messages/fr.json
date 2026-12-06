@@ -320,6 +320,17 @@
       "intro": "merci pour votre demande de devis. Nous en confirmons la réception.",
       "next": "Nous vous enverrons un devis avec le délai d’exécution après analyse de la demande.",
       "items": "Produits"
+    },
+    "status": {
+      "subject": "Commande {number} – {status}",
+      "intro": "le statut de votre commande {number} est désormais : {status}.",
+      "shipped": "Votre colis a été expédié. Les informations de suivi figurent ci-dessous.",
+      "delivered": "Votre colis a été livré. Merci pour votre commande.",
+      "cancelled": "La commande a été annulée. Pour toute question, contactez-nous.",
+      "carrier": "Transporteur",
+      "trackingNumber": "Numéro de suivi",
+      "trackingLink": "Suivre le colis",
+      "accountHint": "Les détails de la commande sont disponibles dans votre compte client."
     }
   },
   "Proforma": {

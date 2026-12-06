@@ -320,6 +320,17 @@
       "intro": "tak for din engrosforespørgsel. Vi bekræfter, at vi har modtaget den.",
       "next": "Vi sender et tilbud med leveringstid, når vi har gennemgået forespørgslen.",
       "items": "Produkter"
+    },
+    "status": {
+      "subject": "Ordre {number} – {status}",
+      "intro": "status for din ordre {number} er ændret til: {status}.",
+      "shipped": "Pakken er afsendt. Sporingsoplysningerne står nedenfor.",
+      "delivered": "Pakken er leveret. Tak for din ordre.",
+      "cancelled": "Ordren er annulleret. Kontakt os, hvis du har spørgsmål.",
+      "carrier": "Transportør",
+      "trackingNumber": "Sporingsnummer",
+      "trackingLink": "Spor pakken",
+      "accountHint": "Ordredetaljerne findes på din kundekonto."
     }
   },
   "Proforma": {

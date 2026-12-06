@@ -6,8 +6,6 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { BRAND_NAME, SITE_URL } from "@/lib/brand";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
 import "../globals.css";
 
 const oswald = Oswald({
@@ -58,13 +56,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider>
-          <Header />
-          <main id="content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </NextIntlClientProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (
           // Cookie-less statistics (no consent banner needed), only when configured.
           <Script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js" />

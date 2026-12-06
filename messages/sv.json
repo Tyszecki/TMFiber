@@ -320,6 +320,17 @@
       "intro": "tack för din grossistförfrågan. Vi bekräftar att vi har tagit emot den.",
       "next": "Vi skickar en offert med leveranstid när vi har gått igenom förfrågan.",
       "items": "Produkter"
+    },
+    "status": {
+      "subject": "Order {number} – {status}",
+      "intro": "statusen för din order {number} har ändrats till: {status}.",
+      "shipped": "Paketet har skickats. Spårningsuppgifterna finns nedan.",
+      "delivered": "Paketet har levererats. Tack för din beställning.",
+      "cancelled": "Ordern har avbrutits. Kontakta oss om du har frågor.",
+      "carrier": "Transportör",
+      "trackingNumber": "Spårningsnummer",
+      "trackingLink": "Spåra paketet",
+      "accountHint": "Orderdetaljerna finns på ditt kundkonto."
     }
   },
   "Proforma": {

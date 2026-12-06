@@ -320,6 +320,17 @@
       "intro": "dziękujemy za zapytanie hurtowe. Potwierdzamy jego otrzymanie.",
       "next": "Odpowiedź z wyceną i terminem realizacji prześlemy po analizie zapytania.",
       "items": "Produkty"
+    },
+    "status": {
+      "subject": "Zamówienie {number} – {status}",
+      "intro": "status Państwa zamówienia {number} zmienił się na: {status}.",
+      "shipped": "Przesyłka została nadana. Dane do śledzenia znajdują się poniżej.",
+      "delivered": "Przesyłka została doręczona. Dziękujemy za zakupy.",
+      "cancelled": "Zamówienie zostało anulowane. W razie pytań prosimy o kontakt.",
+      "carrier": "Przewoźnik",
+      "trackingNumber": "Numer przesyłki",
+      "trackingLink": "Śledzenie przesyłki",
+      "accountHint": "Szczegóły zamówienia są dostępne na koncie klienta."
     }
   },
   "Proforma": {
