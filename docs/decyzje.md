@@ -124,3 +124,4 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   obudowy Spool Case „Made in Poland”. Kraju pochodzenia podzespołów nie podajemy.
 - 2026-12-07 – **Sekcja „Dla firm”** na stronie głównej nie wspomina już o rabatach ilościowych (na razie ich nie ma).
 - 2026-12-07 – **Nazwa marki: TMFiber** (wcześniej „TMfiber”). Zmienione w kodzie, tekstach, dokumentach i danych firmy w bazie (migracja `20261207110000_brand_tmfiber.sql`). Bez zmian: oryginalna specyfikacja `PROMPT_SKLEP.md` i adresy/identyfikatory pisane małymi literami (np. `spool-case-tmfiber`).
+- 2026-12-07 – **Logo TMFiber** (z `TMFiber_LOGO.jpg` właściciela): nagłówek – wersja bez podpisu „Precision Fiber Solutions” (w małym rozmiarze nieczytelny), stopka, e-maile, obrazek do udostępniania i proforma – pełne logo; ikona strony – dron z symbolem nieskończoności. Tło logo usunięte (przezroczysty PNG w `public/brand/`), na proformie logo na ciemnym tle.

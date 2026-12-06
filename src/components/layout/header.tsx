@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
@@ -18,12 +19,8 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-graphite-700 bg-graphite-900">
       <Container className="flex h-16 items-center gap-4">
-        <Link
-          href="/"
-          className="font-display text-xl font-semibold tracking-[0.04em] text-bone-100"
-          aria-label={t("homeLink", { brand: BRAND_NAME })}
-        >
-          {BRAND_NAME}
+        <Link href="/" className="shrink-0" aria-label={t("homeLink", { brand: BRAND_NAME })}>
+          <Image src="/brand/tmfiber-logo-compact.png" alt={BRAND_NAME} width={1030} height={382} priority className="h-12 w-auto" />
         </Link>
 
         <nav aria-label={tNav("mainLabel")} className="ml-8 hidden lg:block">

@@ -1,4 +1,4 @@
-import { Body, Container, Head, Hr, Html, Link, Preview, Section, Text } from "react-email";
+import { Body, Container, Head, Hr, Html, Img, Link, Preview, Section, Text } from "react-email";
 import type { ReactNode } from "react";
 import type { CompanyFooterData, EmailLinks } from "./types";
 
@@ -31,9 +31,10 @@ export function EmailLayout(props: {
       <Preview>{props.preview}</Preview>
       <Body style={{ backgroundColor: colors.paper, margin: 0, padding: "24px 0", fontFamily: font }}>
         <Container style={{ maxWidth: 600, backgroundColor: colors.white, border: `1px solid ${colors.border}`, borderRadius: 4 }}>
-          <Section style={{ padding: "20px 28px", borderBottom: `1px solid ${colors.border}` }}>
-            <Link href={props.links.site} style={{ color: colors.ink, fontSize: 20, fontWeight: 600, letterSpacing: "0.04em", textDecoration: "none" }}>
-              {props.brand}
+          <Section style={{ padding: "16px 28px", backgroundColor: colors.ink, borderRadius: "4px 4px 0 0" }}>
+            <Link href={props.links.site} style={{ color: colors.white, fontSize: 20, fontWeight: 600, letterSpacing: "0.04em", textDecoration: "none" }}>
+              {/* Absolute URL: e-mail clients load images from the public site. */}
+              <Img src={new URL("/brand/tmfiber-logo.png", props.links.site).toString()} alt={props.brand} width={180} height={67} style={{ display: "block" }} />
             </Link>
           </Section>
           <Section style={{ padding: "8px 28px 20px", color: colors.ink, fontSize: 15, lineHeight: "1.6" }}>{props.children}</Section>

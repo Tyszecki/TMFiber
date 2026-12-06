@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   // Files read from disk at runtime: PDF fonts and legal documents.
-  outputFileTracingIncludes: { "/**": ["./src/lib/pdf/fonts/*.woff", "./content/legal/**/*.md"] },
+  outputFileTracingIncludes: { "/**": ["./src/lib/pdf/fonts/*.woff", "./src/lib/pdf/assets/*.png", "./public/brand/*.png", "./content/legal/**/*.md"] },
   turbopack: {
     rules: {
       "*.css": {

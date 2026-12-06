@@ -1,6 +1,7 @@
 import "server-only";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { Document, Font, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Font, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { AppLocale } from "@/i18n/routing";
 import type { CompanySettings } from "@/lib/settings/schema";
 import type { BankAccount, OrderWithItems } from "@/lib/email/order-emails";
@@ -8,6 +9,10 @@ import { proformaTranslator } from "@/lib/email/translator";
 
 // IBM Plex Sans (OFL) with Latin Extended and Cyrillic – vendored in src/lib/pdf/fonts.
 const fontDir = path.join(process.cwd(), "src", "lib", "pdf", "fonts");
+/** Brand logo (opaque, dark background) – cut from the owner's TMFiber_LOGO.jpg. */
+const LOGO_PATH = path.join(process.cwd(), "src", "lib", "pdf", "assets", "tmfiber-logo.png");
+let logo: { data: Buffer; format: "png" } | null = null;
+const brandLogo = () => (logo ??= { data: readFileSync(LOGO_PATH), format: "png" });
 let fontsRegistered = false;
 function registerFonts() {
   if (fontsRegistered) return;
@@ -25,8 +30,8 @@ function registerFonts() {
 const s = StyleSheet.create({
   page: { fontFamily: "Plex", fontSize: 9, color: "#1E2224", padding: 36, lineHeight: 1.4 },
   header: { flexDirection: "row", justifyContent: "space-between", marginBottom: 18 },
-  brand: { fontSize: 16, fontWeight: 600 },
-  title: { fontSize: 14, fontWeight: 600, textAlign: "right" },
+  logo: { width: 150, height: 60, borderRadius: 3 },
+  title: { fontSize: 14, fontWeight: 600, textAlign: "right", lineHeight: 1.3, marginBottom: 4 },
   meta: { textAlign: "right", color: "#4A5054" },
   parties: { flexDirection: "row", gap: 24, marginBottom: 16 },
   party: { flex: 1, borderWidth: 1, borderColor: "#D9D4C7", borderRadius: 3, padding: 8 },
@@ -75,7 +80,8 @@ export async function renderProformaPdf({ order, company, bankAccount }: Proform
     <Document title={`${t("title")} ${proformaNumber(order.number)}`} author={company.legal_name ?? company.brand_name}>
       <Page size="A4" style={s.page}>
         <View style={s.header}>
-          <Text style={s.brand}>{company.brand_name}</Text>
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
+          <Image src={brandLogo()} style={s.logo} />
           <View>
             <Text style={s.title}>{t("title")}</Text>
             <Text style={s.meta}>

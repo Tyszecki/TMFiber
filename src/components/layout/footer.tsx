@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { cacheLife } from "next/cache";
 import { Link } from "@/i18n/navigation";
@@ -53,7 +54,7 @@ export async function Footer() {
           <h2 id="footer-company" className="tech-label mb-4">
             {t("companyHeading")}
           </h2>
-          <p className="mb-3 font-display text-lg tracking-[0.04em]">{BRAND_NAME}</p>
+          <Image src="/brand/tmfiber-logo.png" alt={BRAND_NAME} width={1030} height={382} className="mb-4 h-16 w-auto" />
           <dl className="space-y-1 text-bone-300">
             {companyRows.map((row) => (
               <div key={row.label}>
