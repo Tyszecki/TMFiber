@@ -63,7 +63,9 @@ export async function Footer() {
               {company.phones.length ? (
                 company.phones.map((phone) => (
                   <dd key={phone}>
-                    <a href={`tel:${phone.replace(/s/g, "")}`} className="whitespace-nowrap font-mono text-bone-100 hover:text-sand-400">
+                    <a href={`tel:${phone.replace(/\s/g, "")}`}
+                      className="font-mono whitespace-nowrap text-bone-100 hover:text-sand-400"
+                    >
                       {phone}
                     </a>
                   </dd>
