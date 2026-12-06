@@ -59,7 +59,8 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Stripe: włączenie BLIK i Przelewy24 w panelu (Settings → Payments → Payment methods)
 - [ ] Resend (e-maile) i weryfikacja domeny – etap 3
 - [ ] Fakturownia (faktury, KSeF) – etap 3
-- [ ] Vercel (hosting, plan Pro) – etap 7
+- [ ] Vercel (hosting, plan Pro) – etap 7; kroki w README, sekcja „Wdrożenie na Vercel”, lista startowa: `docs/go-live.md`
+- [ ] Projekt **produkcyjny** Supabase (osobny od testowego) – przed startem
 
 ## Etap 6 – SEO i wydajność
 - [ ] Przy wdrożeniu ustawić `NEXT_PUBLIC_SITE_URL` na docelowy adres sklepu (np. `https://tmfiber.pl`) – od tego zależą

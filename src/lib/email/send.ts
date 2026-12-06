@@ -1,5 +1,8 @@
 import "server-only";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { Resend } from "resend";
+import { E2E_OUTBOX_DIR, isE2EMode } from "@/lib/testing/e2e-mode";
 
 export type EmailAttachment = { filename: string; content: Buffer };
 
@@ -27,6 +30,14 @@ export function isEmailConfigured() {
  * e-mail is not sent; only its recipient and subject are logged (never its content).
  */
 export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult> {
+  if (isE2EMode()) {
+    // Test mode: keep the message locally so end-to-end tests can assert on it.
+    await mkdir(E2E_OUTBOX_DIR, { recursive: true });
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const entry = { to: input.to, subject: input.subject, text: input.text ?? "", attachments: (input.attachments ?? []).map((a) => a.filename) };
+    await writeFile(join(E2E_OUTBOX_DIR, `${id}.json`), JSON.stringify(entry));
+    return { ok: true, id };
+  }
   if (!isEmailConfigured()) {
     console.info(`[email] RESEND_API_KEY not set – skipped "${input.subject}"`);
     return { ok: true, id: null, skipped: true };

@@ -117,6 +117,46 @@ Domyślnie wyłączone (`INVOICING_ENABLED=false`). Po włączeniu sklep po opł
 3. Sposób wystawiania faktur (WDT dla firm z UE, eksport, OSS) jest opisany w `src/lib/invoices/fakturownia.ts` –
    **do sprawdzenia z księgową przed startem**.
 
+## Testy automatyczne (end-to-end)
+
+`npm run test:e2e` buduje sklep, uruchamia go na porcie 3200 w **trybie testowym** i przechodzi w przeglądarce:
+zakup konsumenta w Polsce, zakup firmy z UE (odwrotne obciążenie), wysyłkę na Ukrainę (eksport 0%), blokadę krajów
+spoza listy, przelew z proformą, odstąpienie od umowy, zmianę statusu w panelu z e-mailem oraz testy dostępności (axe).
+
+- Testy działają na **testowym** projekcie Supabase i w trybie testowym Stripe (klucze z `.env.local`).
+  Płatność jest potwierdzana podpisanym zdarzeniem webhooka – nie wpisuje się danych karty.
+- Tryb testowy (`E2E_TEST_MODE=1`) działa tylko poza sklepem produkcyjnym: e-maile trafiają do folderu `.e2e/outbox`
+  zamiast do klientów, a numery VAT zaczynające się od `E2E` są uznawane za ważne bez pytania VIES.
+- Testy po sobie sprzątają: usuwają swoje zamówienia (adresy `e2e+…@example.com`) i konto admina, przywracają stan magazynu.
+- Jednorazowo trzeba pobrać przeglądarkę testową: `npx playwright install chromium`.
+
+## Wdrożenie na Vercel (produkcja)
+
+> Przed wdrożeniem przejdź listę `docs/go-live.md`. Sklep sam blokuje zamówienia, dopóki warunki startu nie są spełnione.
+
+1. **Repozytorium**: prywatne repozytorium na GitHubie z kodem sklepu (plik `.env.local` nigdy tam nie trafia).
+2. **Supabase – osobny projekt produkcyjny** (np. `tmfiber-prod`, region Frankfurt):
+   - `npx supabase link --project-ref <ref-produkcji>` i `npx supabase db push` – zakłada tabele z `supabase/migrations`;
+   - w SQL Editor uruchom tylko `supabase/seed.sql` (ustawienia i kraje). **Nie** uruchamiaj `seed.dev.sql` (dane testowe);
+   - Authentication → URL Configuration: *Site URL* = `https://twojadomena.pl`, *Redirect URLs* = `https://twojadomena.pl/**`;
+   - Authentication → Emails → SMTP: ustaw własny serwer (np. SMTP Resend), żeby e-maile z rejestracji docierały do klientów.
+3. **Vercel**: Add New → Project → wybierz repozytorium → Framework: Next.js (wykrywany sam). Region funkcji: `fra1` (Frankfurt).
+4. **Zmienne środowiskowe** (Vercel → Settings → Environment Variables, środowisko *Production*): wszystkie z `.env.example`
+   z wartościami produkcyjnymi: `NEXT_PUBLIC_SITE_URL=https://twojadomena.pl`, klucze Supabase produkcji, klucze Stripe
+   `sk_live_…` / `pk_live_…`, `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`, Fakturownia.
+   `E2E_TEST_MODE` **nie** ustawiaj w produkcji.
+5. **Domena**: Vercel → Settings → Domains → dodaj `twojadomena.pl` i `www.twojadomena.pl`; u rejestratora domeny ustaw
+   rekordy DNS podane przez Vercel. Certyfikat HTTPS Vercel wystawia sam.
+6. **Webhook produkcyjny Stripe**: dashboard.stripe.com (tryb *live*) → Developers → Webhooks → Add endpoint:
+   - URL: `https://twojadomena.pl/api/stripe/webhook`
+   - zdarzenia: `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+     `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`;
+   - skopiuj *Signing secret* (`whsec_…`) do zmiennej `STRIPE_WEBHOOK_SECRET` w Vercel i zrób *Redeploy*.
+7. **Resend**: zweryfikuj domenę (rekordy DNS SPF/DKIM) – dopiero wtedy e-maile wychodzą z `EMAIL_FROM`.
+8. **Administrator**: załóż konto w sklepie produkcyjnym, potem lokalnie z kluczami **produkcji** w `.env.local`
+   (albo poproś programistę) `npm run make-admin -- twoj@email.pl`.
+9. **Sprawdzenie**: pulpit panelu (`/pl/admin`) pokazuje brakujące warunki startu. Gdy lista jest pusta, sklep przyjmuje zamówienia.
+
 ## Komendy dla programisty
 
 | Komenda | Opis |
@@ -126,12 +166,15 @@ Domyślnie wyłączone (`INVOICING_ENABLED=false`). Po włączeniu sklep po opł
 | `npm run lint` | kontrola jakości kodu |
 | `npm run typecheck` | kontrola typów |
 | `npm test` | testy jednostkowe |
-| `npm run test:e2e` | testy end-to-end (Playwright) |
+| `npm run test:e2e` | testy end-to-end i dostępności (Playwright, port 3200) |
+| `npm run make-admin -- email` | nadanie uprawnień administratora |
 | `npm run db:types` | typy TypeScript bazy z migracji (bez Dockera) |
 | `npm run db:types:remote` | typy z podłączonego projektu Supabase |
 | `npm run db:seed:generate` | ponowne wygenerowanie `supabase/seed.sql` |
 
 ## Dokumenty
+- `docs/admin.md` – obsługa panelu administratora krok po kroku
+- `docs/go-live.md` – lista kontrolna przed startem sprzedaży
 - `docs/TODO-wlasciciel.md` – dane do uzupełnienia przez właściciela
 - `docs/decyzje.md` – decyzje podjęte w trakcie budowy
 - `docs/design.md` – wygląd, kolory, kontrast

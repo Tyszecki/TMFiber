@@ -1,11 +1,19 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
+// Service-role key and Stripe webhook secret are needed by the tests (never printed).
+try {
+  process.loadEnvFile(".env.local");
+} catch {
+  // CI provides the variables directly.
+}
+
+const port = 3200;
+const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
+  timeout: 90_000,
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
@@ -14,8 +22,14 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  // Uses a running dev server if there is one; otherwise starts it.
+  // Production build in end-to-end test mode (local e-mail outbox, VIES stub for "E2E…" numbers).
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : { command: "npm run dev", url: `${baseURL}/pl`, reuseExistingServer: true, timeout: 180_000 },
+    : {
+        command: `npm run build && npx next start -p ${port}`,
+        url: `${baseURL}/pl`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 600_000,
+        env: { E2E_TEST_MODE: "1", NEXT_PUBLIC_SITE_URL: baseURL },
+      },
 });

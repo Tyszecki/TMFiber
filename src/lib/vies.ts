@@ -1,4 +1,5 @@
 import { vatPrefixForCountry } from "@/lib/countries";
+import { isE2EMode } from "@/lib/testing/e2e-mode";
 
 /**
  * EU VIES REST API (official, free). Verified 2026-12-06:
@@ -31,6 +32,9 @@ export async function checkVatNumber(
 ): Promise<ViesResult> {
   const { countryCode, vatNumber } = normalizeVatId(country, rawVatId);
   if (!/^[A-Z0-9]{2,14}$/.test(vatNumber)) return { status: "invalid", countryCode, vatNumber };
+  if (isE2EMode() && vatNumber.startsWith("E2E")) {
+    return { status: "valid", countryCode, vatNumber, requestIdentifier: "E2E", name: "E2E Test GmbH", address: null };
+  }
 
   const body: Record<string, string> = { countryCode, vatNumber };
   if (options.requester?.vatNumber) {

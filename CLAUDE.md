@@ -102,3 +102,10 @@ section 0 (working rules) and section 17 (stages).
 - `createSupabaseServerClient()` calls `await io()` after reading cookies (Supabase reads the clock).
 - Accessibility: `npm run test:e2e` runs axe (WCAG 2.1 AA) on key pages, desktop + mobile (`tests/e2e/a11y.spec.ts`).
   An accessible name must start with/contain the visible text (use `sr-only` text, not `aria-label`, on links with visible text).
+
+## End-to-end tests (stage 7)
+- `npm run test:e2e` builds and starts the app on port 3200 with `E2E_TEST_MODE=1` (never active in production):
+  e-mails go to `.e2e/outbox/*.json`, VAT numbers starting with "E2E" are valid without VIES.
+- Purchase flows (`tests/e2e/purchase.spec.ts`) run on the test Supabase project; Stripe payment is confirmed with a signed
+  webhook event (`sendStripeEvent`). Tests clean up `e2e+…@example.com` orders, the temporary admin and stock.
+- Owner docs: `docs/admin.md`, `docs/go-live.md`, README (Vercel deployment, production webhook).

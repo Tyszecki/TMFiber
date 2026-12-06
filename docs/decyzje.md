@@ -98,3 +98,6 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-06 – **Pomiar Lighthouse** lokalnie z realnym spowolnieniem sieci (tryb devtools): strona główna 95,
   karta produktu 91–92; dostępność, dobre praktyki i SEO 100. Tryb symulowany na localhost zaniża wynik
   (wszystkie pliki docierają przed pierwszym malowaniem), dlatego ostateczny pomiar – po wdrożeniu.
+- 2026-12-06 – **Testy end-to-end** działają na testowym Supabase i w trybie testowym Stripe; płatność potwierdza podpisane
+  zdarzenie webhooka (bez wpisywania karty). Tryb testowy (`E2E_TEST_MODE`) zapisuje e-maile lokalnie i akceptuje numery
+  VAT „E2E…” bez VIES – jest wyłączony w sklepie produkcyjnym niezależnie od ustawień.
