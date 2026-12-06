@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -13,7 +14,7 @@ import { getPublicSettings } from "@/lib/settings/public";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
   const tw = await getTranslations("Wholesale");
-  return { title: t("wholesale"), description: tw("intro") };
+  return pageMetadata({ title: t("wholesale"), description: tw("intro"), href: "/wholesale" });
 }
 
 export default async function WholesalePage() {

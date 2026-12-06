@@ -36,11 +36,12 @@ export function LanguageSwitcher() {
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger
         className="inline-flex h-10 items-center gap-1.5 rounded px-2 font-mono text-sm uppercase text-bone-100 hover:bg-graphite-800 data-[state=open]:bg-graphite-800"
-        aria-label={t("changeLanguage", { language: LOCALE_ENDONYMS[locale] })}
         disabled={isPending}
       >
         <Globe className="size-4" strokeWidth={1.5} aria-hidden />
+        {/* Visible code first, so the accessible name starts with what is shown (WCAG 2.5.3). */}
         {locale}
+        <span className="sr-only">{t("changeLanguage", { language: LOCALE_ENDONYMS[locale] })}</span>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content

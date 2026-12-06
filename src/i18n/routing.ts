@@ -14,6 +14,8 @@ export const routing = defineRouting({
   localePrefix: "always",
   // Browser language is only used on the first visit; afterwards the cookie wins.
   localeCookie: { maxAge: 60 * 60 * 24 * 365 },
+  // hreflang links are generated per page in metadata (they know localized product slugs).
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/shop": {

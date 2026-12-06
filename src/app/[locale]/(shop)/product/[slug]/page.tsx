@@ -5,7 +5,10 @@ import { locale as localeParam } from "next/root-params";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Markdown from "react-markdown";
 import { ChevronRight, Download, FileText } from "lucide-react";
-import { Link, getPathname, redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
+import { absoluteUrl, localizedAlternates, OG_LOCALES } from "@/lib/seo/metadata";
+import { breadcrumbLd, JsonLd, productLd } from "@/lib/seo/json-ld";
+import { BRAND_NAME } from "@/lib/brand";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { LOCALE_ENDONYMS } from "@/i18n/locale-names";
 import { Container } from "@/components/ui/container";
@@ -47,20 +50,23 @@ async function loadProduct(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/[locale]/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { locale, product } = await loadProduct(slug);
-  const languages = Object.fromEntries(
-    Object.entries(product.slugs).map(([l, s]) => [
-      l,
-      getPathname({ locale: l as AppLocale, href: { pathname: "/product/[slug]", params: { slug: s } } }),
-    ]),
+  const alternates = localizedAlternates(locale, (l) =>
+    product.slugs[l] ? { pathname: "/product/[slug]", params: { slug: product.slugs[l]! } } : null,
   );
+  const title = product.seoTitle || product.name;
+  const description = product.seoDescription || product.shortDescription || undefined;
   return {
-    title: product.seoTitle || product.name,
-    description: product.seoDescription || product.shortDescription || undefined,
-    alternates: {
-      canonical: getPathname({ locale, href: { pathname: "/product/[slug]", params: { slug: product.slug } } }),
-      languages,
+    title,
+    description,
+    alternates,
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: alternates.canonical,
+      locale: OG_LOCALES[locale],
+      images: product.images[0] ? [{ url: product.images[0].url, alt: product.images[0].alt }] : undefined,
     },
-    openGraph: { title: product.seoTitle || product.name, images: product.images[0]?.url },
   };
 }
 
@@ -148,8 +154,19 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
   const warnings = localizedText(gpsr.warnings ?? null, locale);
   const related = relatedProducts(product, catalog);
 
+  const productUrl = absoluteUrl(locale, { pathname: "/product/[slug]", params: { slug: product.slug } });
   return (
     <>
+      <JsonLd
+        data={[
+          productLd(product, { url: productUrl, currency, vatRate, brand: settings.company.brand_name || BRAND_NAME }),
+          breadcrumbLd([
+            { name: t("home"), url: absoluteUrl(locale, "/") },
+            { name: tPages("shop"), url: absoluteUrl(locale, "/shop") },
+            { name: product.name, url: productUrl },
+          ]),
+        ]}
+      />
       <RegisterAlternateSlugs slugs={product.slugs} />
       <Container className="py-8">
         <nav aria-label={t("breadcrumb")} className="mb-8">

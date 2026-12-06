@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppPathname } from "@/i18n/routing";
@@ -47,7 +48,7 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
         <main id="content" className="min-w-0 p-4 lg:p-8">
-          {children}
+          <Suspense fallback={<div className="h-64 rounded border border-graphite-700 bg-graphite-800" aria-busy="true" />}>{children}</Suspense>
         </main>
       </div>
     </NextIntlClientProvider>

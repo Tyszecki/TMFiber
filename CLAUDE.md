@@ -93,3 +93,12 @@ section 0 (working rules) and section 17 (stages).
 - Withdrawal: `src/lib/withdrawal` (pure eligibility + actions). RFQ: `src/lib/rfq/actions.ts`.
 - Legal documents: Markdown in `content/legal/{locale}/` rendered by `LegalPage`; skeleton generator never overwrites.
 - New tables must also get GRANTs (see `supabase/migrations/*_grants.sql`); hosted Supabase does not grant by default.
+
+## SEO, accessibility (stage 6)
+- Metadata: `pageMetadata()` / `localizedAlternates()` in `src/lib/seo/metadata.ts` (canonical, hreflang incl. x-default, Open Graph).
+  next-intl `alternateLinks` is off – every public page must set its own alternates.
+- JSON-LD builders in `src/lib/seo/json-ld.tsx` (always render through `<JsonLd>`, which escapes `<`).
+- `src/app/sitemap.ts` / `robots.ts` use pure builders in `src/lib/seo`; robots blocks everything outside production.
+- `createSupabaseServerClient()` calls `await io()` after reading cookies (Supabase reads the clock).
+- Accessibility: `npm run test:e2e` runs axe (WCAG 2.1 AA) on key pages, desktop + mobile (`tests/e2e/a11y.spec.ts`).
+  An accessible name must start with/contain the visible text (use `sr-only` text, not `aria-label`, on links with visible text).

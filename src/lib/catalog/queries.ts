@@ -229,3 +229,28 @@ export async function getProductBySlug(locale: AppLocale, slug: string): Promise
     },
   };
 }
+
+/** Own-language slugs of every active product (for the sitemap; matches hreflang on product pages). */
+export async function getProductSlugMaps(): Promise<Partial<Record<AppLocale, string>>[]> {
+  "use cache";
+  cacheTag(CATALOG_CACHE_TAG);
+  cacheLife("hours");
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("products")
+    .select("sort_order, product_translations ( locale, slug )")
+    .eq("status", "active")
+    .order("sort_order");
+  if (error) {
+    console.error("[catalog] failed to load slugs", error.message);
+    return [];
+  }
+  return data.map((row) =>
+    Object.fromEntries(
+      row.product_translations
+        .filter((t) => (routing.locales as readonly string[]).includes(t.locale))
+        .map((t) => [t.locale, t.slug]),
+    ),
+  );
+}

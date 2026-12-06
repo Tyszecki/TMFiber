@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getTranslations } from "next-intl/server";
 import { InfoPage, InfoSection } from "@/components/layout/info-page";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { getPublicSettings } from "@/lib/settings/public";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
-  return { title: t("returns") };
+  return pageMetadata({ title: t("returns"), href: "/returns-and-complaints" });
 }
 
 export default async function ReturnsPage() {

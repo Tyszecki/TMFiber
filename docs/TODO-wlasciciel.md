@@ -60,3 +60,10 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Resend (e-maile) i weryfikacja domeny – etap 3
 - [ ] Fakturownia (faktury, KSeF) – etap 3
 - [ ] Vercel (hosting, plan Pro) – etap 7
+
+## Etap 6 – SEO i wydajność
+- [ ] Przy wdrożeniu ustawić `NEXT_PUBLIC_SITE_URL` na docelowy adres sklepu (np. `https://tmfiber.pl`) – od tego zależą
+      linki w mapie strony, hreflang, dane dla Google i obrazki do udostępniania.
+- [ ] Po wdrożeniu: dodać sklep do Google Search Console i zgłosić mapę strony `https://twojadomena/sitemap.xml`.
+- [ ] Po wdrożeniu: sprawdzić wynik w https://pagespeed.web.dev/ dla strony głównej i karty produktu (cel ≥ 90 na telefonie).
+- [ ] Prawdziwe zdjęcia produktów (teraz są rysunki zastępcze) – mają duży wpływ na wygląd w Google i przy udostępnianiu linków.

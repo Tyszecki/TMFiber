@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Download } from "lucide-react";
 import { InfoPage, InfoSection } from "@/components/layout/info-page";
@@ -8,7 +9,7 @@ import { getAllDocuments } from "@/lib/catalog/documents";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
-  return { title: t("documents") };
+  return pageMetadata({ title: t("documents"), href: "/documents" });
 }
 
 export default async function DocumentsPage() {

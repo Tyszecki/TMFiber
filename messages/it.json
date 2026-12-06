@@ -27,7 +27,7 @@
     "menuTitle": "Menu"
   },
   "Header": {
-    "homeLink": "{brand} – home page",
+    "homeLink": "{brand} – pagina iniziale",
     "login": "Accedi",
     "myAccount": "Il mio account",
     "cart": "Carrello",

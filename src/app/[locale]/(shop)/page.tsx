@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ArrowRight, Check, Clock, FileText, Globe, MessageSquare } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -7,6 +9,8 @@ import { TechLabel } from "@/components/ui/tech-label";
 import { SpoolPlaceholder } from "@/components/ui/spool-placeholder";
 import { POPULAR_SPOOL_LENGTHS_KM, SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
 import { getPublicSettings } from "@/lib/settings/public";
+import { JsonLd, organizationLd } from "@/lib/seo/json-ld";
+import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 function SectionHeading({ label, title, id }: { label: string; title: string; id: string }) {
@@ -20,9 +24,15 @@ function SectionHeading({ label, title, id }: { label: string; title: string; id
   );
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({ href: "/" });
+}
+
 export default async function HomePage() {
   const t = await getTranslations("Home");
-  const lead = (await getPublicSettings()).leadTimeDays;
+  const settings = await getPublicSettings();
+  const lead = settings.leadTimeDays;
+  const locale = (await getLocale()) as AppLocale;
 
   const benefits = [
     { icon: Clock, title: t("benefits.leadTimeTitle"), text: t("benefits.leadTimeText", lead) },
@@ -39,6 +49,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={organizationLd(settings.company, locale)} />
       {/* Hero */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-graphite-700">
         <div className="bg-tech-grid absolute inset-0 opacity-60" aria-hidden />
@@ -75,7 +86,7 @@ export default async function HomePage() {
               <li key={title} className="flex gap-4 py-6 lg:px-6 lg:first:pl-0">
                 <Icon className="mt-0.5 size-6 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
                 <div>
-                  <h3 className="text-base">{title}</h3>
+                  <h2 className="text-base">{title}</h2>
                   <p className="mt-1 text-sm text-bone-300">{text}</p>
                 </div>
               </li>
@@ -100,10 +111,10 @@ export default async function HomePage() {
                       "group flex h-full flex-col justify-between rounded border bg-graphite-800 p-3 transition-colors duration-150 hover:border-olive-500",
                       popular ? "border-olive-600" : "border-graphite-700",
                     )}
-                    aria-label={t("lengths.tileAction", { length })}
                   >
-                    <span className="font-mono text-2xl text-bone-100 font-tabular">{length}</span>
-                    <span className="tech-label mt-1">km</span>
+                    <span className="sr-only">{t("lengths.tileAction", { length })}</span>
+                    <span className="font-mono text-2xl text-bone-100 font-tabular" aria-hidden>{length}</span>
+                    <span className="tech-label mt-1" aria-hidden>km</span>
                     {popular ? (
                       <span className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-olive-300">
                         {t("lengths.popular")}

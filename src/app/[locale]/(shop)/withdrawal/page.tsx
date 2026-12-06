@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
@@ -9,7 +10,7 @@ import { turnstileSiteKey } from "@/lib/security/turnstile.server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
   const tw = await getTranslations("Withdrawal");
-  return { title: t("withdrawal"), description: tw("intro") };
+  return pageMetadata({ title: t("withdrawal"), description: tw("intro"), href: "/withdrawal" });
 }
 
 async function Flow({ searchParams }: { searchParams: PageProps<"/[locale]/withdrawal">["searchParams"] }) {

@@ -87,3 +87,14 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-06 – **Zamówienie u dostawcy (CSV/PDF)** po angielsku – dostawca jest za granicą. CSV z separatorem „;” i BOM (otwiera się poprawnie w Excelu).
 - 2026-12-06 – **Specyfikacja produktu**: nazwy parametrów po polsku i angielsku (inne języki opcjonalne – w razie braku
   pokazywana jest wersja angielska), wartość wspólna dla wszystkich języków.
+- 2026-12-06 – **hreflang generowany per strona** (wyłączone automatyczne linki next-intl), bo produkty mają inne adresy
+  w każdym języku. `x-default` wskazuje wersję polską. Produkt bez tłumaczenia w danym języku nie ma linku w tym języku.
+- 2026-12-06 – **robots.txt**: poza sklepem produkcyjnym (`VERCEL_ENV`/`SHOP_ENV` = production) blokuje całą stronę,
+  żeby wersje testowe nie trafiły do Google. W produkcji blokuje panel, konto, koszyk, zamówienie i `/api/`.
+- 2026-12-06 – **Dane strukturalne (JSON-LD)**: cena w ofercie to cena brutto dla konsumenta (polski VAT) w walucie
+  języka strony (PLN dla polskiego, EUR dla pozostałych); dostępność `InStock` / `PreOrder` / `OutOfStock`.
+- 2026-12-06 – **Czcionki**: wstępnie pobierane są tylko potrzebne od razu (nagłówki z polskimi znakami, tekst podstawowy);
+  cyrylica i czcionka techniczna doładowują się na żądanie. Poprawia czas wyświetlenia strony na telefonie.
+- 2026-12-06 – **Pomiar Lighthouse** lokalnie z realnym spowolnieniem sieci (tryb devtools): strona główna 95,
+  karta produktu 91–92; dostępność, dobre praktyki i SEO 100. Tryb symulowany na localhost zaniża wynik
+  (wszystkie pliki docierają przed pierwszym malowaniem), dlatego ostateczny pomiar – po wdrożeniu.

@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./env";
@@ -10,6 +11,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./env";
  */
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
+  // Supabase Auth reads the clock (token expiry); keep that out of cookie-based runtime prefetches.
+  await io();
   return createServerClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll() {

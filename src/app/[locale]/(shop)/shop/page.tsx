@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +17,7 @@ import { getPublicSettings } from "@/lib/settings/public";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
   const tShop = await getTranslations("Shop");
-  return { title: t("shop"), description: tShop("intro") };
+  return pageMetadata({ title: t("shop"), description: tShop("intro"), href: "/shop" });
 }
 
 async function ShopResults({ searchParams }: { searchParams: PageProps<"/[locale]/shop">["searchParams"] }) {

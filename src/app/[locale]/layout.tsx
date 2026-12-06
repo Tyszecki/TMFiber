@@ -8,22 +8,24 @@ import { routing } from "@/i18n/routing";
 import { BRAND_NAME, SITE_URL } from "@/lib/brand";
 import "../globals.css";
 
+// "subsets" only decides which files are preloaded; other ranges (e.g. Cyrillic) still load on demand.
 const oswald = Oswald({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600"],
   variable: "--font-oswald",
   display: "swap",
 });
 
 const plexSans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",
 });
 
 const plexMono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
+  preload: false,
   weight: ["400", "500"],
   variable: "--font-plex-mono",
   display: "swap",

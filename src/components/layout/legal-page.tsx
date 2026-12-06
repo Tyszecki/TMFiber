@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getLocale, getTranslations } from "next-intl/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -12,7 +13,7 @@ const TITLE_KEY = { terms: "terms", privacy: "privacy", cookies: "cookies" } as 
 export function legalMetadata(name: LegalDocName) {
   return async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Pages");
-    return { title: t(TITLE_KEY[name]) };
+    return pageMetadata({ title: t(TITLE_KEY[name]), href: `/${name}` as "/terms" | "/privacy" | "/cookies" });
   };
 }
 
