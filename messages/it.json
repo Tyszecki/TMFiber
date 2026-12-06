@@ -96,16 +96,6 @@
       "popular": "Massima disponibilità",
       "tileAction": "Bobine da {length} km"
     },
-    "process": {
-      "label": "Processo",
-      "title": "Come evadiamo l’ordine",
-      "step1Title": "Ordine e pagamento",
-      "step1Text": "L’ordine si effettua online e si paga con carta, BLIK, Przelewy24 o con bonifico su fattura proforma (aziende).",
-      "step2Title": "Ordine al produttore",
-      "step2Text": "Dopo la ricezione del pagamento, la merce viene ordinata al produttore. Lo stato dell’ordine è visibile nell’account e comunicato via e-mail.",
-      "step3Title": "Spedizione",
-      "step3Text": "Il pacco viene spedito entro i tempi indicati sul prodotto. Il numero di tracciamento arriva via e-mail ed è disponibile nell’account."
-    },
     "business": {
       "label": "B2B",
       "title": "Per aziende ed enti",

@@ -96,16 +96,6 @@
       "popular": "Meilleure disponibilité",
       "tileAction": "Bobines {length} km"
     },
-    "process": {
-      "label": "Processus",
-      "title": "Comment nous traitons votre commande",
-      "step1Title": "Commande et paiement",
-      "step1Text": "La commande se passe en ligne et se règle par carte, BLIK, Przelewy24 ou par virement sur facture proforma (professionnels).",
-      "step2Title": "Commande auprès du fabricant",
-      "step2Text": "Après réception du paiement, la marchandise est commandée auprès du fabricant. Le statut est visible dans votre compte et communiqué par e-mail.",
-      "step3Title": "Expédition",
-      "step3Text": "Le colis est expédié dans le délai indiqué sur la fiche produit. Le numéro de suivi est envoyé par e-mail et disponible dans votre compte."
-    },
     "business": {
       "label": "B2B",
       "title": "Pour les entreprises et les institutions",

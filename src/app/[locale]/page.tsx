@@ -31,11 +31,6 @@ export default async function HomePage() {
     { icon: MessageSquare, title: t("benefits.adviceTitle"), text: t("benefits.adviceText") },
   ];
 
-  const steps = [
-    { title: t("process.step1Title"), text: t("process.step1Text") },
-    { title: t("process.step2Title"), text: t("process.step2Text") },
-    { title: t("process.step3Title"), text: t("process.step3Text") },
-  ];
 
   const faq = (["1", "2", "3", "4", "5", "6"] as const).map((n) => ({
     q: t(`faq.q${n}`),
@@ -124,21 +119,6 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Process */}
-      <section aria-labelledby="process-title" className="border-y border-graphite-700 bg-graphite-950 py-20">
-        <Container>
-          <SectionHeading id="process-title" label={t("process.label")} title={t("process.title")} />
-          <ol className="grid gap-6 md:grid-cols-3">
-            {steps.map((step, i) => (
-              <li key={step.title} className="rounded border border-graphite-700 bg-graphite-900 p-6">
-                <span className="tech-label">STEP // {String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3">{step.title}</h3>
-                <p className="mt-3 text-bone-300">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
 
       {/* Business */}
       <section aria-labelledby="business-title" className="py-20">

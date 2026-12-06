@@ -96,16 +96,6 @@
       "popular": "Bäst tillgänglighet",
       "tileAction": "Spolar {length} km"
     },
-    "process": {
-      "label": "Process",
-      "title": "Så hanteras beställningen",
-      "step1Title": "Beställning och betalning",
-      "step1Text": "Beställningen görs online och betalas med kort, BLIK, Przelewy24 eller via banköverföring mot proformafaktura (företag).",
-      "step2Title": "Beställning hos tillverkaren",
-      "step2Text": "När betalningen har mottagits beställs varan hos tillverkaren. Orderstatus visas på kontot och skickas via e-post.",
-      "step3Title": "Avsändning",
-      "step3Text": "Paketet skickas inom den tid som anges vid produkten. Spårningsnumret skickas via e-post och visas på kontot."
-    },
     "business": {
       "label": "B2B",
       "title": "För företag och myndigheter",

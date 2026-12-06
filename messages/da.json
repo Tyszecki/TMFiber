@@ -96,16 +96,6 @@
       "popular": "Bedst tilgængelighed",
       "tileAction": "Spoler {length} km"
     },
-    "process": {
-      "label": "Proces",
-      "title": "Sådan behandles ordren",
-      "step1Title": "Ordre og betaling",
-      "step1Text": "Ordren afgives online og betales med kort, BLIK, Przelewy24 eller via bankoverførsel mod proformafaktura (virksomheder).",
-      "step2Title": "Bestilling hos producenten",
-      "step2Text": "Når betalingen er modtaget, bestilles varen hos producenten. Ordrestatus kan ses på kontoen og sendes pr. e-mail.",
-      "step3Title": "Afsendelse",
-      "step3Text": "Pakken afsendes inden for den tid, der er angivet ved produktet. Sporingsnummeret sendes pr. e-mail og vises på kontoen."
-    },
     "business": {
       "label": "B2B",
       "title": "Til virksomheder og institutioner",

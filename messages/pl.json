@@ -96,16 +96,6 @@
       "popular": "Największa dostępność",
       "tileAction": "Szpule {length} km"
     },
-    "process": {
-      "label": "Proces",
-      "title": "Jak realizujemy zamówienie",
-      "step1Title": "Zamówienie i płatność",
-      "step1Text": "Zamówienie składa się online i opłaca kartą, BLIK, Przelewy24 lub przelewem na podstawie proformy (firmy).",
-      "step2Title": "Realizacja u producenta",
-      "step2Text": "Po zaksięgowaniu płatności towar jest zamawiany u producenta. Status zamówienia jest widoczny na koncie i przesyłany e-mailem.",
-      "step3Title": "Wysyłka",
-      "step3Text": "Przesyłka jest nadawana w terminie podanym przy produkcie. Numer śledzenia trafia na adres e-mail i do konta."
-    },
     "business": {
       "label": "B2B",
       "title": "Dla firm i instytucji",

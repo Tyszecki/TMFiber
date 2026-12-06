@@ -96,16 +96,6 @@
       "popular": "Best availability",
       "tileAction": "{length} km spools"
     },
-    "process": {
-      "label": "Process",
-      "title": "How we fulfil your order",
-      "step1Title": "Order and payment",
-      "step1Text": "Place your order online and pay by card, BLIK, Przelewy24 or by bank transfer against a proforma invoice (businesses).",
-      "step2Title": "Production order",
-      "step2Text": "Once payment is received, the goods are ordered from the manufacturer. You can follow the order status in your account and by email.",
-      "step3Title": "Dispatch",
-      "step3Text": "The parcel is dispatched within the time shown on the product page. The tracking number is sent by email and appears in your account."
-    },
     "business": {
       "label": "B2B",
       "title": "For companies and institutions",

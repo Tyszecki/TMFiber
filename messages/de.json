@@ -96,16 +96,6 @@
       "popular": "Beste Verfügbarkeit",
       "tileAction": "Spulen {length} km"
     },
-    "process": {
-      "label": "Ablauf",
-      "title": "So wird Ihre Bestellung abgewickelt",
-      "step1Title": "Bestellung und Zahlung",
-      "step1Text": "Die Bestellung erfolgt online, bezahlt wird per Karte, BLIK, Przelewy24 oder per Überweisung auf Proforma-Rechnung (Unternehmen).",
-      "step2Title": "Bestellung beim Hersteller",
-      "step2Text": "Nach Zahlungseingang wird die Ware beim Hersteller bestellt. Der Bestellstatus ist im Kundenkonto sichtbar und wird per E-Mail mitgeteilt.",
-      "step3Title": "Versand",
-      "step3Text": "Das Paket wird innerhalb der beim Produkt angegebenen Frist versendet. Die Sendungsnummer erhalten Sie per E-Mail und im Kundenkonto."
-    },
     "business": {
       "label": "B2B",
       "title": "Für Unternehmen und Behörden",

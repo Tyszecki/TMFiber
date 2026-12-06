@@ -96,16 +96,6 @@
       "popular": "Paras saatavuus",
       "tileAction": "Kelat {length} km"
     },
-    "process": {
-      "label": "Prosessi",
-      "title": "Näin tilaus käsitellään",
-      "step1Title": "Tilaus ja maksu",
-      "step1Text": "Tilaus tehdään verkossa ja maksetaan kortilla, BLIK-maksulla, Przelewy24:llä tai tilisiirrolla proformalaskua vastaan (yritykset).",
-      "step2Title": "Tilaus valmistajalta",
-      "step2Text": "Kun maksu on vastaanotettu, tuote tilataan valmistajalta. Tilauksen tila näkyy tilillä ja ilmoitetaan sähköpostitse.",
-      "step3Title": "Lähetys",
-      "step3Text": "Paketti lähetetään tuotteen kohdalla ilmoitetussa ajassa. Seurantanumero lähetetään sähköpostitse ja näkyy tilillä."
-    },
     "business": {
       "label": "B2B",
       "title": "Yrityksille ja julkisille organisaatioille",
