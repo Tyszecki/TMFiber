@@ -8,8 +8,13 @@ import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
 import { BuyerTypeToggle } from "@/components/product/buyer-type-toggle";
 import { CatalogCard } from "@/components/shop/catalog-card";
-import { ShopFiltersBar } from "@/components/shop/shop-filters";
-import { applyShopFilters, availableLengths, parseShopFilters, PRODUCT_TYPES } from "@/lib/catalog/filters";
+import { ShopFiltersPanel, ShopToolbar } from "@/components/shop/shop-filters";
+import {
+  applyShopFilters,
+  availableLengths,
+  parseShopFilters,
+  PRODUCT_TYPES,
+} from "@/lib/catalog/filters";
 import { getCatalog } from "@/lib/catalog/queries";
 import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
@@ -17,59 +22,98 @@ import { getPublicSettings } from "@/lib/settings/public";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
   const tShop = await getTranslations("Shop");
-  return pageMetadata({ title: t("shop"), description: tShop("intro"), href: "/shop" });
+  return pageMetadata({
+    title: t("shop"),
+    description: tShop("intro"),
+    href: "/shop",
+  });
 }
 
-async function ShopResults({ searchParams }: { searchParams: PageProps<"/[locale]/shop">["searchParams"] }) {
+async function ShopResults({
+  searchParams,
+}: {
+  searchParams: PageProps<"/[locale]/shop">["searchParams"];
+}) {
   const locale = (await getLocale()) as AppLocale;
   const t = await getTranslations("Shop");
-  const [params, catalog, settings] = await Promise.all([searchParams, getCatalog(locale), getPublicSettings()]);
+  const [params, catalog, settings] = await Promise.all([
+    searchParams,
+    getCatalog(locale),
+    getPublicSettings(),
+  ]);
   const filters = parseShopFilters(params);
   const currency = defaultCurrencyForLocale(locale);
   const products = applyShopFilters([...catalog], filters, currency);
-  const types = PRODUCT_TYPES.filter((type) => catalog.some((p) => p.type === type));
+  const types = PRODUCT_TYPES.filter((type) =>
+    catalog.some((p) => p.type === type),
+  );
 
   if (catalog.length === 0) {
-    return <p className="rounded border border-graphite-700 bg-graphite-800 p-6 text-bone-300">{t("emptyCatalog")}</p>;
+    return (
+      <p className="rounded border border-graphite-700 bg-graphite-800 p-6 text-bone-300">
+        {t("emptyCatalog")}
+      </p>
+    );
   }
 
   return (
-    <div className="space-y-6">
-      <ShopFiltersBar filters={filters} lengths={availableLengths(catalog)} types={types} />
-      <p className="tech-label" aria-live="polite">
-        {t("results", { count: products.length })}
-      </p>
-      {products.length ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {products.map((product) => (
-            <li key={product.id} className="flex">
-              <CatalogCard product={product} currency={currency} vatRate={settings.vat.domestic_rate} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="rounded border border-graphite-700 bg-graphite-800 p-6">
-          <p className="text-bone-300">{t("empty")}</p>
-          <Link href="/shop" className="mt-3 inline-block text-sand-400 underline underline-offset-4 hover:text-sand-300">
-            {t("clearFilters")}
-          </Link>
-        </div>
-      )}
+    <div className="grid gap-8 lg:grid-cols-[13rem_1fr]">
+      <aside>
+        <ShopFiltersPanel
+          filters={filters}
+          lengths={availableLengths(catalog)}
+        />
+      </aside>
+      <div className="min-w-0 space-y-6">
+        <ShopToolbar filters={filters} types={types} count={products.length} />
+        {products.length ? (
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {products.map((product) => (
+              <li key={product.id} className="flex">
+                <CatalogCard
+                  product={product}
+                  currency={currency}
+                  vatRate={settings.vat.domestic_rate}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded border border-graphite-700 bg-graphite-800 p-6">
+            <p className="text-bone-300">{t("empty")}</p>
+            <Link
+              href="/shop"
+              className="mt-3 inline-block text-sand-400 underline underline-offset-4 hover:text-sand-300"
+            >
+              {t("clearFilters")}
+            </Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
 function ResultsSkeleton({ label }: { label: string }) {
   return (
-    <div aria-busy="true" aria-label={label} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div
+      aria-busy="true"
+      aria-label={label}
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    >
       {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="h-80 rounded border border-graphite-700 bg-graphite-800" />
+        <div
+          key={i}
+          className="h-80 rounded border border-graphite-700 bg-graphite-800"
+        />
       ))}
     </div>
   );
 }
 
-export default async function ShopPage({ searchParams }: PageProps<"/[locale]/shop">) {
+export default async function ShopPage({
+  searchParams,
+}: PageProps<"/[locale]/shop">) {
   const t = await getTranslations("Pages");
   const tShop = await getTranslations("Shop");
   return (
