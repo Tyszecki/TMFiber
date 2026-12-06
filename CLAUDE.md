@@ -1,6 +1,6 @@
 # CLAUDE.md – project context
 
-Online shop (B2C + B2B) for fibre-optic spools (5–50 km) and "sky"/"ground" communication modules
+Online shop (B2C + B2B) for fibre-optic spools (1–90 km) and "sky"/"ground" communication modules
 for fibre-controlled unmanned vehicles. Customers in Poland, the EU and Ukraine. Goods are ordered
 from the supplier (China) after payment; the customer sees the lead time on the site.
 

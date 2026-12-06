@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Bobine in fibra ottica e moduli per sistemi senza pilota",
-    "description": "Bobine in fibra ottica da 5 a 50 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE, in Ucraina e nei paesi NATO."
+    "description": "Bobine in fibra ottica da 1 a 90 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE, in Ucraina e nei paesi NATO."
   },
   "Common": {
     "skipToContent": "Vai al contenuto",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Collegamento in fibra ottica // 5–50 km",
+      "label": "Collegamento in fibra ottica // 1–90 km",
       "title": "Bobine in fibra ottica e moduli per il controllo di veicoli senza pilota",
-      "subtitle": "Bobine da 5 a 50 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
+      "subtitle": "Bobine da 1 a 90 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
       "ctaShop": "Vedi le bobine",
       "ctaWholesale": "Richiesta all’ingrosso"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Lunghezza bobina",
       "title": "Scegli la lunghezza",
-      "subtitle": "Lunghezze da 5 a 50 km.",
+      "subtitle": "Lunghezze da 1 a 90 km.",
       "popular": "Massima disponibilità",
       "tileAction": "Bobine da {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Per aziende ed enti",
       "text": "Ordini all’ingrosso, gare d’appalto e acquisti ricorrenti per produttori di droni, integratori ed enti.",
-      "point1": "Prezzi netti e sconti per quantità indicati su ogni prodotto",
+      "point1": "Prezzi netti indicati su ogni prodotto",
       "point2": "Verifica della partita IVA UE nel sistema VIES e inversione contabile",
       "point3": "Pagamento con bonifico su fattura proforma",
       "point4": "Offerte personalizzate per quantità maggiori",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Peso"
   },
   "Shop": {
-    "intro": "Bobine in fibra ottica da 5 a 50 km, moduli sky e ground e kit completi.",
+    "intro": "Bobine in fibra ottica da 1 a 90 km, moduli sky e ground e kit completi.",
     "filtersLabel": "Filtri",
     "type": "Tipo",
     "all": "Tutti",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Bobine in fibra ottica e moduli di comunicazione per il controllo via fibra di veicoli senza pilota.",
       "offerTitle": "Offerta",
-      "offerText": "Bobine in fibra ottica da 5 a 50 km, moduli di bordo sky, moduli di terra ground e kit. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
+      "offerText": "Bobine in fibra ottica da 1 a 90 km, moduli di bordo sky, moduli di terra ground e kit. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
       "shopLink": "Vedi i prodotti",
       "companyTitle": "L’azienda"
     },

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Glasfaserspulen und Module für unbemannte Systeme",
-    "description": "Glasfaserspulen von 5 bis 50 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU, der Ukraine und NATO-Staaten."
+    "description": "Glasfaserspulen von 1 bis 90 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU, der Ukraine und NATO-Staaten."
   },
   "Common": {
     "skipToContent": "Zum Inhalt springen",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Glasfaserverbindung // 5–50 km",
+      "label": "Glasfaserverbindung // 1–90 km",
       "title": "Glasfaserspulen und Module zur Steuerung unbemannter Fahrzeuge",
-      "subtitle": "Spulen mit 5 bis 50 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
+      "subtitle": "Spulen mit 1 bis 90 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
       "ctaShop": "Spulen ansehen",
       "ctaWholesale": "Großhandelsanfrage"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spulenlänge",
       "title": "Länge wählen",
-      "subtitle": "Längen von 5 bis 50 km.",
+      "subtitle": "Längen von 1 bis 90 km.",
       "popular": "Beste Verfügbarkeit",
       "tileAction": "Spulen {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Für Unternehmen und Behörden",
       "text": "Großbestellungen, Ausschreibungen und wiederkehrende Beschaffung für UAV-Hersteller, Integratoren und Behörden.",
-      "point1": "Nettopreise und Mengenrabatte direkt beim Produkt",
+      "point1": "Nettopreise direkt beim Produkt",
       "point2": "Prüfung der USt-IdNr. über VIES und Reverse-Charge-Verfahren",
       "point3": "Zahlung per Überweisung auf Proforma-Rechnung",
       "point4": "Individuelle Angebote für größere Mengen",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Gewicht"
   },
   "Shop": {
-    "intro": "Glasfaserspulen von 5 bis 50 km, Sky- und Ground-Module sowie Komplettsets.",
+    "intro": "Glasfaserspulen von 1 bis 90 km, Sky- und Ground-Module sowie Komplettsets.",
     "filtersLabel": "Filter",
     "type": "Typ",
     "all": "Alle",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Glasfaserspulen und Kommunikationsmodule zur Steuerung unbemannter Fahrzeuge über Glasfaser.",
       "offerTitle": "Angebot",
-      "offerText": "Glasfaserspulen von 5 bis 50 km, Bordmodule sky, Bodenmodule ground und Sets. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
+      "offerText": "Glasfaserspulen von 1 bis 90 km, Bordmodule sky, Bodenmodule ground und Sets. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
       "shopLink": "Produkte ansehen",
       "companyTitle": "Über das Unternehmen"
     },

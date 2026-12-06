@@ -116,3 +116,10 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   nie wyższa niż podana). Alternatywa do decyzji z księgową: ceny brutto dla konsumentów („VAT od brutto”).
 - 2026-12-07 – **Spool Case by TMFiber** (SKU `CASE-3D`, akcesorium, przedsprzedaż): jedno ogłoszenie dla obudów wszystkich
   wielkości, kolor i długość szpuli klient podaje w zapytaniu o ofertę.
+- 2026-12-07 – **Katalog z PDF** („Fiber Optic Spool SPECS.pdf”, FO-SPEC-2025-028): wszystkie 15 długości szpul (1–90 km) z parametrami,
+  masą, wymiarami i zdjęciami; moduły sky i ground z parametrami i zdjęciami. Treści w `scripts/catalog-data.mjs`, wgrywanie
+  `scripts/catalog-update.mjs` (można uruchomić ponownie, także na bazie produkcyjnej). Pomijamy z PDF: usługi OEM/ODM, system
+  podwodny i nawijarkę (to nie produkty sklepu) oraz model producenta (FO-0.25-x).
+- 2026-12-07 – **Pochodzenie** (potwierdzone przez właściciela): szpule i moduły „Złożone w Polsce” (Assembled in Poland),
+  obudowy Spool Case „Made in Poland”. Kraju pochodzenia podzespołów nie podajemy.
+- 2026-12-07 – **Sekcja „Dla firm”** na stronie głównej nie wspomina już o rabatach ilościowych (na razie ich nie ma).

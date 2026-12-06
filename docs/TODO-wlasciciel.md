@@ -76,11 +76,13 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] **Domena u niezależnego rejestratora** (nie przez Vercel), konto rejestratora tylko na właściciela, blokada transferu
 - [ ] Cała lista `docs/go-live.md`
 
-## Cennik i zdjęcia (7.12.2026)
+## Cennik i katalog (7.12.2026)
 - [ ] Ceny w euro – wyliczone z cen złotowych po kursie 4,26 zł/€ i zaokrąglone do pełnych euro (np. 10 km = 309 € netto). Do potwierdzenia lub podania własnych.
-- [ ] Ceny 5, 20, 25, 35, 40, 50 km – wyliczone proporcjonalnie z podanych (10 km 1620 zł, 15 km 2200 zł, 30 km 4600 zł brutto). Do potwierdzenia.
-- [ ] Ceny modułów i zestawów – nadal testowe.
-- [ ] 20 km pokazuje 2999,99 zł, obudowa 64,99 zł – patrz `docs/decyzje.md` (zaokrąglenie VAT); decyzja, czy tak zostaje.
-- [ ] Spool Case: masa (do kosztu wysyłki – teraz liczona jako 0 kg), materiał wydruku, wymiary dla poszczególnych długości szpul.
-- [ ] Zdjęcia 1 km i 45 km – w sklepie nie ma takich szpul; jeśli mają być w ofercie, podać ceny i parametry.
-- [ ] `Fiber Optic Spool SPECS.pdf` – można z niego uzupełnić parametry techniczne szpul (wskazać, które dane są aktualne).
+- [ ] Ceny szpul wyliczone tą samą zasadą co 5–50 km: 1 km 947 zł, 2 km 970 zł, 3 km 994 zł, 45 km 7000 zł, 60 km 9400 zł, 90 km 14 200 zł brutto. Do potwierdzenia.
+- [ ] 20 km pokazuje 2999,99 zł, 90 km 14 199,99 zł, obudowa 64,99 zł – patrz `docs/decyzje.md` (zaokrąglenie VAT); decyzja, czy tak zostaje.
+- [ ] Ceny modułów sky i ground oraz zestawów (KIT-25K/30K/35K) – nadal testowe; zestawy nie mają też zdjęć ani parametrów (nie ma ich w PDF).
+- [ ] Stany magazynowe – testowe (np. moduł sky „na stanie”).
+- [ ] 3 km: w PDF masa „0.45g” – przyjęto 0,45 kg (oczywista pomyłka w PDF). 90 km: w PDF „368x192 mm” – przyjęto wysokość 368 mm, średnica 192 mm; materiał obudowy nie podany.
+- [ ] GPSR: producent (nazwa, adres, kontakt) i ostrzeżenia bezpieczeństwa – nadal puste przy wszystkich produktach. Jeśli to Ty składasz produkty w Polsce, możesz figurować jako producent – do potwierdzenia z prawnikiem.
+- [ ] Spool Case: materiał wydruku i wymiary dla poszczególnych długości szpul (masa 150 g – ustawiona).
+- [ ] Moduły: zawartość opakowania (w PDF brak).

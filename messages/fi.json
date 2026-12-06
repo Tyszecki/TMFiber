@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Valokuitukelat ja moduulit miehittämättömiin järjestelmiin",
-    "description": "Valokuitukelat 5–50 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa, Ukrainassa ja Nato-maissa."
+    "description": "Valokuitukelat 1–90 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa, Ukrainassa ja Nato-maissa."
   },
   "Common": {
     "skipToContent": "Siirry sisältöön",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Valokuituyhteys // 5–50 km",
+      "label": "Valokuituyhteys // 1–90 km",
       "title": "Valokuitukelat ja moduulit miehittämättömien alusten ohjaukseen",
-      "subtitle": "Kelat 5–50 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
+      "subtitle": "Kelat 1–90 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
       "ctaShop": "Katso kelat",
       "ctaWholesale": "Tukkutarjouspyyntö"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Kelan pituus",
       "title": "Valitse pituus",
-      "subtitle": "Pituudet 5–50 km.",
+      "subtitle": "Pituudet 1–90 km.",
       "popular": "Paras saatavuus",
       "tileAction": "Kelat {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Yrityksille ja julkisille organisaatioille",
       "text": "Tukkutilaukset, tarjouskilpailut ja säännölliset hankinnat lennokkivalmistajille, integraattoreille ja julkisille organisaatioille.",
-      "point1": "Verottomat hinnat ja määräalennukset tuotteen kohdalla",
+      "point1": "Verottomat hinnat tuotteen kohdalla",
       "point2": "EU-ALV-tunnisteen tarkistus VIES-järjestelmässä ja käännetty verovelvollisuus",
       "point3": "Maksu tilisiirrolla proformalaskua vastaan",
       "point4": "Yksilöllinen tarjous suuremmille määrille",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Paino"
   },
   "Shop": {
-    "intro": "Valokuitukelat 5–50 km, sky- ja ground-moduulit sekä valmiit sarjat.",
+    "intro": "Valokuitukelat 1–90 km, sky- ja ground-moduulit sekä valmiit sarjat.",
     "filtersLabel": "Suodattimet",
     "type": "Tyyppi",
     "all": "Kaikki",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Valokuitukelat ja viestintämoduulit miehittämättömien alusten ohjaukseen valokuidun kautta.",
       "offerTitle": "Valikoima",
-      "offerText": "Valokuitukelat 5–50 km, ilmamoduulit sky, maamoduulit ground ja sarjat. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
+      "offerText": "Valokuitukelat 1–90 km, ilmamoduulit sky, maamoduulit ground ja sarjat. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
       "shopLink": "Katso tuotteet",
       "companyTitle": "Yrityksestä"
     },

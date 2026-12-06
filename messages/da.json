@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fiberoptiske spoler og moduler til ubemandede systemer",
-    "description": "Fiberoptiske spoler på 5–50 km samt sky- og ground-moduler til styring af ubemandede fartøjer via fiber. Salg til virksomheder, institutioner og privatkunder i Polen, EU, Ukraine og NATO-lande."
+    "description": "Fiberoptiske spoler på 1–90 km samt sky- og ground-moduler til styring af ubemandede fartøjer via fiber. Salg til virksomheder, institutioner og privatkunder i Polen, EU, Ukraine og NATO-lande."
   },
   "Common": {
     "skipToContent": "Gå til indhold",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Fiberoptisk forbindelse // 5–50 km",
+      "label": "Fiberoptisk forbindelse // 1–90 km",
       "title": "Fiberoptiske spoler og moduler til styring af ubemandede fartøjer",
-      "subtitle": "Spoler på 5 til 50 km samt luftbårne moduler og jordmoduler. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
+      "subtitle": "Spoler på 1 til 90 km samt luftbårne moduler og jordmoduler. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
       "ctaShop": "Se spoler",
       "ctaWholesale": "Engrosforespørgsel"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spolelængde",
       "title": "Vælg længde",
-      "subtitle": "Længder fra 5 til 50 km.",
+      "subtitle": "Længder fra 1 til 90 km.",
       "popular": "Bedst tilgængelighed",
       "tileAction": "Spoler {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Til virksomheder og institutioner",
       "text": "Engrosordrer, udbud og tilbagevendende indkøb for droneproducenter, integratorer og institutioner.",
-      "point1": "Nettopriser og mængderabatter ved hvert produkt",
+      "point1": "Nettopriser ved hvert produkt",
       "point2": "Kontrol af EU-momsnummer i VIES og omvendt betalingspligt",
       "point3": "Betaling via bankoverførsel mod proformafaktura",
       "point4": "Individuelle tilbud på større mængder",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Vægt"
   },
   "Shop": {
-    "intro": "Fiberoptiske spoler på 5–50 km, sky- og ground-moduler samt komplette sæt.",
+    "intro": "Fiberoptiske spoler på 1–90 km, sky- og ground-moduler samt komplette sæt.",
     "filtersLabel": "Filtre",
     "type": "Type",
     "all": "Alle",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Fiberoptiske spoler og kommunikationsmoduler til styring af ubemandede fartøjer via fiber.",
       "offerTitle": "Sortiment",
-      "offerText": "Fiberoptiske spoler på 5 til 50 km, luftbårne moduler sky, jordmoduler ground og sæt. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
+      "offerText": "Fiberoptiske spoler på 1 til 90 km, luftbårne moduler sky, jordmoduler ground og sæt. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
       "shopLink": "Se produkterne",
       "companyTitle": "Om virksomheden"
     },

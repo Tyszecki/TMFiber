@@ -100,7 +100,7 @@ export default async function HomePage() {
         <Container>
           <SectionHeading id="lengths-title" label={t("lengths.label")} title={t("lengths.title")} />
           <p className="-mt-6 mb-10 max-w-prose text-bone-300">{t("lengths.subtitle")}</p>
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
             {SPOOL_LENGTHS_KM.map((length) => {
               const popular = POPULAR_SPOOL_LENGTHS_KM.includes(length);
               return (

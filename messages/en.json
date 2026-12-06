@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fibre-optic spools and modules for unmanned systems",
-    "description": "Fibre-optic spools from 5 to 50 km and sky and ground modules for fibre-optic control of unmanned vehicles. Supplying companies, institutions and individual customers in Poland, the EU, Ukraine and NATO countries."
+    "description": "Fibre-optic spools from 1 to 90 km and sky and ground modules for fibre-optic control of unmanned vehicles. Supplying companies, institutions and individual customers in Poland, the EU, Ukraine and NATO countries."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Fibre-optic link // 5–50 km",
+      "label": "Fibre-optic link // 1–90 km",
       "title": "Fibre-optic spools and modules for unmanned vehicle control",
-      "subtitle": "Spools from 5 to 50 km in length plus airborne and ground modules. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
+      "subtitle": "Spools from 1 to 90 km in length plus airborne and ground modules. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
       "ctaShop": "View spools",
       "ctaWholesale": "Wholesale enquiry"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spool length",
       "title": "Choose a length",
-      "subtitle": "Lengths from 5 to 50 km.",
+      "subtitle": "Lengths from 1 to 90 km.",
       "popular": "Best availability",
       "tileAction": "{length} km spools"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "For companies and institutions",
       "text": "Wholesale orders, tenders and recurring purchases for UAV manufacturers, integrators and institutions.",
-      "point1": "Net prices and volume discounts shown on each product",
+      "point1": "Net prices shown on each product",
       "point2": "EU VAT number verification in VIES and reverse charge",
       "point3": "Payment by bank transfer against a proforma invoice",
       "point4": "Custom quotes for larger quantities",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Weight"
   },
   "Shop": {
-    "intro": "Fibre-optic spools from 5 to 50 km, sky and ground modules and complete kits.",
+    "intro": "Fibre-optic spools from 1 to 90 km, sky and ground modules and complete kits.",
     "filtersLabel": "Filters",
     "type": "Type",
     "all": "All",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Fibre-optic spools and communication modules for fibre-optic control of unmanned vehicles.",
       "offerTitle": "Products",
-      "offerText": "Fibre-optic spools from 5 to 50 km, sky airborne and ground station modules, and kits. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
+      "offerText": "Fibre-optic spools from 1 to 90 km, sky airborne and ground station modules, and kits. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
       "shopLink": "View products",
       "companyTitle": "About the company"
     },

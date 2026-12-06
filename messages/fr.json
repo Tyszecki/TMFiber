@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Bobines de fibre optique et modules pour systèmes sans pilote",
-    "description": "Bobines de fibre optique de 5 à 50 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE, en Ukraine et dans les pays de l’OTAN."
+    "description": "Bobines de fibre optique de 1 à 90 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE, en Ukraine et dans les pays de l’OTAN."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Liaison par fibre optique // 5–50 km",
+      "label": "Liaison par fibre optique // 1–90 km",
       "title": "Bobines de fibre optique et modules pour le pilotage de véhicules sans pilote",
-      "subtitle": "Bobines de 5 à 50 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
+      "subtitle": "Bobines de 1 à 90 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
       "ctaShop": "Voir les bobines",
       "ctaWholesale": "Demande de devis"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Longueur de bobine",
       "title": "Choisir la longueur",
-      "subtitle": "Longueurs de 5 à 50 km.",
+      "subtitle": "Longueurs de 1 à 90 km.",
       "popular": "Meilleure disponibilité",
       "tileAction": "Bobines {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Pour les entreprises et les institutions",
       "text": "Commandes en gros, appels d’offres et achats récurrents pour les fabricants de drones, les intégrateurs et les institutions.",
-      "point1": "Prix HT et remises sur quantité affichés sur chaque produit",
+      "point1": "Prix HT affichés sur chaque produit",
       "point2": "Vérification du numéro de TVA intracommunautaire dans VIES et autoliquidation",
       "point3": "Paiement par virement sur facture proforma",
       "point4": "Devis personnalisé pour les grandes quantités",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Masse"
   },
   "Shop": {
-    "intro": "Bobines de fibre optique de 5 à 50 km, modules sky et ground et kits complets.",
+    "intro": "Bobines de fibre optique de 1 à 90 km, modules sky et ground et kits complets.",
     "filtersLabel": "Filtres",
     "type": "Type",
     "all": "Tous",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Bobines de fibre optique et modules de communication pour le pilotage de véhicules sans pilote par fibre optique.",
       "offerTitle": "Offre",
-      "offerText": "Bobines de fibre optique de 5 à 50 km, modules embarqués sky, modules sol ground et kits. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
+      "offerText": "Bobines de fibre optique de 1 à 90 km, modules embarqués sky, modules sol ground et kits. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
       "shopLink": "Voir les produits",
       "companyTitle": "L’entreprise"
     },

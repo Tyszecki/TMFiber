@@ -1,12 +1,16 @@
-// Catalogue update requested by the owner on 2026-12-07 (idempotent – safe to run again, also on production):
-//  - spool prices (gross PLN given by the owner for 10/15/30 km, other lengths interpolated linearly),
-//    EUR derived at a fixed rate, no quantity discounts (all tiers above 1 piece removed for every product),
-//  - spool photos from zdjecia_produktow/,
-//  - new product "Spool Case by TMFiber" (3D-printed case, any colour, 65 zł gross for every size).
+// Catalogue update (idempotent – safe to run again, also on the production database):
+//  - all spools from "Fiber Optic Spool SPECS.pdf" (1–90 km): specs, weight, dimensions, descriptions in 10 languages,
+//    photos; prices from the owner (10/15/30 km) and the same steps for the other lengths; EUR derived;
+//  - sky / ground modules: specs, weight, dimensions, descriptions and photos from the PDF (prices unchanged);
+//  - "Spool Case by TMFiber" (3D-printed, any colour, 65 zł gross for every size, 150 g, Made in Poland);
+//  - no quantity discounts (price tiers above 1 piece removed for every product).
+// Content lives in scripts/catalog-data.mjs; photos in zdjecia_produktow/ (PDF photos in zdjecia_produktow/z_pdf/).
 // Usage: node --env-file=.env.local scripts/catalog-update.mjs
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { CASE, LOCALES, MODULES, SPOOL_GROSS_PLN, SPOOL_NAME, SPOOL_TEXT, SPOOLS, spoolSpecs } from "./catalog-data.mjs";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -17,11 +21,6 @@ if (!url || !key) {
 const db = createClient(url, key, { auth: { persistSession: false } });
 const PHOTOS = "zdjecia_produktow";
 const BUCKET = "product-images";
-
-/** Gross consumer prices in PLN. 10/15/30 km from the owner; 20/25/35/40/50 km continue the 15→30 km step
- *  (160 zł per 5 km), 5 km continues the 10→15 km step (116 zł per 5 km). */
-const SPOOL_GROSS_PLN = { 5: 1040, 10: 1620, 15: 2200, 20: 3000, 25: 3800, 30: 4600, 35: 5400, 40: 6200, 50: 7800 };
-const CASE_GROSS_PLN = 65;
 /** PLN per EUR used to derive EUR prices (same ratio as the previous test prices) – to be confirmed by the owner. */
 const EUR_RATE = 4.26;
 
@@ -45,10 +44,18 @@ async function check(promise, what) {
   return data;
 }
 
+async function upsertProduct(sku, fields) {
+  const existing = (await check(db.from("products").select("id").eq("sku", sku), `${sku}: lookup`))[0];
+  if (existing) {
+    await check(db.from("products").update(fields).eq("id", existing.id), `${sku}: update`);
+    return existing.id;
+  }
+  return (await check(db.from("products").insert({ sku, ...fields }).select("id"), `${sku}: insert`))[0].id;
+}
+
 async function setPrices(productId, sku, grossPln) {
   const { net, gross } = netForGross(Math.round(grossPln * 100));
   const eur = eurNet(net);
-  await check(db.from("product_prices").delete().eq("product_id", productId).gt("min_qty", 1), `${sku}: remove tiers`);
   await check(
     db.from("product_prices").upsert(
       [
@@ -60,165 +67,108 @@ async function setPrices(productId, sku, grossPln) {
     `${sku}: prices`,
   );
   const exact = gross === Math.round(grossPln * 100) ? "" : `  (dokładnie ${grossPln} zł nie da się uzyskać z ceny netto)`;
-  console.log(`${sku.padEnd(8)} ${(gross / 100).toFixed(2)} zł brutto = ${(net / 100).toFixed(2)} zł netto | ${(eur / 100).toFixed(2)} € netto${exact}`);
+  console.log(`${sku.padEnd(8)} ${(gross / 100).toFixed(2).padStart(9)} zł brutto = ${(net / 100).toFixed(2)} zł netto | ${(eur / 100).toFixed(2)} € netto${exact}`);
 }
 
 async function setImages(productId, sku, files) {
   const rows = [];
   for (const [i, f] of files.entries()) {
     const body = await readFile(join(PHOTOS, f.file));
-    const path = `${sku}/${f.file}`;
-    await check(
-      db.storage.from(BUCKET).upload(path, body, { contentType: f.file.endsWith(".png") ? "image/png" : "image/jpeg", upsert: true }),
-      `${sku}: upload ${f.file}`,
-    );
+    const path = `${sku}/${f.file.replace(/^.*\//, "")}`;
+    const contentType = f.file.endsWith(".png") ? "image/png" : "image/jpeg";
+    await check(db.storage.from(BUCKET).upload(path, body, { contentType, upsert: true }), `${sku}: upload ${f.file}`);
     rows.push({ product_id: productId, storage_path: path, alt: f.alt, position: i });
   }
   await check(db.from("product_images").delete().eq("product_id", productId), `${sku}: old images`);
   await check(db.from("product_images").insert(rows), `${sku}: images`);
 }
 
-// ---------------------------------------------------------------- spools
-const spools = await check(db.from("products").select("id, sku, length_km, sort_order").eq("type", "spool"), "spools");
-console.log("== Szpule");
-for (const s of spools.sort((a, b) => a.length_km - b.length_km)) {
-  const gross = SPOOL_GROSS_PLN[s.length_km];
-  if (!gross) {
-    console.log(`${s.sku}: brak ceny dla ${s.length_km} km – pominięto`);
-    continue;
+/** Upserts translations; existing names and slugs are kept so that product URLs do not change. */
+async function setTranslations(productId, sku, rowFor) {
+  const existing = await check(db.from("product_translations").select("locale").eq("product_id", productId), `${sku}: translations`);
+  const have = new Set(existing.map((t) => t.locale));
+  for (const locale of LOCALES) {
+    const { name, slug, ...content } = rowFor(locale);
+    if (have.has(locale)) {
+      await check(db.from("product_translations").update(content).eq("product_id", productId).eq("locale", locale), `${sku}: ${locale}`);
+    } else {
+      await check(db.from("product_translations").insert({ product_id: productId, locale, name, slug, ...content }), `${sku}: ${locale}`);
+    }
   }
-  await setPrices(s.id, s.sku, gross);
-  await setImages(s.id, s.sku, [
-    { file: `${s.length_km}km_TMFiber.png`, alt: { pl: `Szpula światłowodowa ${s.length_km} km TMFiber`, en: `TMFiber ${s.length_km} km fibre-optic spool` } },
-  ]);
 }
 
-// ---------------------------------------------------------------- no quantity discounts anywhere
-const others = await check(db.from("products").select("id, sku").neq("type", "spool"), "other products");
-for (const p of others) await check(db.from("product_prices").delete().eq("product_id", p.id).gt("min_qty", 1), `${p.sku}: remove tiers`);
-console.log(`== Usunięto rabaty ilościowe także w ${others.length} pozostałych produktach`);
+const skuFor = (km) => `SP-${String(km).padStart(2, "0")}K`;
+const alt = (km) => ({ pl: `Szpula światłowodowa ${km} km TMFiber`, en: `TMFiber ${km} km fibre-optic spool` });
+const DETAILS = [
+  { file: "z_pdf/szpula_przod.jpg", alt: { pl: "Szpula – strona przyłączeniowa ze złączem", en: "Spool – connection end with connector" } },
+  { file: "z_pdf/szpula_dysza.jpg", alt: { pl: "Szpula – zakrzywiona dysza wylotowa", en: "Spool – curved outlet nozzle" } },
+  { file: "z_pdf/szpula_tyl.jpg", alt: { pl: "Szpula – strona tylna", en: "Spool – tail end" } },
+];
+
+// ---------------------------------------------------------------- spools
+console.log("== Szpule");
+for (const [kmKey, s] of Object.entries(SPOOLS)) {
+  const km = Number(kmKey);
+  const sku = skuFor(km);
+  const id = await upsertProduct(sku, {
+    type: "spool",
+    status: "active",
+    length_km: km,
+    weight_kg: s.kg,
+    dimensions_mm: { diameter: s.dia, height: s.h },
+    specs: spoolSpecs(km),
+    allow_preorder: true,
+    sort_order: km, // lengths in ascending order
+  });
+  await setTranslations(id, sku, (locale) => {
+    const [name, slug] = SPOOL_NAME[locale](km);
+    const t = SPOOL_TEXT[locale](km);
+    return { name, slug, short_description: t.short, description_md: t.body, in_the_box: t.box };
+  });
+  await check(db.from("product_prices").delete().eq("product_id", id).gt("min_qty", 1), `${sku}: remove tiers`);
+  await setPrices(id, sku, SPOOL_GROSS_PLN[km]);
+  const ownerPhoto = `${km}km_TMFiber.png`;
+  const pdfPhoto = { file: `z_pdf/szpula_${km}km.jpg`, alt: alt(km) };
+  const images = existsSync(join(PHOTOS, ownerPhoto)) ? [{ file: ownerPhoto, alt: alt(km) }, pdfPhoto] : [pdfPhoto];
+  await setImages(id, sku, km >= 40 ? [...images, ...DETAILS] : images);
+}
+
+// ---------------------------------------------------------------- modules (prices unchanged)
+console.log("== Moduły (ceny bez zmian)");
+for (const [sku, m] of Object.entries(MODULES)) {
+  const existing = (await check(db.from("products").select("id").eq("sku", sku), `${sku}: lookup`))[0];
+  if (!existing) {
+    console.log(`${sku}: brak w bazie – pominięto`);
+    continue;
+  }
+  await check(db.from("products").update({ weight_kg: m.kg, dimensions_mm: m.dims, specs: m.specs }).eq("id", existing.id), `${sku}: update`);
+  await setTranslations(existing.id, sku, (locale) => ({ short_description: m.text[locale][0], description_md: m.text[locale][1] }));
+  await setImages(existing.id, sku, m.images);
+  console.log(`${sku}: parametry, opisy i zdjęcia zaktualizowane`);
+}
 
 // ---------------------------------------------------------------- Spool Case by TMFiber
-const CASE_SKU = "CASE-3D";
-const lastSpool = Math.max(...spools.map((s) => s.sort_order));
-let caseProduct = (await check(db.from("products").select("id").eq("sku", CASE_SKU), "case lookup"))[0];
-const caseFields = { type: "accessory", status: "active", stock_qty: 0, allow_preorder: true, sort_order: lastSpool + 1 };
-if (caseProduct) await check(db.from("products").update(caseFields).eq("id", caseProduct.id), "case update");
-else caseProduct = (await check(db.from("products").insert({ sku: CASE_SKU, ...caseFields }).select("id"), "case insert"))[0];
-
-const NAME = "Spool Case by TMFiber";
-const SLUG = "spool-case-tmfiber";
-const T = {
-  pl: {
-    short: "Obudowa szpuli drukowana w 3D – w dowolnym kolorze, jedna cena niezależnie od wielkości.",
-    body: [
-      "**Spool Case by TMFiber** to obudowa szpuli światłowodowej drukowana w technologii 3D.",
-      "- Zdecydowanie wzmacnia odporność szpuli na uszkodzenia.\n- Drukowana w dowolnym kolorze: barwy maskujące mogą zapewnić zwiększony kamuflaż, a jaskrawe kolory – przeciwnie – dobrą widoczność szpuli.\n- Obudowę dobieramy do wielkości szpuli. Cena jest taka sama dla każdej wielkości.",
-      "Na zdjęciach: przykładowa obudowa, komplet obudów dla różnych długości szpul oraz przykłady kolorów.",
-      "Kolor i długość szpuli, do której ma pasować obudowa, prosimy podać w zapytaniu o ofertę.",
-    ],
-  },
-  en: {
-    short: "3D-printed spool case – any colour, one price for every size.",
-    body: [
-      "**Spool Case by TMFiber** is a 3D-printed case for fibre-optic spools.",
-      "- Significantly increases the spool's resistance to damage.\n- Printed in any colour: camouflage colours can provide increased concealment, while bright colours do the opposite and keep the spool clearly visible.\n- The case is matched to the size of the spool. The price is the same for every size.",
-      "Photos: an example case, a set of cases for different spool lengths and examples of colours.",
-      "Please state the colour and the spool length the case should fit in your quote request.",
-    ],
-  },
-  uk: {
-    short: "Корпус для котушки, надрукований на 3D-принтері, – будь-якого кольору, одна ціна незалежно від розміру.",
-    body: [
-      "**Spool Case by TMFiber** – корпус для оптоволоконної котушки, виготовлений методом 3D-друку.",
-      "- Суттєво підвищує стійкість котушки до пошкоджень.\n- Друкується в будь-якому кольорі: маскувальні кольори можуть забезпечити кращий камуфляж, а яскраві – навпаки, добру помітність котушки.\n- Корпус підбираємо під розмір котушки. Ціна однакова для будь-якого розміру.",
-      "На фото: приклад корпусу, комплект корпусів для котушок різної довжини та приклади кольорів.",
-      "Колір і довжину котушки, до якої має підійти корпус, просимо вказати в запиті пропозиції.",
-    ],
-  },
-  de: {
-    short: "3D-gedrucktes Spulengehäuse – in jeder Farbe, ein Preis für jede Größe.",
-    body: [
-      "**Spool Case by TMFiber** ist ein 3D-gedrucktes Gehäuse für Glasfaserspulen.",
-      "- Erhöht die Widerstandsfähigkeit der Spule gegen Beschädigungen deutlich.\n- In jeder Farbe gedruckt: Tarnfarben können für eine bessere Tarnung sorgen, leuchtende Farben dagegen für gute Sichtbarkeit der Spule.\n- Das Gehäuse wird passend zur Spulengröße gefertigt. Der Preis ist für jede Größe gleich.",
-      "Auf den Fotos: ein Beispielgehäuse, ein Satz Gehäuse für verschiedene Spulenlängen und Farbbeispiele.",
-      "Bitte geben Sie Farbe und Spulenlänge, zu der das Gehäuse passen soll, in Ihrer Angebotsanfrage an.",
-    ],
-  },
-  fr: {
-    short: "Boîtier de bobine imprimé en 3D – dans la couleur de votre choix, un prix unique quelle que soit la taille.",
-    body: [
-      "**Spool Case by TMFiber** est un boîtier imprimé en 3D pour bobines de fibre optique.",
-      "- Renforce nettement la résistance de la bobine aux dommages.\n- Imprimé dans n’importe quelle couleur : les teintes de camouflage peuvent offrir une meilleure dissimulation, les couleurs vives au contraire une bonne visibilité de la bobine.\n- Le boîtier est adapté à la taille de la bobine. Le prix est identique pour toutes les tailles.",
-      "Sur les photos : un exemple de boîtier, un ensemble de boîtiers pour différentes longueurs de bobine et des exemples de couleurs.",
-      "Merci d’indiquer la couleur et la longueur de bobine concernée dans votre demande de devis.",
-    ],
-  },
-  it: {
-    short: "Custodia per bobina stampata in 3D – in qualsiasi colore, un unico prezzo per ogni misura.",
-    body: [
-      "**Spool Case by TMFiber** è una custodia stampata in 3D per bobine in fibra ottica.",
-      "- Aumenta nettamente la resistenza della bobina ai danni.\n- Stampata in qualsiasi colore: i colori mimetici possono offrire un mimetismo maggiore, i colori vivaci al contrario una buona visibilità della bobina.\n- La custodia viene adattata alla misura della bobina. Il prezzo è lo stesso per ogni misura.",
-      "Nelle foto: una custodia di esempio, un set di custodie per bobine di diverse lunghezze ed esempi di colori.",
-      "Indicate il colore e la lunghezza della bobina a cui deve adattarsi la custodia nella richiesta di offerta.",
-    ],
-  },
-  sv: {
-    short: "3D-printat spolhölje – i valfri färg, samma pris oavsett storlek.",
-    body: [
-      "**Spool Case by TMFiber** är ett 3D-printat hölje för fiberoptiska spolar.",
-      "- Ökar spolens motståndskraft mot skador avsevärt.\n- Printas i valfri färg: kamouflagefärger kan ge bättre kamouflage, medan klara färger tvärtom gör spolen väl synlig.\n- Höljet anpassas efter spolens storlek. Priset är detsamma för alla storlekar.",
-      "På bilderna: ett exempelhölje, en uppsättning höljen för olika spollängder och färgexempel.",
-      "Ange färg och den spollängd höljet ska passa i din offertförfrågan.",
-    ],
-  },
-  da: {
-    short: "3D-printet spolehus – i valgfri farve, samme pris uanset størrelse.",
-    body: [
-      "**Spool Case by TMFiber** er et 3D-printet hus til fiberoptiske spoler.",
-      "- Øger spolens modstandsdygtighed over for skader markant.\n- Printes i valgfri farve: camouflagefarver kan give bedre camouflage, mens klare farver omvendt gør spolen let at se.\n- Huset tilpasses spolens størrelse. Prisen er den samme for alle størrelser.",
-      "På billederne: et eksempel på et hus, et sæt huse til forskellige spolelængder og farveeksempler.",
-      "Angiv venligst farve og den spolelængde, huset skal passe til, i din tilbudsforespørgsel.",
-    ],
-  },
-  nb: {
-    short: "3D-printet spolehus – i valgfri farge, samme pris uansett størrelse.",
-    body: [
-      "**Spool Case by TMFiber** er et 3D-printet hus for fiberoptiske spoler.",
-      "- Øker spolens motstandsdyktighet mot skader betydelig.\n- Printes i valgfri farge: kamuflasjefarger kan gi bedre kamuflasje, mens klare farger tvert imot gjør spolen godt synlig.\n- Huset tilpasses spolens størrelse. Prisen er den samme for alle størrelser.",
-      "På bildene: et eksempelhus, et sett hus for ulike spolelengder og fargeeksempler.",
-      "Oppgi farge og hvilken spolelengde huset skal passe til, i tilbudsforespørselen.",
-    ],
-  },
-  fi: {
-    short: "3D-tulostettu kelan kotelo – mikä tahansa väri, sama hinta koosta riippumatta.",
-    body: [
-      "**Spool Case by TMFiber** on 3D-tulostettu kotelo valokuitukeloille.",
-      "- Parantaa selvästi kelan kestävyyttä vaurioita vastaan.\n- Tulostetaan missä tahansa värissä: maastovärit voivat parantaa naamiointia, kirkkaat värit päinvastoin tekevät kelasta hyvin näkyvän.\n- Kotelo sovitetaan kelan kokoon. Hinta on sama kaikille ko'oille.",
-      "Kuvissa: esimerkkikotelo, kotelosarja eripituisille keloille ja väriesimerkkejä.",
-      "Ilmoita tarjouspyynnössä väri ja kelan pituus, johon kotelon tulee sopia.",
-    ],
-  },
-};
-await check(
-  db.from("product_translations").upsert(
-    Object.entries(T).map(([locale, v]) => ({
-      product_id: caseProduct.id,
-      locale,
-      name: NAME,
-      slug: SLUG,
-      short_description: v.short,
-      description_md: v.body.join("\n\n"),
-    })),
-    { onConflict: "product_id,locale" },
-  ),
-  "case translations",
-);
 console.log("== Spool Case by TMFiber");
-await setPrices(caseProduct.id, CASE_SKU, CASE_GROSS_PLN);
-await setImages(caseProduct.id, CASE_SKU, [
-  { file: "Examle_3DPrint_TMFiber.jpg", alt: { pl: "Spool Case by TMFiber – przykładowa obudowa w kolorze oliwkowym", en: "Spool Case by TMFiber – example case in olive green" } },
-  { file: "SetColor_3DPrint_TMFiber.jpg", alt: { pl: "Obudowy Spool Case w różnych kolorach", en: "Spool Case cases in various colours" } },
-  { file: "Set_3DPrint_TMFiber.jpg", alt: { pl: "Komplet obudów Spool Case dla szpul różnej długości", en: "Set of Spool Case cases for spools of different lengths" } },
-]);
+const caseId = await upsertProduct(CASE.sku, {
+  type: "accessory",
+  status: "active",
+  stock_qty: 0,
+  allow_preorder: true,
+  weight_kg: CASE.kg,
+  specs: CASE.specs,
+  sort_order: 95,
+});
+await setTranslations(caseId, CASE.sku, (locale) => ({
+  name: CASE.name,
+  slug: CASE.slug,
+  short_description: CASE.text[locale].short,
+  description_md: CASE.text[locale].body.join("\n\n"),
+}));
+await setPrices(caseId, CASE.sku, CASE.grossPln);
+await setImages(caseId, CASE.sku, CASE.images);
+
+// ---------------------------------------------------------------- no quantity discounts anywhere
+const all = await check(db.from("products").select("id, sku"), "all products");
+for (const p of all) await check(db.from("product_prices").delete().eq("product_id", p.id).gt("min_qty", 1), `${p.sku}: remove tiers`);
+console.log(`== Bez rabatów ilościowych (${all.length} produktów)`);
 console.log("Gotowe.");

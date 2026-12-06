@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Szpule światłowodowe i moduły do bezzałogowców",
-    "description": "Szpule światłowodowe 5–50 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE, na Ukrainie i w krajach NATO."
+    "description": "Szpule światłowodowe 1–90 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE, na Ukrainie i w krajach NATO."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -72,9 +72,9 @@
   },
   "Home": {
     "hero": {
-      "label": "Łączność światłowodowa // 5–50 km",
+      "label": "Łączność światłowodowa // 1–90 km",
       "title": "Szpule światłowodowe i moduły do sterowania bezzałogowcami",
-      "subtitle": "Szpule o długości od 5 do 50 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
+      "subtitle": "Szpule o długości od 1 do 90 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
       "ctaShop": "Zobacz szpule",
       "ctaWholesale": "Zapytanie hurtowe"
     },
@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Długość szpuli",
       "title": "Wybierz długość",
-      "subtitle": "Dostępne długości od 5 do 50 km.",
+      "subtitle": "Dostępne długości od 1 do 90 km.",
       "popular": "Największa dostępność",
       "tileAction": "Szpule {length} km"
     },
@@ -100,7 +100,7 @@
       "label": "B2B",
       "title": "Dla firm i instytucji",
       "text": "Obsługa zamówień hurtowych, przetargów i zakupów cyklicznych dla producentów bezzałogowców, integratorów i instytucji.",
-      "point1": "Ceny netto i rabaty ilościowe widoczne przy produkcie",
+      "point1": "Ceny netto widoczne przy każdym produkcie",
       "point2": "Weryfikacja numeru VAT-UE w systemie VIES i odwrotne obciążenie",
       "point3": "Płatność przelewem na podstawie faktury proforma",
       "point4": "Indywidualna wycena większych ilości",
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Masa"
   },
   "Shop": {
-    "intro": "Szpule światłowodowe od 5 do 50 km, moduły sky i ground oraz kompletne zestawy.",
+    "intro": "Szpule światłowodowe od 1 do 90 km, moduły sky i ground oraz kompletne zestawy.",
     "filtersLabel": "Filtry",
     "type": "Typ",
     "all": "Wszystkie",
@@ -689,7 +689,7 @@
     "about": {
       "intro": "Szpule światłowodowe i moduły komunikacyjne do sterowania bezzałogowcami przez światłowód.",
       "offerTitle": "Oferta",
-      "offerText": "Szpule światłowodowe o długości od 5 do 50 km, moduły pokładowe sky i naziemne ground oraz zestawy. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
+      "offerText": "Szpule światłowodowe o długości od 1 do 90 km, moduły pokładowe sky i naziemne ground oraz zestawy. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
       "shopLink": "Zobacz produkty",
       "companyTitle": "O firmie"
     },
