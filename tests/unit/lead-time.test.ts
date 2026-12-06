@@ -50,3 +50,34 @@ describe("estimateShipWindow", () => {
     });
   });
 });
+
+import { addBusinessDays, orderShipWindow } from "@/lib/lead-time";
+
+describe("addBusinessDays / orderShipWindow", () => {
+  it("skips weekends", () => {
+    expect(addBusinessDays("2026-12-04", 1)).toBe("2026-12-07"); // Fri -> Mon
+    expect(addBusinessDays("2026-12-07", 3)).toBe("2026-12-10");
+  });
+
+  it("uses 1–3 working days when everything is in stock", () => {
+    expect(orderShipWindow(new Date("2026-12-04T10:00:00Z"), [{ availability: { kind: "in_stock" } }])).toEqual({
+      from: "2026-12-07",
+      to: "2026-12-09",
+    });
+  });
+
+  it("uses the longest pre-order lead time", () => {
+    const now = new Date("2026-12-06T10:00:00Z");
+    expect(
+      orderShipWindow(now, [
+        { availability: { kind: "in_stock" } },
+        { availability: { kind: "preorder", leadTime: { min: 14, max: 21 } } },
+        { availability: { kind: "preorder", leadTime: { min: 21, max: 28 } } },
+      ]),
+    ).toEqual({ from: "2026-12-27", to: "2027-01-03" });
+  });
+
+  it("returns null when an item is unavailable", () => {
+    expect(orderShipWindow(new Date(), [{ availability: { kind: "unavailable" } }])).toBeNull();
+  });
+});

@@ -88,3 +88,32 @@ describe("dev seed", () => {
     expect(shipping.rows[0].value.is_test_data).toBe(true);
   });
 });
+
+describe("consume_order_stock", () => {
+  it("decreases stock once per order and never below zero", async () => {
+    const d = await createTestDb({ seeds: ["seed.sql"] });
+    await d.exec("update public.products set stock_qty = 3 where sku in ('SP-25K', 'MOD-SKY')");
+    const { rows } = await d.query<{ id: string }>(`insert into public.orders (email, customer_type, billing_address,
+      shipping_address, shipping_country, currency, subtotal_net, vat_total, total_gross, vat_scheme, payment_method)
+      values ('a@b.c', 'consumer', '{}', '{}', 'PL', 'PLN', 1, 0, 1, 'domestic', 'stripe') returning id`);
+    const orderId = rows[0].id;
+    await d.query(`insert into public.order_items (order_id, product_id, sku, name_snapshot, qty, unit_net, vat_rate, line_net, line_vat, line_gross)
+      select $1, id, sku, sku, case when sku = 'SP-25K' then 2 else 5 end, 1, 23, 1, 0, 1 from public.products where sku in ('SP-25K', 'MOD-SKY')`, [orderId]);
+    const call = () =>
+      as(d, { role: "service_role" }, async () =>
+        (await d.query<{ r: boolean }>("select public.consume_order_stock($1) as r", [orderId])).rows[0].r,
+      );
+    expect(await call()).toBe(true);
+    expect(await call()).toBe(false);
+    const stock = await d.query<{ sku: string; stock_qty: number }>(
+      "select sku, stock_qty from public.products where sku in ('SP-25K', 'MOD-SKY') order by sku",
+    );
+    expect(stock.rows).toEqual([
+      { sku: "MOD-SKY", stock_qty: 0 },
+      { sku: "SP-25K", stock_qty: 1 },
+    ]);
+    await as(d, { role: "anon" }, async () => {
+      await expect(d.query("select public.consume_order_stock($1)", [orderId])).rejects.toThrow(/permission denied/);
+    });
+  });
+});

@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Fonts read from disk by the proforma PDF renderer.
+  outputFileTracingIncludes: { "/**": ["./src/lib/pdf/fonts/*.woff"] },
   turbopack: {
     rules: {
       "*.css": {

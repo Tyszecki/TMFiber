@@ -12,3 +12,22 @@ export const DEFAULT_ALLOWED_COUNTRIES = [...EU_COUNTRIES, "UA", ...NATO_NON_EU_
 
 /** Permanently blocked destinations, regardless of settings. */
 export const BLOCKED_COUNTRIES = ["RU", "BY"] as const;
+
+export function isEuCountry(code: string): boolean {
+  return (EU_COUNTRIES as readonly string[]).includes(code.toUpperCase());
+}
+
+export function isBlockedCountry(code: string): boolean {
+  return (BLOCKED_COUNTRIES as readonly string[]).includes(code.toUpperCase());
+}
+
+/** Countries the shop ships to: settings list minus the hard-blocked ones. */
+export function shippableCountries(allowed: readonly string[]): string[] {
+  return [...new Set(allowed.map((c) => c.toUpperCase()))].filter((c) => /^[A-Z]{2}$/.test(c) && !isBlockedCountry(c));
+}
+
+/** VAT number prefix used by VIES (Greece is "EL", not "GR"). */
+export function vatPrefixForCountry(code: string): string {
+  const upper = code.toUpperCase();
+  return upper === "GR" ? "EL" : upper;
+}

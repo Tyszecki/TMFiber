@@ -1,0 +1,38 @@
+{
+  "AdminEmails": {
+    "newOrder": {
+      "subject": "Nowe zamówienie {number} – {total}",
+      "intro": "Wpłynęło nowe zamówienie.",
+      "paid": "Status płatności: opłacone.",
+      "awaitingTransfer": "Status płatności: oczekuje na przelew (proforma wysłana klientowi)."
+    },
+    "verification": {
+      "subject": "Zamówienie {number} wymaga weryfikacji",
+      "intro": "Opłacone zamówienie zostało wstrzymane do weryfikacji. Powody:"
+    },
+    "customer": "Klient",
+    "customerType": {
+      "consumer": "osoba prywatna",
+      "business": "firma"
+    },
+    "country": "Kraj dostawy",
+    "total": "Wartość brutto",
+    "vatScheme": "Schemat VAT",
+    "openInPanel": "Otwórz w panelu administratora",
+    "flags": {
+      "vat_id_invalid": "numer VAT nieważny w VIES",
+      "vies_unavailable": "VIES niedostępny – numer VAT niezweryfikowany",
+      "end_user_statement_missing": "brak oświadczenia o użytkowniku końcowym powyżej progu",
+      "shipping_country_differs": "kraj dostawy inny niż kraj firmy",
+      "ua_restricted_region": "adres dostawy w obwodzie wymagającym weryfikacji (Ukraina)",
+      "new_customer_large_quantity": "duża ilość od nowego klienta"
+    },
+    "summary": {
+      "net": "Wartość netto",
+      "shipping": "Dostawa netto",
+      "vat": "VAT",
+      "total": "Wartość brutto"
+    },
+    "seller": "Sprzedawca"
+  }
+}

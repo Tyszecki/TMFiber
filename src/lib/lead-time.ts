@@ -46,3 +46,41 @@ export function estimateShipWindow(now: Date, leadTime: LeadTimeDays): { from: s
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   return { from: iso(addDays(today, leadTime.min)), to: iso(addDays(today, leadTime.max)) };
 }
+
+/** Adds working days (Mon–Fri) to a YYYY-MM-DD date. Public holidays are not considered. */
+export function addBusinessDays(isoDate: string, days: number): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  let added = 0;
+  while (added < days) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    const dow = d.getUTCDay();
+    if (dow !== 0 && dow !== 6) added++;
+  }
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Dispatch window stored with an order: in-stock items 1–3 working days, otherwise the
+ * longest pre-order lead time among the items.
+ */
+export function orderShipWindow(
+  now: Date,
+  items: { availability: Availability }[],
+): { from: string; to: string } | null {
+  if (!items.length || items.some((i) => i.availability.kind === "unavailable")) return null;
+  const preorders = items
+    .map((i) => i.availability)
+    .filter((a): a is Extract<Availability, { kind: "preorder" }> => a.kind === "preorder");
+  if (!preorders.length) {
+    const today = warsawDate(now);
+    return {
+      from: addBusinessDays(today, IN_STOCK_DISPATCH_BUSINESS_DAYS.min),
+      to: addBusinessDays(today, IN_STOCK_DISPATCH_BUSINESS_DAYS.max),
+    };
+  }
+  const lead = {
+    min: Math.max(...preorders.map((p) => p.leadTime.min)),
+    max: Math.max(...preorders.map((p) => p.leadTime.max)),
+  };
+  return estimateShipWindow(now, lead);
+}

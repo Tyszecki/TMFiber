@@ -241,6 +241,8 @@ export type Database = {
           delivered_at: string | null;
           created_at: string;
           updated_at: string;
+          stock_consumed_at: string | null;
+          payment_due_date: string | null;
         };
         Insert: {
           id?: string;
@@ -289,6 +291,8 @@ export type Database = {
           delivered_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          stock_consumed_at?: string | null;
+          payment_due_date?: string | null;
         };
         Update: {
           id?: string;
@@ -337,6 +341,8 @@ export type Database = {
           delivered_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          stock_consumed_at?: string | null;
+          payment_due_date?: string | null;
         };
         Relationships: [
 
@@ -893,6 +899,12 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      consume_order_stock: {
+        Args: {
+          p_order_id: string;
+        };
+        Returns: boolean;
+      };
       is_admin: {
         Args: never;
         Returns: boolean;
