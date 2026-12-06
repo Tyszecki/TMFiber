@@ -47,9 +47,9 @@ describe("settings forms", () => {
   });
 
   it("builds company data and filters invalid notification e-mails", () => {
-    expect(build("company", { legal_name: "TMfiber", street: "A 1", postal_code: "00-001", city: "Warszawa", country: "pl", phones: "+48 1\n+48 2" })).toMatchObject({
+    expect(build("company", { legal_name: "TMFiber", street: "A 1", postal_code: "00-001", city: "Warszawa", country: "pl", phones: "+48 1\n+48 2" })).toMatchObject({
       ok: true,
-      value: { legal_name: "TMfiber", address: { country: "PL" }, phones: ["+48 1", "+48 2"] },
+      value: { legal_name: "TMFiber", address: { country: "PL" }, phones: ["+48 1", "+48 2"] },
     });
     expect(build("notification_emails", { orders: "a@b.pl, nope", verification: "", rfq: "", withdrawals: "" })).toEqual({
       ok: true,

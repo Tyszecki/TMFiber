@@ -12,7 +12,7 @@ const contactPerson = z.object({
 });
 
 export const companySchema = z.object({
-  brand_name: z.string().default("TMfiber"),
+  brand_name: z.string().default("TMFiber"),
   legal_name: z.string().nullable().default(null),
   address: z
     .object({
@@ -82,7 +82,7 @@ export type PublicSettings = {
 };
 
 export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
-  company: companySchema.parse({ legal_name: "TMfiber", phones: ["+48 691 109 100", "+48 514 259 564"] }),
+  company: companySchema.parse({ legal_name: "TMFiber", phones: ["+48 691 109 100", "+48 514 259 564"] }),
   euResponsiblePerson: null,
   returnAddress: null,
   leadTimeDays: { ...DEFAULT_LEAD_TIME_DAYS },

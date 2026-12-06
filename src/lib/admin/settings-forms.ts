@@ -50,7 +50,7 @@ export function buildSettingValue(key: SettingsKey, get: Get, getAll: (name: str
   switch (key) {
     case "company":
       return check(companySchema, {
-        brand_name: get("brand_name") || "TMfiber",
+        brand_name: get("brand_name") || "TMFiber",
         legal_name: get("legal_name") || null,
         address: get("street") ? { street: get("street"), postal_code: get("postal_code"), city: get("city"), country: (get("country") || "PL").toUpperCase() } : null,
         vat_id: get("vat_id") || null,

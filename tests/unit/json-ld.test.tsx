@@ -13,7 +13,7 @@ const product = {
 
 describe("JSON-LD", () => {
   it("builds a Product with a pre-order Offer and gross price", () => {
-    const ld = productLd(product, { url: "https://x/pl/produkt/a", currency: "PLN", vatRate: 23, brand: "TMfiber" });
+    const ld = productLd(product, { url: "https://x/pl/produkt/a", currency: "PLN", vatRate: 23, brand: "TMFiber" });
     expect(ld.offers).toMatchObject({ price: "1230.00", priceCurrency: "PLN", availability: "https://schema.org/PreOrder" });
     expect(productLd(product, { url: "u", currency: "EUR", vatRate: 23, brand: "B" }).offers).toBeUndefined();
   });

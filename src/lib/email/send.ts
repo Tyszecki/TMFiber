@@ -44,7 +44,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
     return { ok: true, id: null, skipped: true };
   }
   resend ??= new Resend(process.env.RESEND_API_KEY);
-  const from = process.env.EMAIL_FROM?.trim() || "TMfiber <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM?.trim() || "TMFiber <onboarding@resend.dev>";
   const { data, error } = await resend.emails.send(
     {
       from,

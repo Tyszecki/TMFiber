@@ -7,7 +7,7 @@ import { company, orderFixture } from "@/emails/fixtures";
 describe("customer e-mails", () => {
   it("bank transfer e-mail has bank details, totals and the withdrawal link", async () => {
     const mail = await composeCustomerEmail("order_placed_bank", orderFixture(), company, {
-      bankAccount: { holder: "TMfiber", iban: "PL00 0000 0000 0000 0000 0000 0000" },
+      bankAccount: { holder: "TMFiber", iban: "PL00 0000 0000 0000 0000 0000 0000" },
     });
     expect(mail.subject).toBe("Zamówienie ZS-2026-000042 – dane do przelewu");
     expect(mail.html).toContain("PL00 0000 0000 0000 0000 0000 0000");
@@ -58,7 +58,7 @@ describe("proforma PDF", () => {
     const uk = await renderProformaPdf({
       order: orderFixture({ locale: "uk", currency: "EUR", vat_scheme: "export_zero" }),
       company,
-      bankAccount: { holder: "TMfiber", iban: "PL00", swift: "XXXXPLPW" },
+      bankAccount: { holder: "TMFiber", iban: "PL00", swift: "XXXXPLPW" },
     });
     expect(uk.subarray(0, 5).toString()).toBe("%PDF-");
   });

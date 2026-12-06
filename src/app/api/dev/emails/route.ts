@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   const mail = template.startsWith("admin_")
     ? await composeAdminEmail(template === "admin_verification" ? "verification" : "new_order", order, company)
     : await composeCustomerEmail(template as CustomerEmailKind, order, company, {
-        bankAccount: { holder: company.legal_name ?? "TMfiber", iban: "PL00 0000 0000 0000 0000 0000 0000", swift: "TESTPLPW" },
+        bankAccount: { holder: company.legal_name ?? "TMFiber", iban: "PL00 0000 0000 0000 0000 0000 0000", swift: "TESTPLPW" },
       });
   return new Response(mail.html, { headers: { "Content-Type": "text/html; charset=utf-8", "X-Subject": encodeURIComponent(mail.subject) } });
 }

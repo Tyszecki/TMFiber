@@ -4,11 +4,11 @@ Lista danych, których nie wolno wymyślać. Sklep nie przyjmie zamówień w pro
 najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w panelu admina).
 
 ## Marka i firma
-- [x] Nazwa marki: TMfiber
+- [x] Nazwa marki: TMFiber
 - [ ] Domena sklepu – zmienna `NEXT_PUBLIC_SITE_URL`
-- [x] Nazwa firmy: TMfiber
+- [x] Nazwa firmy: TMFiber
 - [x] Telefony: +48 691 109 100, +48 514 259 564
-- [ ] Adres firmy, NIP, e-mail kontaktowy (oraz pełna nazwa rejestrowa, jeśli inna niż TMfiber)
+- [ ] Adres firmy, NIP, e-mail kontaktowy (oraz pełna nazwa rejestrowa, jeśli inna niż TMFiber)
 - [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
 - [ ] Adres do zwrotów towaru (odstąpienie od umowy)
 - [ ] Importer / podmiot odpowiedzialny w UE (dane do bloku GPSR na karcie produktu) – jeśli to Twoja firma, wystarczą jej dane

@@ -4,7 +4,7 @@ import { DEFAULT_PUBLIC_SETTINGS } from "@/lib/settings/schema";
 
 export const company = {
   ...DEFAULT_PUBLIC_SETTINGS.company,
-  legal_name: "TMfiber",
+  legal_name: "TMFiber",
   address: { street: "Testowa 1", postal_code: "00-001", city: "Warszawa", country: "PL" },
   vat_id: "PL0000000000",
   email: "test@example.com",

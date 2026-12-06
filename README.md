@@ -104,7 +104,7 @@ Podgląd wszystkich e-maili w 10 językach (tryb deweloperski): http://localhost
 1. Konto: https://resend.com → **API Keys** → **Create API key** → wpisz w `.env.local` jako `RESEND_API_KEY`.
 2. Bez zweryfikowanej domeny Resend wysyła tylko z `onboarding@resend.dev` i tylko na adres właściciela konta Resend.
 3. Domena sklepu: **Domains → Add domain**, dodaj rekordy DNS u rejestratora domeny, potem ustaw `EMAIL_FROM`,
-   np. `TMfiber <zamowienia@twojadomena.pl>`.
+   np. `TMFiber <zamowienia@twojadomena.pl>`.
 4. E-maile logowania z Supabase z domeny sklepu: Supabase → **Authentication → Emails → SMTP Settings**:
    host `smtp.resend.com`, port `465`, użytkownik `resend`, hasło = klucz API Resend, nadawca z Twojej domeny.
 

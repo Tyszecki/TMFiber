@@ -5,8 +5,8 @@ import { DEFAULT_PUBLIC_SETTINGS, type PublicSettings } from "@/lib/settings/sch
 const ready: PublicSettings = {
   ...DEFAULT_PUBLIC_SETTINGS,
   company: {
-    brand_name: "TMfiber",
-    legal_name: "TMfiber sp. z o.o.",
+    brand_name: "TMFiber",
+    legal_name: "TMFiber sp. z o.o.",
     address: { street: "Prosta 1", postal_code: "00-001", city: "Warszawa", country: "PL" },
     vat_id: "PL1234567890",
     email: "biuro@example.com",

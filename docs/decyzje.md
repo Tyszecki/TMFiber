@@ -123,3 +123,4 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-07 – **Pochodzenie** (potwierdzone przez właściciela): szpule i moduły „Złożone w Polsce” (Assembled in Poland),
   obudowy Spool Case „Made in Poland”. Kraju pochodzenia podzespołów nie podajemy.
 - 2026-12-07 – **Sekcja „Dla firm”** na stronie głównej nie wspomina już o rabatach ilościowych (na razie ich nie ma).
+- 2026-12-07 – **Nazwa marki: TMFiber** (wcześniej „TMfiber”). Zmienione w kodzie, tekstach, dokumentach i danych firmy w bazie (migracja `20261207110000_brand_tmfiber.sql`). Bez zmian: oryginalna specyfikacja `PROMPT_SKLEP.md` i adresy/identyfikatory pisane małymi literami (np. `spool-case-tmfiber`).

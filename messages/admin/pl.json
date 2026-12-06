@@ -47,7 +47,7 @@
     }
   },
   "Admin": {
-    "brand": "TMfiber",
+    "brand": "TMFiber",
     "label": "Panel administratora",
     "toShop": "Przejdź do sklepu",
     "nav": {
@@ -316,7 +316,7 @@
       "subject": "Temat",
       "reply": "Treść odpowiedzi",
       "replyPlaceholder": "Treść odpowiedzi z wyceną. Akapity oddziel pustą linią.",
-      "defaultSubject": "Oferta – TMfiber"
+      "defaultSubject": "Oferta – TMFiber"
     },
     "rfqStatus": {
       "new": "nowe",
