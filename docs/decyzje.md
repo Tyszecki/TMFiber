@@ -106,3 +106,4 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   serwerze). Włączenie = jedna zmiana w panelu. W produkcji dodatkowo obowiązuje lista warunków startu.
 - 2026-12-07 – **Hosting przenośny**: `output: "standalone"`, region `fra1` w `vercel.json`, brak usług Vercel KV/Blob/Edge Config/Analytics;
   `npm run start:standalone` uruchamia sklep na dowolnym serwerze Node.js. Plan Hobby do czasu włączenia sprzedaży.
+- 2026-12-07 – **Termin realizacji** domyślnie 7–14 dni (decyzja właściciela); zmiana w panelu: Ustawienia → Termin realizacji.
