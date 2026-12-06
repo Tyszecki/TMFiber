@@ -17,7 +17,7 @@ export async function Header() {
       <Container className="flex h-16 items-center gap-4">
         <Link
           href="/"
-          className="font-display text-xl font-semibold uppercase tracking-[0.08em] text-bone-100"
+          className="font-display text-xl font-semibold tracking-[0.04em] text-bone-100"
           aria-label={t("homeLink", { brand: BRAND_NAME })}
         >
           {BRAND_NAME}

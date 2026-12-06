@@ -51,7 +51,7 @@ export async function Footer() {
           <h2 id="footer-company" className="tech-label mb-4">
             {t("companyHeading")}
           </h2>
-          <p className="mb-3 font-display text-lg uppercase tracking-[0.08em]">{BRAND_NAME}</p>
+          <p className="mb-3 font-display text-lg tracking-[0.04em]">{BRAND_NAME}</p>
           <dl className="space-y-1 text-bone-300">
             {companyRows.map((row) => (
               <div key={row.label} className="flex gap-2">

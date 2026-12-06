@@ -4,7 +4,7 @@ Lista danych, których nie wolno wymyślać. Sklep nie przyjmie zamówień w pro
 najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w panelu admina).
 
 ## Marka i firma
-- [ ] Nazwa marki (teraz roboczo `MARKA`) – zmienna `NEXT_PUBLIC_BRAND_NAME` w `.env.local`
+- [x] Nazwa marki: TMfiber
 - [ ] Domena sklepu – zmienna `NEXT_PUBLIC_SITE_URL`
 - [ ] Pełna nazwa firmy, adres, NIP, e-mail i telefon kontaktowy
 - [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
