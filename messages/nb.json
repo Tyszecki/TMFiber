@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Spolelengde",
       "title": "Velg lengde",
-      "subtitle": "Lengder fra 5 til 50 km. Mest valgt: 25, 30 og 35 km.",
-      "popular": "Populær",
+      "subtitle": "Lengder fra 5 til 50 km.",
+      "popular": "Best tilgjengelighet",
       "tileAction": "Spoler {length} km"
     },
     "process": {

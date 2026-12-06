@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Spulenlänge",
       "title": "Länge wählen",
-      "subtitle": "Längen von 5 bis 50 km. Am häufigsten gewählt: 25, 30 und 35 km.",
-      "popular": "Beliebt",
+      "subtitle": "Längen von 5 bis 50 km.",
+      "popular": "Beste Verfügbarkeit",
       "tileAction": "Spulen {length} km"
     },
     "process": {

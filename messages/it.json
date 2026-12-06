@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Lunghezza bobina",
       "title": "Scegli la lunghezza",
-      "subtitle": "Lunghezze da 5 a 50 km. Le più richieste: 25, 30 e 35 km.",
-      "popular": "Popolare",
+      "subtitle": "Lunghezze da 5 a 50 km.",
+      "popular": "Massima disponibilità",
       "tileAction": "Bobine da {length} km"
     },
     "process": {

@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Spollängd",
       "title": "Välj längd",
-      "subtitle": "Längder från 5 till 50 km. Mest efterfrågade: 25, 30 och 35 km.",
-      "popular": "Populär",
+      "subtitle": "Längder från 5 till 50 km.",
+      "popular": "Bäst tillgänglighet",
       "tileAction": "Spolar {length} km"
     },
     "process": {

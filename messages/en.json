@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Spool length",
       "title": "Choose a length",
-      "subtitle": "Lengths from 5 to 50 km. Most popular: 25, 30 and 35 km.",
-      "popular": "Popular",
+      "subtitle": "Lengths from 5 to 50 km.",
+      "popular": "Best availability",
       "tileAction": "{length} km spools"
     },
     "process": {

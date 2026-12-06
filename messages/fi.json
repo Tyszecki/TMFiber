@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Kelan pituus",
       "title": "Valitse pituus",
-      "subtitle": "Pituudet 5–50 km. Suosituimmat: 25, 30 ja 35 km.",
-      "popular": "Suosittu",
+      "subtitle": "Pituudet 5–50 km.",
+      "popular": "Paras saatavuus",
       "tileAction": "Kelat {length} km"
     },
     "process": {

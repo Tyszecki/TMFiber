@@ -92,8 +92,8 @@
     "lengths": {
       "label": "Długość szpuli",
       "title": "Wybierz długość",
-      "subtitle": "Dostępne długości od 5 do 50 km. Najczęściej wybierane: 25, 30 i 35 km.",
-      "popular": "Popularna",
+      "subtitle": "Dostępne długości od 5 do 50 km.",
+      "popular": "Największa dostępność",
       "tileAction": "Szpule {length} km"
     },
     "process": {
