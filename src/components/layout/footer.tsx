@@ -41,7 +41,6 @@ export async function Footer() {
     { label: t("address"), value: company.addressLine },
     { label: t("vatId"), value: company.vatId },
     { label: t("email"), value: company.email },
-    { label: t("phone"), value: company.phone },
   ];
 
   return (
@@ -54,11 +53,25 @@ export async function Footer() {
           <p className="mb-3 font-display text-lg tracking-[0.04em]">{BRAND_NAME}</p>
           <dl className="space-y-1 text-bone-300">
             {companyRows.map((row) => (
-              <div key={row.label} className="flex gap-2">
+              <div key={row.label}>
                 <dt className="sr-only">{row.label}</dt>
                 <dd className={row.value ? "" : "font-mono text-xs"}>{row.value ?? `${row.label}: ${todo}`}</dd>
               </div>
             ))}
+            <div>
+              <dt className="sr-only">{t("phone")}</dt>
+              {company.phones.length ? (
+                company.phones.map((phone) => (
+                  <dd key={phone}>
+                    <a href={`tel:${phone.replace(/s/g, "")}`} className="whitespace-nowrap font-mono text-bone-100 hover:text-sand-400">
+                      {phone}
+                    </a>
+                  </dd>
+                ))
+              ) : (
+                <dd className="font-mono text-xs">{`${t("phone")}: ${todo}`}</dd>
+              )}
+            </div>
           </dl>
         </section>
 

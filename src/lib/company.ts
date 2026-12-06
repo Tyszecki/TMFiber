@@ -8,7 +8,7 @@ export type CompanyInfo = {
   addressLine: string | null;
   vatId: string | null;
   email: string | null;
-  phone: string | null;
+  phones: string[];
 };
 
 export const PLACEHOLDER_COMPANY: CompanyInfo = {
@@ -16,5 +16,5 @@ export const PLACEHOLDER_COMPANY: CompanyInfo = {
   addressLine: null,
   vatId: null,
   email: null,
-  phone: "+48 691 109 100, +48 514 259 564",
+  phones: ["+48 691 109 100", "+48 514 259 564"],
 };
