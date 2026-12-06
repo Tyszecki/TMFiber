@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Długość szpuli",
       "title": "Wybierz długość",
-      "subtitle": "Dostępne długości od 1 do 90 km.",
+      "subtitle": "Długości od 1 do 90 km. Dostępne jest ok. 800 000 km światłowodu.",
       "popular": "Największa dostępność",
       "tileAction": "Szpule {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Masa"
   },
   "Shop": {
-    "intro": "Szpule światłowodowe od 1 do 90 km, moduły sky i ground oraz kompletne zestawy.",
+    "intro": "Szpule światłowodowe od 1 do 90 km, moduły sky i ground oraz kompletne zestawy. Dostępne jest ok. 800 000 km światłowodu.",
     "filtersLabel": "Filtry",
     "type": "Typ",
     "all": "Wszystkie",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Zapytanie o większe ilości, ofertę dla instytucji lub zakupy cykliczne. Odpowiedź z wyceną zostanie wysłana e-mailem.",
+    "intro": "Zapytanie o większe ilości, ofertę dla instytucji lub zakupy cykliczne. Odpowiedź z wyceną zostanie wysłana e-mailem. Dostępne jest ok. 800 000 km światłowodu.",
     "vatId": "NIP / numer VAT (opcjonalnie)",
     "products": "Produkty i ilości",
     "product": "Produkt",

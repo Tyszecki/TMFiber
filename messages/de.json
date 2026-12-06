@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spulenlänge",
       "title": "Länge wählen",
-      "subtitle": "Längen von 1 bis 90 km.",
+      "subtitle": "Längen von 1 bis 90 km. Verfügbar sind rund 800.000 km Glasfaser.",
       "popular": "Beste Verfügbarkeit",
       "tileAction": "Spulen {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Gewicht"
   },
   "Shop": {
-    "intro": "Glasfaserspulen von 1 bis 90 km, Sky- und Ground-Module sowie Komplettsets.",
+    "intro": "Glasfaserspulen von 1 bis 90 km, Sky- und Ground-Module sowie Komplettsets. Verfügbar sind rund 800.000 km Glasfaser.",
     "filtersLabel": "Filter",
     "type": "Typ",
     "all": "Alle",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Anfrage für größere Mengen, Angebote für Behörden oder wiederkehrende Beschaffung. Das Angebot erhalten Sie per E-Mail.",
+    "intro": "Anfrage für größere Mengen, Angebote für Behörden oder wiederkehrende Beschaffung. Das Angebot erhalten Sie per E-Mail. Verfügbar sind rund 800.000 km Glasfaser.",
     "vatId": "Steuernummer / USt-IdNr. (optional)",
     "products": "Produkte und Mengen",
     "product": "Produkt",

@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Longueur de bobine",
       "title": "Choisir la longueur",
-      "subtitle": "Longueurs de 1 à 90 km.",
+      "subtitle": "Longueurs de 1 à 90 km. Environ 800 000 km de fibre sont disponibles.",
       "popular": "Meilleure disponibilité",
       "tileAction": "Bobines {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Masse"
   },
   "Shop": {
-    "intro": "Bobines de fibre optique de 1 à 90 km, modules sky et ground et kits complets.",
+    "intro": "Bobines de fibre optique de 1 à 90 km, modules sky et ground et kits complets. Environ 800 000 km de fibre sont disponibles.",
     "filtersLabel": "Filtres",
     "type": "Type",
     "all": "Tous",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Demande pour des quantités importantes, une offre institutionnelle ou des achats récurrents. Le devis sera envoyé par e-mail.",
+    "intro": "Demande pour des quantités importantes, une offre institutionnelle ou des achats récurrents. Le devis sera envoyé par e-mail. Environ 800 000 km de fibre sont disponibles.",
     "vatId": "Numéro fiscal / TVA (facultatif)",
     "products": "Produits et quantités",
     "product": "Produit",

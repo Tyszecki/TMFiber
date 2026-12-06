@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spool length",
       "title": "Choose a length",
-      "subtitle": "Lengths from 1 to 90 km.",
+      "subtitle": "Lengths from 1 to 90 km. Approximately 800,000 km of fibre is available.",
       "popular": "Best availability",
       "tileAction": "{length} km spools"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Weight"
   },
   "Shop": {
-    "intro": "Fibre-optic spools from 1 to 90 km, sky and ground modules and complete kits.",
+    "intro": "Fibre-optic spools from 1 to 90 km, sky and ground modules and complete kits. Approximately 800,000 km of fibre is available.",
     "filtersLabel": "Filters",
     "type": "Type",
     "all": "All",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Enquiry for larger quantities, institutional offers or recurring purchases. A quote will be sent by email.",
+    "intro": "Enquiry for larger quantities, institutional offers or recurring purchases. A quote will be sent by email. Approximately 800,000 km of fibre is available.",
     "vatId": "Tax ID / VAT number (optional)",
     "products": "Products and quantities",
     "product": "Product",

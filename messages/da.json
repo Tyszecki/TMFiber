@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spolelængde",
       "title": "Vælg længde",
-      "subtitle": "Længder fra 1 til 90 km.",
+      "subtitle": "Længder fra 1 til 90 km. Der er ca. 800.000 km fiber til rådighed.",
       "popular": "Bedst tilgængelighed",
       "tileAction": "Spoler {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Vægt"
   },
   "Shop": {
-    "intro": "Fiberoptiske spoler på 1–90 km, sky- og ground-moduler samt komplette sæt.",
+    "intro": "Fiberoptiske spoler på 1–90 km, sky- og ground-moduler samt komplette sæt. Der er ca. 800.000 km fiber til rådighed.",
     "filtersLabel": "Filtre",
     "type": "Type",
     "all": "Alle",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Forespørgsel om større mængder, tilbud til institutioner eller tilbagevendende indkøb. Tilbuddet sendes pr. e-mail.",
+    "intro": "Forespørgsel om større mængder, tilbud til institutioner eller tilbagevendende indkøb. Tilbuddet sendes pr. e-mail. Der er ca. 800.000 km fiber til rådighed.",
     "vatId": "CVR-nummer / momsnummer (valgfrit)",
     "products": "Produkter og antal",
     "product": "Produkt",

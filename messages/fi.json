@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Kelan pituus",
       "title": "Valitse pituus",
-      "subtitle": "Pituudet 1–90 km.",
+      "subtitle": "Pituudet 1–90 km. Saatavilla on noin 800 000 km valokuitua.",
       "popular": "Paras saatavuus",
       "tileAction": "Kelat {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Paino"
   },
   "Shop": {
-    "intro": "Valokuitukelat 1–90 km, sky- ja ground-moduulit sekä valmiit sarjat.",
+    "intro": "Valokuitukelat 1–90 km, sky- ja ground-moduulit sekä valmiit sarjat. Saatavilla on noin 800 000 km valokuitua.",
     "filtersLabel": "Suodattimet",
     "type": "Tyyppi",
     "all": "Kaikki",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Tarjouspyyntö suuremmista määristä, julkisten organisaatioiden tarjouksista tai säännöllisistä hankinnoista. Tarjous lähetetään sähköpostitse.",
+    "intro": "Tarjouspyyntö suuremmista määristä, julkisten organisaatioiden tarjouksista tai säännöllisistä hankinnoista. Tarjous lähetetään sähköpostitse. Saatavilla on noin 800 000 km valokuitua.",
     "vatId": "Y-tunnus / ALV-tunniste (valinnainen)",
     "products": "Tuotteet ja määrät",
     "product": "Tuote",

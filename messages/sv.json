@@ -92,7 +92,7 @@
     "lengths": {
       "label": "Spollängd",
       "title": "Välj längd",
-      "subtitle": "Längder från 1 till 90 km.",
+      "subtitle": "Längder från 1 till 90 km. Cirka 800 000 km fiber finns tillgänglig.",
       "popular": "Bäst tillgänglighet",
       "tileAction": "Spolar {length} km"
     },
@@ -156,7 +156,7 @@
     "sampleSpecWeight": "Vikt"
   },
   "Shop": {
-    "intro": "Fiberoptiska spolar på 1–90 km, sky- och ground-moduler samt kompletta paket.",
+    "intro": "Fiberoptiska spolar på 1–90 km, sky- och ground-moduler samt kompletta paket. Cirka 800 000 km fiber finns tillgänglig.",
     "filtersLabel": "Filter",
     "type": "Typ",
     "all": "Alla",
@@ -632,7 +632,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Förfrågan om större mängder, erbjudanden till myndigheter eller återkommande inköp. Offerten skickas via e-post.",
+    "intro": "Förfrågan om större mängder, erbjudanden till myndigheter eller återkommande inköp. Offerten skickas via e-post. Cirka 800 000 km fiber finns tillgänglig.",
     "vatId": "Organisationsnummer / momsnummer (valfritt)",
     "products": "Produkter och antal",
     "product": "Produkt",
