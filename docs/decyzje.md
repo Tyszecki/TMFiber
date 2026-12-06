@@ -43,3 +43,8 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   statyczna i szybka); data zapisywana w zamówieniu jest liczona na serwerze w chwili składania zamówienia.
 - 2026-12-06 – **Adres produktu w innym języku**: jeśli ktoś wejdzie na adres produktu z innego języka
   (np. polski adres w wersji niemieckiej), strona przekierowuje na właściwy adres.
+- 2026-12-06 – **Cena przy większej ilości nigdy nie jest wyższa**: przy danej ilości obowiązuje najniższa cena
+  spośród progów, które ta ilość osiąga (chroni przed pomyłką przy ustawianiu progów lub promocji).
+- 2026-12-06 – **Uprawnienia do tabel nadawane jawnie** (`supabase/migrations/20261206130000_grants.sql`):
+  nowe projekty Supabase nie dają już domyślnie dostępu do nowych tabel. Każda nowa tabela musi zostać
+  dopisana do uprawnień w migracji.
