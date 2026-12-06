@@ -113,3 +113,11 @@ export async function cleanupOrders(emails: string[]) {
   await db().from("withdrawals").delete().in("order_id", ids);
   await db().from("orders").delete().in("id", ids);
 }
+
+/** Switches sales on/off through the test-mode endpoint (also clears the settings cache). Returns the previous value. */
+export async function setSales(request: APIRequestContext, enabled: boolean) {
+  const { data } = await db().from("settings").select("value").eq("key", "sales_enabled").single();
+  const res = await request.post("/api/e2e/settings", { data: { sales_enabled: enabled } });
+  expect(res.status(), await res.text()).toBe(200);
+  return data?.value === true;
+}

@@ -247,7 +247,9 @@
     "warnings": "Advarsler og sikkerhetsinformasjon",
     "infoPending": "Informasjonen blir lagt til.",
     "related": "Relaterte produkter",
-    "wholesaleCta": "Større mengder eller bestillinger for offentlige virksomheter – send en engrosforespørsel."
+    "wholesaleCta": "Større mengder eller bestillinger for offentlige virksomheter – send en engrosforespørsel.",
+    "askForQuote": "Be om tilbud",
+    "salesSoon": "Butikken tar snart imot bestillinger på nett. Inntil da lager vi tilbud på forespørsel."
   },
   "Emails": {
     "greeting": "Hei,",

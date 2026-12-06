@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
+import { SalesSoon } from "@/components/shop/sales-soon";
 import { shippableCountries } from "@/lib/countries";
 import { isCheckoutBlocked } from "@/lib/orders/go-live.server";
 import { getPublicSettings } from "@/lib/settings/public";
@@ -13,17 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function CheckoutContent({ searchParams }: { searchParams: PageProps<"/[locale]/checkout">["searchParams"] }) {
-  const t = await getTranslations("Checkout");
   const [params, settings, blocked] = await Promise.all([searchParams, getPublicSettings(), isCheckoutBlocked()]);
 
-  if (blocked) {
-    return (
-      <div className="rounded border border-warning/60 bg-graphite-800 p-8">
-        <h2 className="text-xl">{t("disabledTitle")}</h2>
-        <p className="mt-3 text-bone-300">{t("disabledText")}</p>
-      </div>
-    );
-  }
+  if (blocked) return <SalesSoon />;
 
   const product = typeof params.product === "string" ? params.product : null;
   const qty = Number(typeof params.qty === "string" ? params.qty : 1);

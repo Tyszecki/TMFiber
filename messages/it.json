@@ -247,7 +247,9 @@
     "warnings": "Avvertenze e informazioni sulla sicurezza",
     "infoPending": "Informazione da completare.",
     "related": "Prodotti correlati",
-    "wholesaleCta": "Quantità maggiori o ordini per enti: inviate una richiesta all’ingrosso."
+    "wholesaleCta": "Quantità maggiori o ordini per enti: inviate una richiesta all’ingrosso.",
+    "askForQuote": "Richiedi un’offerta",
+    "salesSoon": "Il negozio accetterà presto ordini online. Nel frattempo prepariamo offerte su richiesta."
   },
   "Emails": {
     "greeting": "Buongiorno,",

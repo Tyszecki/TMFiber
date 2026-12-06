@@ -202,6 +202,8 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
             <div className="mt-8 rounded border border-graphite-700 bg-graphite-800 p-5">
               <PurchasePanel
                 productId={product.id}
+                sku={product.sku}
+                salesEnabled={settings.salesEnabled}
                 tiers={product.prices[currency]}
                 currency={currency}
                 vatRate={vatRate}

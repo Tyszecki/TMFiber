@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { BRAND_NAME } from "@/lib/brand";
+import { getPublicSettings } from "@/lib/settings/public";
 import { Container } from "@/components/ui/container";
 import { AccountLink, AccountLinkFallback } from "./account-link";
 import { CartButton } from "./cart-button";
@@ -12,6 +13,7 @@ import { MAIN_NAV } from "./nav-items";
 export async function Header() {
   const t = await getTranslations("Header");
   const tNav = await getTranslations("Nav");
+  const { salesEnabled } = await getPublicSettings();
 
   return (
     <header className="sticky top-0 z-30 border-b border-graphite-700 bg-graphite-900">
@@ -44,7 +46,7 @@ export async function Header() {
           <Suspense fallback={<AccountLinkFallback />}>
             <AccountLink />
           </Suspense>
-          <CartButton />
+          {salesEnabled ? <CartButton /> : null}
           <MobileMenu />
         </div>
       </Container>

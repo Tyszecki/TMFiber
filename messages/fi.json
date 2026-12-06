@@ -247,7 +247,9 @@
     "warnings": "Varoitukset ja turvallisuustiedot",
     "infoPending": "Tieto täydennetään.",
     "related": "Liittyvät tuotteet",
-    "wholesaleCta": "Suuremmat määrät tai julkisten organisaatioiden tilaukset – lähetä tukkutarjouspyyntö."
+    "wholesaleCta": "Suuremmat määrät tai julkisten organisaatioiden tilaukset – lähetä tukkutarjouspyyntö.",
+    "askForQuote": "Pyydä tarjous",
+    "salesSoon": "Kauppa ottaa pian vastaan verkkotilauksia. Siihen asti laadimme tarjouksia pyynnöstä."
   },
   "Emails": {
     "greeting": "Hyvä asiakas,",

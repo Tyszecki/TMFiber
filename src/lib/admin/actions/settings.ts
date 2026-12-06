@@ -10,7 +10,7 @@ import type { ActionState } from "./orders";
 
 const KEYS: SettingsKey[] = [
   "company", "eu_responsible_person", "return_address", "bank_accounts", "lead_time_days", "allowed_countries",
-  "shipping", "vat", "oss_enabled", "thresholds", "legal", "notification_emails",
+  "shipping", "vat", "oss_enabled", "sales_enabled", "thresholds", "legal", "notification_emails",
 ];
 
 export async function saveSettingAction(_prev: ActionState, form: FormData): Promise<ActionState> {

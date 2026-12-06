@@ -8,4 +8,5 @@ export function isE2EMode(env: Record<string, string | undefined> = process.env)
   return env.E2E_TEST_MODE === "1" && !isProductionShop(env);
 }
 
-export const E2E_OUTBOX_DIR = ".e2e/outbox";
+/** Outbox folder; the test runner passes an absolute path (the standalone server runs in another folder). */
+export const e2eOutboxDir = () => process.env.E2E_OUTBOX_DIR || ".e2e/outbox";

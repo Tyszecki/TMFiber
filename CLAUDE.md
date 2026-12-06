@@ -109,3 +109,10 @@ section 0 (working rules) and section 17 (stages).
 - Purchase flows (`tests/e2e/purchase.spec.ts`) run on the test Supabase project; Stripe payment is confirmed with a signed
   webhook event (`sendStripeEvent`). Tests clean up `e2e+…@example.com` orders, the temporary admin and stock.
 - Owner docs: `docs/admin.md`, `docs/go-live.md`, README (Vercel deployment, production webhook).
+
+## Sales switch and hosting (addendum)
+- `settings.sales_enabled` (public, default false) → `PublicSettings.salesEnabled`. Off: product pages show "Request a quote"
+  (link to `/wholesale?product=SKU&qty=N`, prefilled by `RfqFormFromQuery`), header cart hidden, cart/checkout show `<SalesSoon>`,
+  `isCheckoutBlocked()` refuses orders server-side. On + production: go-live conditions still apply (`isCheckoutOpen`).
+- e2e: `POST /api/e2e/settings` (test mode only) toggles sales and expires the settings cache; purchase tests switch sales on.
+- Hosting: `output: "standalone"`, `vercel.json` regions fra1, no Vercel-only services; `npm run start:standalone` (also used by e2e).

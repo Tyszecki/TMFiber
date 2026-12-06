@@ -75,6 +75,8 @@ export type PublicSettings = {
   shipping: ShippingSettings | null;
   vat: VatSettings;
   ossEnabled: boolean;
+  /** Sales switch (settings.sales_enabled). Off = checkout closed, "request a quote" instead of the cart. */
+  salesEnabled: boolean;
   thresholds: z.infer<typeof thresholdsSchema> | null;
   legal: z.infer<typeof legalSchema>;
 };
@@ -88,6 +90,7 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   shipping: null,
   vat: { domestic_rate: 23, standard_rates: { PL: 23 } },
   ossEnabled: false,
+  salesEnabled: false,
   thresholds: null,
   legal: { docs_approved: false, terms_version: "draft-1" },
 };
@@ -115,6 +118,7 @@ export function parsePublicSettings(rows: { key: string; value: unknown }[]): Pu
     shipping: pick(shippingSchema.nullable(), raw.shipping, null, "shipping"),
     vat: pick(vatSchema, raw.vat, d.vat, "vat"),
     ossEnabled: pick(z.boolean(), raw.oss_enabled, false, "oss_enabled"),
+    salesEnabled: pick(z.boolean(), raw.sales_enabled, false, "sales_enabled"),
     thresholds: pick(thresholdsSchema.nullable(), raw.thresholds, null, "thresholds"),
     legal: pick(legalSchema, raw.legal, d.legal, "legal"),
   };

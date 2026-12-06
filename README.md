@@ -130,7 +130,21 @@ spoza listy, przelew z proformą, odstąpienie od umowy, zmianę statusu w panel
 - Testy po sobie sprzątają: usuwają swoje zamówienia (adresy `e2e+…@example.com`) i konto admina, przywracają stan magazynu.
 - Jednorazowo trzeba pobrać przeglądarkę testową: `npx playwright install chromium`.
 
+## Sprzedaż wyłączona / włączona
+
+Na start sklep działa **bez sprzedaży online**: zamiast „Dodaj do koszyka” i „Kup teraz” klienci widzą „Zapytaj o ofertę”
+(formularz hurtowy z wybranym produktem i ilością), koszyk jest ukryty, a strona zamówienia pokazuje
+„Sklep wkrótce przyjmie zamówienia”. Klucze Stripe nie są wtedy potrzebne.
+Sprzedaż włącza się w panelu: *Ustawienia → Sprzedaż → „Sprzedaż włączona”* (bez zmian w kodzie). W sklepie produkcyjnym
+zamówienia ruszą dopiero, gdy pulpit nie pokazuje brakujących warunków startu (`docs/go-live.md`).
+
 ## Wdrożenie na Vercel (produkcja)
+
+Kod jest przenośny: zwykłe trasy Node.js, `output: "standalone"`, bez usług specyficznych dla Vercel (KV, Blob, Edge Config,
+Analytics), adres strony z `NEXT_PUBLIC_SITE_URL`. Region funkcji: Frankfurt (`vercel.json`). Na innym serwerze z Node.js:
+`npm run build`, potem `npm run start:standalone` (port z `PORT`, domyślnie 3000).
+Plan: na razie **Hobby** (darmowy, bez sprzedaży); przed włączeniem sprzedaży – **Pro** (patrz `docs/go-live.md`).
+Wdrożenie dopiero po akceptacji wyglądu i zgodzie właściciela.
 
 > Przed wdrożeniem przejdź listę `docs/go-live.md`. Sklep sam blokuje zamówienia, dopóki warunki startu nie są spełnione.
 
@@ -140,7 +154,7 @@ spoza listy, przelew z proformą, odstąpienie od umowy, zmianę statusu w panel
    - w SQL Editor uruchom tylko `supabase/seed.sql` (ustawienia i kraje). **Nie** uruchamiaj `seed.dev.sql` (dane testowe);
    - Authentication → URL Configuration: *Site URL* = `https://twojadomena.pl`, *Redirect URLs* = `https://twojadomena.pl/**`;
    - Authentication → Emails → SMTP: ustaw własny serwer (np. SMTP Resend), żeby e-maile z rejestracji docierały do klientów.
-3. **Vercel**: Add New → Project → wybierz repozytorium → Framework: Next.js (wykrywany sam). Region funkcji: `fra1` (Frankfurt).
+3. **Vercel**: Add New → Project → wybierz repozytorium → Framework: Next.js (wykrywany sam). Region funkcji `fra1` (Frankfurt) ustawia plik `vercel.json`.
 4. **Zmienne środowiskowe** (Vercel → Settings → Environment Variables, środowisko *Production*): wszystkie z `.env.example`
    z wartościami produkcyjnymi: `NEXT_PUBLIC_SITE_URL=https://twojadomena.pl`, klucze Supabase produkcji, klucze Stripe
    `sk_live_…` / `pk_live_…`, `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`, Fakturownia.
@@ -163,6 +177,7 @@ spoza listy, przelew z proformą, odstąpienie od umowy, zmianę statusu w panel
 | --- | --- |
 | `npm run dev` | serwer deweloperski |
 | `npm run build` | wersja produkcyjna |
+| `npm run start:standalone` | uruchomienie wersji produkcyjnej na dowolnym serwerze Node.js |
 | `npm run lint` | kontrola jakości kodu |
 | `npm run typecheck` | kontrola typów |
 | `npm test` | testy jednostkowe |

@@ -59,7 +59,7 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Stripe: włączenie BLIK i Przelewy24 w panelu (Settings → Payments → Payment methods)
 - [ ] Resend (e-maile) i weryfikacja domeny – etap 3
 - [ ] Fakturownia (faktury, KSeF) – etap 3
-- [ ] Vercel (hosting, plan Pro) – etap 7; kroki w README, sekcja „Wdrożenie na Vercel”, lista startowa: `docs/go-live.md`
+- [ ] Vercel (hosting): na razie darmowy plan Hobby (sprzedaż wyłączona); kroki w README, sekcja „Wdrożenie na Vercel”, lista startowa: `docs/go-live.md`
 - [ ] Projekt **produkcyjny** Supabase (osobny od testowego) – przed startem
 
 ## Etap 6 – SEO i wydajność
@@ -68,3 +68,10 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Po wdrożeniu: dodać sklep do Google Search Console i zgłosić mapę strony `https://twojadomena/sitemap.xml`.
 - [ ] Po wdrożeniu: sprawdzić wynik w https://pagespeed.web.dev/ dla strony głównej i karty produktu (cel ≥ 90 na telefonie).
 - [ ] Prawdziwe zdjęcia produktów (teraz są rysunki zastępcze) – mają duży wpływ na wygląd w Google i przy udostępnianiu linków.
+
+## Przed włączeniem sprzedaży (przełącznik: panel → Ustawienia → Sprzedaż)
+- [ ] Vercel: przejście na plan **Pro** (Hobby jest tylko do użytku niekomercyjnego)
+- [ ] Zapytanie do **supportu Vercel** o zgodę na hosting sklepu z tym asortymentem – odpowiedź zachować na piśmie
+- [ ] **Pisemna akceptacja Stripe** dla asortymentu (szpule i moduły do bezzałogowców, wysyłka na Ukrainę i do krajów NATO)
+- [ ] **Domena u niezależnego rejestratora** (nie przez Vercel), konto rejestratora tylko na właściciela, blokada transferu
+- [ ] Cała lista `docs/go-live.md`

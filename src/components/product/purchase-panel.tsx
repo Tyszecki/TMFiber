@@ -17,6 +17,9 @@ import { TierTable } from "./tier-table";
 
 type Props = {
   productId: string;
+  sku: string;
+  /** Sales switch: off → "Request a quote" (wholesale form) instead of cart / buy now. */
+  salesEnabled: boolean;
   tiers: PriceTier[];
   currency: Currency;
   vatRate: number;
@@ -42,11 +45,19 @@ export function PurchasePanel(props: Props) {
   const tier = pickTier(props.tiers, qty);
   const availability = getAvailability(props, qty, props.defaultLeadTime);
   const canBuy = tier !== null && availability.kind !== "unavailable";
-  const lineTotal = tier ? qty * (business ? tier.unitNet : grossFromNet(tier.unitNet, props.vatRate)) : 0;
+  const lineTotal = tier
+    ? qty *
+      (business ? tier.unitNet : grossFromNet(tier.unitNet, props.vatRate))
+    : 0;
 
   function updateQty(next: number) {
     setAdded(false);
-    setQty(Math.min(MAX_QTY, Math.max(1, Number.isFinite(next) ? Math.floor(next) : 1)));
+    setQty(
+      Math.min(
+        MAX_QTY,
+        Math.max(1, Number.isFinite(next) ? Math.floor(next) : 1),
+      ),
+    );
   }
 
   return (
@@ -62,7 +73,12 @@ export function PurchasePanel(props: Props) {
         size="lg"
       />
 
-      <TierTable tiers={props.tiers} currency={props.currency} vatRate={props.vatRate} qty={qty} />
+      <TierTable
+        tiers={props.tiers}
+        currency={props.currency}
+        vatRate={props.vatRate}
+        qty={qty}
+      />
 
       <AvailabilityLine {...props} qty={qty} />
 
@@ -104,46 +120,77 @@ export function PurchasePanel(props: Props) {
           {tier && qty > 1 ? (
             <span className="font-mono text-sm text-bone-300 font-tabular">
               {tPrice("total", {
-                price: format.number(toMajor(lineTotal), { style: "currency", currency: props.currency }),
+                price: format.number(toMajor(lineTotal), {
+                  style: "currency",
+                  currency: props.currency,
+                }),
               })}
             </span>
           ) : null}
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <Button
-          size="lg"
-          disabled={!canBuy}
-          onClick={() => {
-            addToCart(props.productId, qty);
-            setAdded(true);
-          }}
-        >
-          {t("addToCart")}
-        </Button>
-        <Button
-          size="lg"
-          variant="secondary"
-          disabled={!canBuy}
-          onClick={() =>
-            router.push({ pathname: "/checkout", query: { product: props.productId, qty: String(qty) } })
-          }
-        >
-          {t("buyNow")}
-        </Button>
-      </div>
-
-      <p role="status" aria-live="polite" className="min-h-6 text-sm text-success-text">
-        {added ? (
-          <>
-            {t("addedToCart")}{" "}
-            <Link href="/cart" className="text-sand-400 underline underline-offset-4 hover:text-sand-300">
-              {t("goToCart")}
+      {!props.salesEnabled ? (
+        <div className="space-y-3">
+          <Button size="lg" asChild>
+            <Link
+              href={{
+                pathname: "/wholesale",
+                query: { product: props.sku, qty: String(qty) },
+              }}
+            >
+              {t("askForQuote")}
             </Link>
-          </>
-        ) : null}
-      </p>
+          </Button>
+          <p className="text-sm text-bone-300">{t("salesSoon")}</p>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              disabled={!canBuy}
+              onClick={() => {
+                addToCart(props.productId, qty);
+                setAdded(true);
+              }}
+            >
+              {t("addToCart")}
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              disabled={!canBuy}
+              onClick={() =>
+                router.push({
+                  pathname: "/checkout",
+                  query: { product: props.productId, qty: String(qty) },
+                })
+              }
+            >
+              {t("buyNow")}
+            </Button>
+          </div>
+
+          <p
+            role="status"
+            aria-live="polite"
+            className="min-h-6 text-sm text-success-text"
+          >
+            {added ? (
+              <>
+                {t("addedToCart")}{" "}
+                <Link
+                  href="/cart"
+                  className="text-sand-400 underline underline-offset-4 hover:text-sand-300"
+                >
+                  {t("goToCart")}
+                </Link>
+              </>
+            ) : null}
+          </p>
+        </>
+      )}
     </div>
   );
 }

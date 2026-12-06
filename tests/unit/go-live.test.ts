@@ -64,3 +64,20 @@ describe("go-live guard", () => {
     expect(isProductionShop({})).toBe(false);
   });
 });
+
+describe("sales switch", () => {
+  it("keeps checkout closed while sales are off, in every environment", async () => {
+    const { isCheckoutOpen } = await import("@/lib/go-live");
+    expect(isCheckoutOpen({ salesEnabled: false, production: false, missing: [] })).toBe(false);
+    expect(isCheckoutOpen({ salesEnabled: false, production: true, missing: [] })).toBe(false);
+    expect(isCheckoutOpen({ salesEnabled: true, production: false, missing: ["stripe_live_keys"] })).toBe(true);
+    expect(isCheckoutOpen({ salesEnabled: true, production: true, missing: ["stripe_live_keys"] })).toBe(false);
+    expect(isCheckoutOpen({ salesEnabled: true, production: true, missing: [] })).toBe(true);
+  });
+
+  it("defaults to off when the setting is missing", async () => {
+    const { parsePublicSettings } = await import("@/lib/settings/schema");
+    expect(parsePublicSettings([]).salesEnabled).toBe(false);
+    expect(parsePublicSettings([{ key: "sales_enabled", value: true }]).salesEnabled).toBe(true);
+  });
+});

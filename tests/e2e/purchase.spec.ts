@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
-  cleanupOrders, db, fillCheckout, orderByEmail, outboxFor, sendStripeEvent, setCart, submitCheckout, testProduct, uniqueEmail,
+  cleanupOrders, db, setSales, fillCheckout, orderByEmail, outboxFor, sendStripeEvent, setCart, submitCheckout, testProduct, uniqueEmail,
 } from "./helpers";
 
 /**
@@ -13,15 +13,41 @@ test.describe.serial("purchases", () => {
   const emails: string[] = [];
   let product: Awaited<ReturnType<typeof testProduct>>;
   let paidOrder: { id: string; number: string; email: string };
+  let salesBefore = false;
 
-  test.beforeAll(async () => {
+  test.beforeAll(async ({ request }) => {
     product = await testProduct();
+    salesBefore = await setSales(request, false);
   });
 
-  test.afterAll(async () => {
+  test.afterAll(async ({ request }) => {
+    await setSales(request, salesBefore);
     await cleanupOrders(emails);
     // Paid test orders consume stock – put it back.
     await db().from("products").update({ stock_qty: product.stock }).eq("id", product.id);
+  });
+
+  test("with sales switched off, products offer a quote and checkout is closed", async ({ page, request }) => {
+    await page.goto(`/pl/produkt/${product.slugPl}`);
+    const main = page.locator("main");
+    await expect(main.getByRole("button", { name: "Dodaj do koszyka" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Koszyk/ })).toHaveCount(0);
+    await main.getByRole("link", { name: "Zapytaj o ofertę" }).click();
+    await page.waitForURL((url) => url.pathname === "/pl/hurt" && url.searchParams.get("product") === product.sku);
+    await expect(main.locator("select").filter({ has: page.locator(`option[value="${product.sku}"]`) }).first()).toHaveValue(product.sku);
+
+    await setCart(page, [{ productId: product.id, qty: 1 }]);
+    await page.goto("/pl/zamowienie");
+    await expect(main.getByText("Sklep wkrótce przyjmie zamówienia")).toBeVisible();
+    await expect(main.getByRole("button", { name: "Zamawiam z obowiązkiem zapłaty" })).toHaveCount(0);
+
+    // Switching sales on is a single settings change.
+    await setSales(request, true);
+    // A prerendered product page may be served stale once while it regenerates.
+    await expect(async () => {
+      await page.goto(`/pl/produkt/${product.slugPl}`);
+      await expect(main.getByRole("button", { name: "Dodaj do koszyka" })).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 20_000 });
   });
 
   test("consumer in Poland pays online (domestic VAT)", async ({ page, request }) => {

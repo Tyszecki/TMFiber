@@ -86,7 +86,10 @@
       "heldList": "Zamówienia do weryfikacji",
       "toOrder": "Do zamówienia u dostawcy (suma sztuk)",
       "createBatch": "Utwórz zamówienie u dostawcy",
-      "newPaidList": "Ostatnie opłacone zamówienia"
+      "newPaidList": "Ostatnie opłacone zamówienia",
+      "salesOn": "Sprzedaż włączona.",
+      "salesOff": "Sprzedaż wyłączona – klienci widzą „Zapytaj o ofertę”, zamówienia są zablokowane.",
+      "salesChange": "Zmień w ustawieniach"
     },
     "goLive": {
       "legal_docs_approved": "Dokumenty prawne nie są zatwierdzone (Ustawienia → Dokumenty prawne)",
@@ -397,7 +400,10 @@
       "notifyVerification": "Weryfikacja zamówień",
       "notifyRfq": "Zapytania hurtowe",
       "notifyWithdrawals": "Odstąpienia",
-      "notificationsHint": "Adresy oddzielone przecinkami. Puste = adres z ADMIN_NOTIFICATION_EMAIL."
+      "notificationsHint": "Adresy oddzielone przecinkami. Puste = adres z ADMIN_NOTIFICATION_EMAIL.",
+      "sales": "Sprzedaż",
+      "salesLabel": "Sprzedaż włączona (koszyk i zamówienia online)",
+      "salesHint": "Wyłączona: zamiast „Dodaj do koszyka” klienci widzą „Zapytaj o ofertę” (formularz hurtowy), a zamówienia są zablokowane. W sklepie produkcyjnym zamówienia ruszą dopiero, gdy na pulpicie nie będzie brakujących warunków."
     }
   }
 }

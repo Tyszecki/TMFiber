@@ -247,7 +247,9 @@
     "warnings": "Warnings and safety information",
     "infoPending": "Information will be added.",
     "related": "Related products",
-    "wholesaleCta": "Larger quantities or institutional orders – send a wholesale enquiry."
+    "wholesaleCta": "Larger quantities or institutional orders – send a wholesale enquiry.",
+    "askForQuote": "Request a quote",
+    "salesSoon": "The shop will soon accept online orders. Until then, we prepare quotes on request."
   },
   "Emails": {
     "greeting": "Hello,",

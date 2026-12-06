@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 // Service-role key and Stripe webhook secret are needed by the tests (never printed).
@@ -26,10 +27,10 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: `npm run build && npx next start -p ${port}`,
+        command: "npm run build && npm run start:standalone",
         url: `${baseURL}/pl`,
         reuseExistingServer: !process.env.CI,
         timeout: 600_000,
-        env: { E2E_TEST_MODE: "1", NEXT_PUBLIC_SITE_URL: baseURL },
+        env: { E2E_TEST_MODE: "1", E2E_OUTBOX_DIR: resolve(".e2e/outbox"), PORT: String(port), NEXT_PUBLIC_SITE_URL: baseURL },
       },
 });

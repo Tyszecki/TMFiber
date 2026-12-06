@@ -247,7 +247,9 @@
     "warnings": "Avertissements et consignes de sécurité",
     "infoPending": "Information à compléter.",
     "related": "Produits associés",
-    "wholesaleCta": "Grandes quantités ou commandes institutionnelles : envoyez une demande de devis."
+    "wholesaleCta": "Grandes quantités ou commandes institutionnelles : envoyez une demande de devis.",
+    "askForQuote": "Demander un devis",
+    "salesSoon": "La boutique acceptera bientôt les commandes en ligne. D’ici là, nous établissons des devis sur demande."
   },
   "Emails": {
     "greeting": "Bonjour,",

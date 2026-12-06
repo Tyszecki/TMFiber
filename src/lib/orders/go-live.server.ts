@@ -1,5 +1,5 @@
 import "server-only";
-import { isProductionShop, missingGoLiveConditions, type GoLiveCheck } from "@/lib/go-live";
+import { isCheckoutOpen, isProductionShop, missingGoLiveConditions, type GoLiveCheck } from "@/lib/go-live";
 import { isStripeLiveMode } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadAllSettings } from "./settings.server";
@@ -19,8 +19,10 @@ export async function goLiveStatus(): Promise<GoLiveCheck[]> {
   });
 }
 
-/** True when checkout must be disabled ("Sklep wkrótce przyjmie zamówienia"). */
+/** True when checkout must be disabled ("Sklep wkrótce przyjmie zamówienia"). Reads settings uncached. */
 export async function isCheckoutBlocked(): Promise<boolean> {
-  if (!isProductionShop()) return false;
-  return (await goLiveStatus()).length > 0;
+  const { public: settings } = await loadAllSettings();
+  if (!settings.salesEnabled) return true;
+  const production = isProductionShop();
+  return !isCheckoutOpen({ salesEnabled: true, production, missing: production ? await goLiveStatus() : [] });
 }

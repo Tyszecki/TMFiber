@@ -247,7 +247,9 @@
     "warnings": "Ostrzeżenia i informacje dotyczące bezpieczeństwa",
     "infoPending": "Informacja zostanie uzupełniona.",
     "related": "Powiązane produkty",
-    "wholesaleCta": "Większe ilości lub zamówienie dla instytucji – wyślij zapytanie hurtowe."
+    "wholesaleCta": "Większe ilości lub zamówienie dla instytucji – wyślij zapytanie hurtowe.",
+    "askForQuote": "Zapytaj o ofertę",
+    "salesSoon": "Sklep wkrótce przyjmie zamówienia online. Do tego czasu przygotujemy ofertę na zapytanie."
   },
   "Emails": {
     "greeting": "Dzień dobry,",

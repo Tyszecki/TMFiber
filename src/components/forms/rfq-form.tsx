@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { useId, useMemo, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -14,12 +15,23 @@ type Option = { sku: string; name: string };
 
 const selectCls = "h-11 w-full rounded border border-graphite-700 bg-graphite-950 px-3 text-bone-100 focus-visible:border-sand-400";
 
-export function RfqForm({ products, countries, turnstileSiteKey }: { products: Option[]; countries: string[]; turnstileSiteKey: string | null }) {
+type RfqFormProps = { products: Option[]; countries: string[]; turnstileSiteKey: string | null; initial?: { sku: string; qty: number } | null };
+
+/** Wholesale form pre-filled from ?product=SKU&qty=N (links from product pages while sales are off). */
+export function RfqFormFromQuery(props: Omit<RfqFormProps, "initial">) {
+  const params = useSearchParams();
+  const sku = params.get("product");
+  const qty = Number(params.get("qty"));
+  const initial = sku && props.products.some((p) => p.sku === sku) ? { sku, qty: Number.isInteger(qty) && qty > 0 && qty <= 1_000_000 ? qty : 10 } : null;
+  return <RfqForm key={initial ? `${initial.sku}-${initial.qty}` : "empty"} {...props} initial={initial} />;
+}
+
+export function RfqForm({ products, countries, turnstileSiteKey, initial = null }: RfqFormProps) {
   const t = useTranslations("Wholesale");
   const tc = useTranslations("Checkout");
   const locale = useLocale() as AppLocale;
   const ids = useId();
-  const [rows, setRows] = useState([{ key: 0, sku: "", qty: 10 }]);
+  const [rows, setRows] = useState([{ key: 0, sku: initial?.sku ?? "", qty: initial?.qty ?? 10 }]);
   const [errors, setErrors] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
   const [reason, setReason] = useState<string | null>(null);

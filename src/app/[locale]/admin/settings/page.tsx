@@ -52,6 +52,9 @@ export default async function AdminSettings() {
     <>
       <AdminPageTitle title={t("settings.title")} />
       <div className="grid gap-6 xl:grid-cols-2">
+        {form("sales_enabled", t("settings.sales"), (
+          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="sales_enabled" defaultChecked={s.salesEnabled} className="accent-sand-400" /> {t("settings.salesLabel")}</label>
+        ), t("settings.salesHint"))}
         {form("company", t("settings.company"), (
           <>
             <Field name="brand_name" label={t("settings.brandName")} value={s.company.brand_name} />

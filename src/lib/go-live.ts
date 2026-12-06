@@ -33,6 +33,15 @@ export function missingGoLiveConditions(input: GoLiveInput): GoLiveCheck[] {
   return missing;
 }
 
+/**
+ * Checkout is open only when sales are switched on in the settings and – in the production shop –
+ * every go-live condition is met (pure; unit-tested).
+ */
+export function isCheckoutOpen(input: { salesEnabled: boolean; production: boolean; missing: readonly GoLiveCheck[] }) {
+  if (!input.salesEnabled) return false;
+  return !input.production || input.missing.length === 0;
+}
+
 /** The guard only blocks the real production deployment (Vercel production or SHOP_ENV=production). */
 export function isProductionShop(env: Record<string, string | undefined> = process.env) {
   return env.VERCEL_ENV === "production" || env.SHOP_ENV === "production";

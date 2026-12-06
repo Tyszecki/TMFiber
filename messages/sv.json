@@ -247,7 +247,9 @@
     "warnings": "Varningar och säkerhetsinformation",
     "infoPending": "Informationen kompletteras.",
     "related": "Relaterade produkter",
-    "wholesaleCta": "Större mängder eller beställningar för myndigheter – skicka en grossistförfrågan."
+    "wholesaleCta": "Större mängder eller beställningar för myndigheter – skicka en grossistförfrågan.",
+    "askForQuote": "Begär offert",
+    "salesSoon": "Butiken tar snart emot beställningar online. Fram till dess tar vi fram offerter på begäran."
   },
   "Emails": {
     "greeting": "Hej,",

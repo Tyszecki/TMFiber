@@ -247,7 +247,9 @@
     "warnings": "Advarsler og sikkerhedsoplysninger",
     "infoPending": "Oplysningerne tilføjes.",
     "related": "Relaterede produkter",
-    "wholesaleCta": "Større mængder eller ordrer til institutioner – send en engrosforespørgsel."
+    "wholesaleCta": "Større mængder eller ordrer til institutioner – send en engrosforespørgsel.",
+    "askForQuote": "Anmod om tilbud",
+    "salesSoon": "Butikken tager snart imod onlineordrer. Indtil da udarbejder vi tilbud på forespørgsel."
   },
   "Emails": {
     "greeting": "Goddag,",

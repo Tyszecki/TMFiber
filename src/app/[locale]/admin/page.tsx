@@ -4,12 +4,13 @@ import { Link } from "@/i18n/navigation";
 import { adminT } from "@/lib/admin/i18n";
 import { sumBySku, unbatchedPaidItems } from "@/lib/admin/queries.server";
 import { goLiveStatus } from "@/lib/orders/go-live.server";
+import { loadAllSettings } from "@/lib/orders/settings.server";
 import { toMajor } from "@/lib/pricing/money";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export default async function AdminDashboard() {
   const supabase = createAdminClient();
-  const [t, format, paid, held, rfq, withdrawals, toOrder, missing] = await Promise.all([
+  const [t, format, paid, held, rfq, withdrawals, toOrder, missing, settings] = await Promise.all([
     adminT(),
     getFormatter(),
     supabase.from("orders").select("id, number, total_gross, currency, created_at").eq("status", "paid").order("created_at", { ascending: false }).limit(10),
@@ -18,6 +19,7 @@ export default async function AdminDashboard() {
     supabase.from("withdrawals").select("id", { count: "exact", head: true }).eq("status", "received"),
     unbatchedPaidItems(),
     goLiveStatus(),
+    loadAllSettings(),
   ]);
   const skuTotals = sumBySku(toOrder.flatMap((o) => o.items));
 
@@ -26,6 +28,14 @@ export default async function AdminDashboard() {
       <AdminPageTitle title={t("dashboard.title")} />
       <div className="grid gap-6 xl:grid-cols-2">
         <Card title={t("dashboard.goLive")}>
+          <p className="mb-4 text-sm">
+            {settings.public.salesEnabled ? (
+              <span className="text-success-text">{t("dashboard.salesOn")}</span>
+            ) : (
+              <span className="text-warning-text">{t("dashboard.salesOff")}</span>
+            )}{" "}
+            <Link href="/admin/settings" className="underline underline-offset-4">{t("dashboard.salesChange")}</Link>
+          </p>
           {missing.length ? (
             <ul className="space-y-2 text-sm">
               {missing.map((m) => (

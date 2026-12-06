@@ -4,7 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
-import { RfqForm } from "@/components/forms/rfq-form";
+import { Suspense } from "react";
+import { RfqForm, RfqFormFromQuery } from "@/components/forms/rfq-form";
 import type { AppLocale } from "@/i18n/routing";
 import { getCatalog } from "@/lib/catalog/queries";
 import { shippableCountries } from "@/lib/countries";
@@ -26,17 +27,21 @@ export default async function WholesalePage() {
     getCatalog(locale),
     getPublicSettings(),
   ]);
+  const formProps = {
+    products: catalog.map((p) => ({ sku: p.sku, name: p.name })),
+    countries: shippableCountries(settings.allowedCountries),
+    turnstileSiteKey: turnstileSiteKey(),
+  };
   return (
     <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_20rem]">
       <div>
         <TechLabel>B2B // RFQ</TechLabel>
         <h1 className="mt-2 mb-4">{t("wholesale")}</h1>
         <p className="mb-10 max-w-prose text-bone-300">{tw("intro")}</p>
-        <RfqForm
-          products={catalog.map((p) => ({ sku: p.sku, name: p.name }))}
-          countries={shippableCountries(settings.allowedCountries)}
-          turnstileSiteKey={turnstileSiteKey()}
-        />
+        {/* The static shell has the empty form; the query-string prefill streams in on the client. */}
+        <Suspense fallback={<RfqForm {...formProps} />}>
+          <RfqFormFromQuery {...formProps} />
+        </Suspense>
       </div>
       <aside className="h-fit rounded border border-olive-600 bg-graphite-800 p-5">
         <h2 className="mb-4 text-lg">{tHome("business.title")}</h2>

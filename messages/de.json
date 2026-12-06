@@ -247,7 +247,9 @@
     "warnings": "Warn- und Sicherheitshinweise",
     "infoPending": "Die Angabe wird ergänzt.",
     "related": "Ähnliche Produkte",
-    "wholesaleCta": "Größere Mengen oder Bestellungen für Behörden – senden Sie eine Großhandelsanfrage."
+    "wholesaleCta": "Größere Mengen oder Bestellungen für Behörden – senden Sie eine Großhandelsanfrage.",
+    "askForQuote": "Angebot anfragen",
+    "salesSoon": "Der Shop nimmt in Kürze Online-Bestellungen an. Bis dahin erstellen wir Angebote auf Anfrage."
   },
   "Emails": {
     "greeting": "Guten Tag,",

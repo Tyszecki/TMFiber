@@ -101,3 +101,8 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-06 – **Testy end-to-end** działają na testowym Supabase i w trybie testowym Stripe; płatność potwierdza podpisane
   zdarzenie webhooka (bez wpisywania karty). Tryb testowy (`E2E_TEST_MODE`) zapisuje e-maile lokalnie i akceptuje numery
   VAT „E2E…” bez VIES – jest wyłączony w sklepie produkcyjnym niezależnie od ustawień.
+- 2026-12-07 – **Przełącznik sprzedaży** `settings.sales_enabled` (domyślnie wyłączony): bez sprzedaży „Zapytaj o ofertę”
+  prowadzi do formularza hurtowego z produktem i ilością, koszyk w nagłówku jest ukryty, zamówienie zablokowane (także na
+  serwerze). Włączenie = jedna zmiana w panelu. W produkcji dodatkowo obowiązuje lista warunków startu.
+- 2026-12-07 – **Hosting przenośny**: `output: "standalone"`, region `fra1` w `vercel.json`, brak usług Vercel KV/Blob/Edge Config/Analytics;
+  `npm run start:standalone` uruchamia sklep na dowolnym serwerze Node.js. Plan Hobby do czasu włączenia sprzedaży.
