@@ -48,3 +48,19 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-06 – **Uprawnienia do tabel nadawane jawnie** (`supabase/migrations/20261206130000_grants.sql`):
   nowe projekty Supabase nie dają już domyślnie dostępu do nowych tabel. Każda nowa tabela musi zostać
   dopisana do uprawnień w migracji.
+- 2026-12-06 – **E-maile przy płatności Stripe**: klient dostaje potwierdzenie dopiero po opłaceniu (żeby porzucona
+  płatność nie wyglądała na przyjęte zamówienie). Przy przelewie e-mail z proformą wychodzi od razu po złożeniu zamówienia.
+- 2026-12-06 – **Panel i e-maile administratora tylko po polsku** (osobny słownik `messages/admin/pl.json`).
+- 2026-12-06 – **Strona potwierdzenia zamówienia** otwiera się pod adresem z losowym identyfikatorem zamówienia
+  (nie do odgadnięcia); pokazuje numer, kwotę i dane do przelewu, bez pełnych danych osobowych.
+- 2026-12-06 – **Firmy z UE z ważnym numerem VAT**: dostawa towarów to WDT ze stawką 0% (adnotacja „reverse charge”),
+  sprzedaż na Ukrainę i do krajów NATO spoza UE to eksport 0% – do potwierdzenia z księgową.
+- 2026-12-06 – **VIES**: numer sprawdzany na żywo w formularzu i ponownie na serwerze przy składaniu zamówienia.
+  Gdy VIES nie działa, zamówienie przyjmujemy z VAT i z flagą do ręcznej weryfikacji.
+- 2026-12-06 – **Płatności Stripe**: jedna pozycja na produkt (kwoty brutto z VAT), dostawa jako osobna pozycja;
+  suma zawsze sprawdzana z sumą zamówienia. Stripe nie ma języka ukraińskiego – dla `uk` strona płatności dobiera język automatycznie.
+- 2026-12-06 – **Stan magazynu** zmniejsza się dopiero po opłaceniu zamówienia (raz na zamówienie).
+- 2026-12-06 – **Proforma PDF** z fontem IBM Plex Sans (polskie i ukraińskie znaki); pliki fontów są w repozytorium
+  (`src/lib/pdf/fonts`, licencja OFL). Pakiet `@ibm/plex-sans` został odinstalowany, bo przy instalacji wysyła telemetrię do IBM.
+- 2026-12-06 – **Blokada startu** działa tylko na produkcji (Vercel production lub `SHOP_ENV=production`); lokalnie i
+  na środowisku testowym zamówienia są możliwe.

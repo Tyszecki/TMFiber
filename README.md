@@ -62,6 +62,50 @@ Pliki bazy:
 - `supabase/seed.sql` – 14 produktów jako szkice, nazwy w 10 językach (generowane: `npm run db:seed:generate`)
 - `supabase/seed.dev.sql` – **tylko do testów**: ceny, wagi, stany i stawki wysyłki testowe
 
+## Płatności (Stripe) – tryb testowy
+
+1. Załóż konto na https://dashboard.stripe.com/register. Nowe konto działa w **trybie testowym** – żadne pieniądze nie są pobierane.
+2. Zainstaluj Stripe CLI: w PowerShellu wpisz
+   ```
+   winget install Stripe.StripeCli
+   ```
+   Zamknij i otwórz PowerShell ponownie.
+3. Zaloguj CLI: `stripe login` (otworzy się przeglądarka – kliknij **Allow access**).
+4. Klucz tajny: w panelu Stripe kliknij **Developers** (lewy dolny róg) → **API keys** → przy **Secret key** kliknij **Reveal test key** i skopiuj (zaczyna się od `sk_test_`). Wklej go w `.env.local` po `STRIPE_SECRET_KEY=`.
+   Klucz publiczny (`pk_test_…`) wpisz po `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=` (na razie nieużywany, przyda się później).
+5. Webhook lokalnie – w osobnym oknie PowerShell (musi być otwarte podczas testów):
+   ```
+   stripe listen --forward-to localhost:3000/api/stripe/webhook
+   ```
+   Wypisany sekret `whsec_…` wpisz w `.env.local` po `STRIPE_WEBHOOK_SECRET=` i uruchom ponownie `npm run dev`.
+6. BLIK i Przelewy24: w panelu Stripe **Settings → Payments → Payment methods** włącz BLIK i Przelewy24 (działają tylko dla płatności w PLN; Przelewy24 także w EUR).
+7. Testowa karta: `4242 4242 4242 4242`, dowolna przyszła data, dowolny CVC.
+
+Produkcja: w panelu Stripe **Developers → Webhooks → Add endpoint** z adresem `https://TWOJA-DOMENA/api/stripe/webhook` i zdarzeniami:
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`,
+`checkout.session.expired`, `charge.refunded`. Sekret tego endpointu wpisz w zmiennych środowiskowych Vercel.
+
+## E-maile (Resend)
+
+Bez klucza `RESEND_API_KEY` sklep działa, a e-maile nie są wysyłane (w konsoli widać tylko tytuł).
+Podgląd wszystkich e-maili w 10 językach (tryb deweloperski): http://localhost:3000/api/dev/emails
+
+1. Konto: https://resend.com → **API Keys** → **Create API key** → wpisz w `.env.local` jako `RESEND_API_KEY`.
+2. Bez zweryfikowanej domeny Resend wysyła tylko z `onboarding@resend.dev` i tylko na adres właściciela konta Resend.
+3. Domena sklepu: **Domains → Add domain**, dodaj rekordy DNS u rejestratora domeny, potem ustaw `EMAIL_FROM`,
+   np. `TMfiber <zamowienia@twojadomena.pl>`.
+4. E-maile logowania z Supabase z domeny sklepu: Supabase → **Authentication → Emails → SMTP Settings**:
+   host `smtp.resend.com`, port `465`, użytkownik `resend`, hasło = klucz API Resend, nadawca z Twojej domeny.
+
+## Faktury (Fakturownia)
+
+Domyślnie wyłączone (`INVOICING_ENABLED=false`). Po włączeniu sklep po opłaceniu zamówienia tworzy fakturę w Fakturowni
+(wysyłkę do KSeF wykonuje Fakturownia – tryb automatycznej wysyłki ustawia się w jej panelu).
+1. `FAKTUROWNIA_DOMAIN` – nazwa konta, np. `mojafirma` dla `mojafirma.fakturownia.pl`.
+2. `FAKTUROWNIA_API_TOKEN` – Ustawienia → Ustawienia konta → Integracja → Kod autoryzacyjny API.
+3. Sposób wystawiania faktur (WDT dla firm z UE, eksport, OSS) jest opisany w `src/lib/invoices/fakturownia.ts` –
+   **do sprawdzenia z księgową przed startem**.
+
 ## Komendy dla programisty
 
 | Komenda | Opis |

@@ -38,12 +38,19 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Próg wartości zamówienia firmowego wymagający oświadczenia o użytkowniku końcowym
 - [ ] Próg ilości od nowego klienta wymagający weryfikacji
 
+## Do sprawdzenia z księgową
+- [ ] Sposób fakturowania: firmy z UE z ważnym VAT → faktura WDT 0%; Ukraina i kraje NATO spoza UE → faktura eksportowa 0%; konsumenci z UE → polski VAT 23% (OSS wyłączony)
+- [ ] Czy rejestrujemy się do OSS (wtedy VAT kraju klienta dla konsumentów z UE)
+- [ ] Stawki VAT krajów UE w ustawieniach (źródło: Komisja Europejska, 13.07.2026)
+- [ ] Kurs przeliczenia faktur w EUR (ustawiony: NBP) i oznaczenia płatności w Fakturowni
+
 ## Dokumenty prawne
 - [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika (szkielety powstaną w etapie 4)
 
 ## Konta w usługach (każde zakłada właściciel sam)
 - [ ] Supabase (baza danych, region Frankfurt) – etap 2: **projekt testowy** (instrukcja w README, sekcja „Baza danych”)
-- [ ] Stripe (płatności) – etap 3
+- [ ] Stripe (płatności) – etap 3: konto testowe, instrukcja w README (sekcja „Płatności”)
+- [ ] Stripe: włączenie BLIK i Przelewy24 w panelu (Settings → Payments → Payment methods)
 - [ ] Resend (e-maile) i weryfikacja domeny – etap 3
 - [ ] Fakturownia (faktury, KSeF) – etap 3
 - [ ] Vercel (hosting, plan Pro) – etap 7

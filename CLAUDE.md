@@ -73,3 +73,14 @@ section 0 (working rules) and section 17 (stages).
   Tokens and contrast notes in `docs/design.md`.
 - Cache Components: `new Date()`/`Date.now()` in Server Components need `"use cache"` or a dynamic
   boundary; dynamic per-request data must sit inside `<Suspense>`.
+
+## Checkout and payments (stage 3)
+- Pricing/VAT/shipping/flags are pure functions in `src/lib/checkout`, `src/lib/tax`, `src/lib/shipping` (fully tested).
+  The server always re-prices from the DB (`quote.server.ts`); the browser only sends product ids and quantities.
+- Order placement: `src/lib/orders/create.server.ts`; fulfilment after payment: `fulfill.server.ts`;
+  Stripe webhook `src/app/api/stripe/webhook/route.ts` (signature + `stripe_events` idempotency).
+- E-mails: templates in `src/emails`, composed in `src/lib/email/order-emails.tsx` (translated via `Emails` messages,
+  admin e-mails via `messages/admin/pl.json`). Dev preview: `/api/dev/emails`. No RESEND_API_KEY → e-mails are skipped.
+- Proforma PDF: `src/lib/pdf/proforma.tsx` (fonts vendored in `src/lib/pdf/fonts`).
+- Invoices: `InvoiceProvider` in `src/lib/invoices` (Fakturownia), enabled by `INVOICING_ENABLED=true`.
+- Server Actions cannot use `next/root-params`: pass `locale` explicitly.
