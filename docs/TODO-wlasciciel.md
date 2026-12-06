@@ -44,8 +44,14 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Stawki VAT krajów UE w ustawieniach (źródło: Komisja Europejska, 13.07.2026)
 - [ ] Kurs przeliczenia faktur w EUR (ustawiony: NBP) i oznaczenia płatności w Fakturowni
 
+## Konta klientów
+- [ ] Supabase → Authentication → URL Configuration: dodać adresy przekierowań (instrukcja w README, sekcja „Logowanie klientów”)
+- [ ] Wymienić klucz tajny Stripe („Roll key”) – był wklejony w czacie
+
 ## Dokumenty prawne
-- [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika (szkielety powstaną w etapie 4)
+- [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika. Szkielety z nagłówkami są w `content/legal/{język}/` (10 języków). Po wpisaniu treści zmienić `status: draft` na `status: final` i ustawić numer wersji
+- [ ] Zasady reklamacji (strona „Reklamacje i zwroty”) i adres zwrotów (ustawienie `return_address`)
+- [ ] Tekst „O nas”
 
 ## Konta w usługach (każde zakłada właściciel sam)
 - [ ] Supabase (baza danych, region Frankfurt) – etap 2: **projekt testowy** (instrukcja w README, sekcja „Baza danych”)

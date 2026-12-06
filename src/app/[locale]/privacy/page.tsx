@@ -1,7 +1,7 @@
-import { ComingSoon, comingSoonMetadata } from "@/components/layout/coming-soon";
+import { LegalPage, legalMetadata } from "@/components/layout/legal-page";
 
-export const generateMetadata = comingSoonMetadata("privacy");
+export const generateMetadata = legalMetadata("privacy");
 
 export default function Page() {
-  return <ComingSoon page="privacy" />;
+  return <LegalPage name="privacy" />;
 }

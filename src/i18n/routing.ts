@@ -49,6 +49,44 @@ export const routing = defineRouting({
       pl: "/konto", en: "/account", uk: "/kabinet", de: "/konto", fr: "/compte",
       it: "/account", sv: "/konto", da: "/konto", nb: "/konto", fi: "/tili",
     },
+    "/account/login": {
+      pl: "/konto/logowanie", en: "/account/login", uk: "/kabinet/vkhid", de: "/konto/anmelden", fr: "/compte/connexion",
+      it: "/account/accesso", sv: "/konto/logga-in", da: "/konto/log-ind", nb: "/konto/logg-inn", fi: "/tili/kirjaudu",
+    },
+    "/account/register": {
+      pl: "/konto/rejestracja", en: "/account/register", uk: "/kabinet/reiestratsiia", de: "/konto/registrieren",
+      fr: "/compte/inscription", it: "/account/registrazione", sv: "/konto/registrera", da: "/konto/opret",
+      nb: "/konto/registrer", fi: "/tili/rekisteroidy",
+    },
+    "/account/reset-password": {
+      pl: "/konto/reset-hasla", en: "/account/reset-password", uk: "/kabinet/skydannia-parolia",
+      de: "/konto/passwort-vergessen", fr: "/compte/mot-de-passe-oublie", it: "/account/recupero-password",
+      sv: "/konto/glomt-losenord", da: "/konto/glemt-adgangskode", nb: "/konto/glemt-passord", fi: "/tili/salasana-unohtui",
+    },
+    "/account/update-password": {
+      pl: "/konto/nowe-haslo", en: "/account/new-password", uk: "/kabinet/novyi-parol", de: "/konto/neues-passwort",
+      fr: "/compte/nouveau-mot-de-passe", it: "/account/nuova-password", sv: "/konto/nytt-losenord",
+      da: "/konto/ny-adgangskode", nb: "/konto/nytt-passord", fi: "/tili/uusi-salasana",
+    },
+    "/account/orders/[number]": {
+      pl: "/konto/zamowienia/[number]", en: "/account/orders/[number]", uk: "/kabinet/zamovlennia/[number]",
+      de: "/konto/bestellungen/[number]", fr: "/compte/commandes/[number]", it: "/account/ordini/[number]",
+      sv: "/konto/bestallningar/[number]", da: "/konto/ordrer/[number]", nb: "/konto/bestillinger/[number]",
+      fi: "/tili/tilaukset/[number]",
+    },
+    "/account/addresses": {
+      pl: "/konto/adresy", en: "/account/addresses", uk: "/kabinet/adresy", de: "/konto/adressen", fr: "/compte/adresses",
+      it: "/account/indirizzi", sv: "/konto/adresser", da: "/konto/adresser", nb: "/konto/adresser", fi: "/tili/osoitteet",
+    },
+    "/account/company": {
+      pl: "/konto/dane-firmy", en: "/account/company", uk: "/kabinet/kompaniia", de: "/konto/firma", fr: "/compte/entreprise",
+      it: "/account/azienda", sv: "/konto/foretag", da: "/konto/virksomhed", nb: "/konto/bedrift", fi: "/tili/yritys",
+    },
+    "/account/privacy": {
+      pl: "/konto/prywatnosc", en: "/account/privacy", uk: "/kabinet/konfidentsiinist", de: "/konto/datenschutz",
+      fr: "/compte/confidentialite", it: "/account/privacy", sv: "/konto/integritet", da: "/konto/privatliv",
+      nb: "/konto/personvern", fi: "/tili/tietosuoja",
+    },
     "/withdrawal": {
       pl: "/odstapienie-od-umowy", en: "/withdrawal", uk: "/vidmova-vid-dohovoru",
       de: "/widerruf", fr: "/retractation", it: "/recesso", sv: "/angerratt",

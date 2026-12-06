@@ -1,7 +1,59 @@
-import { ComingSoon, comingSoonMetadata } from "@/components/layout/coming-soon";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { InfoPage, InfoSection } from "@/components/layout/info-page";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { getPublicSettings } from "@/lib/settings/public";
 
-export const generateMetadata = comingSoonMetadata("contact");
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Pages");
+  return { title: t("contact") };
+}
 
-export default function Page() {
-  return <ComingSoon page="contact" />;
+export default async function ContactPage() {
+  const [t, tp, tf, tc, settings] = await Promise.all([
+    getTranslations("Info.contact"),
+    getTranslations("Pages"),
+    getTranslations("Footer"),
+    getTranslations("Common"),
+    getPublicSettings(),
+  ]);
+  const c = settings.company;
+  const todo = `TODO – ${tc("todo")}`;
+  const rows: [string, React.ReactNode][] = [
+    [tf("companyName"), c.legal_name ?? todo],
+    [tf("address"), c.address ? `${c.address.street}, ${c.address.postal_code} ${c.address.city}` : todo],
+    [tf("vatId"), c.vat_id ?? todo],
+    [tf("email"), c.email ? <a href={`mailto:${c.email}`} className="text-sand-400 underline underline-offset-4">{c.email}</a> : todo],
+    [
+      tf("phone"),
+      c.phones.length
+        ? c.phones.map((p) => (
+            <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="block font-mono text-sand-400 underline underline-offset-4">
+              {p}
+            </a>
+          ))
+        : todo,
+    ],
+  ];
+  return (
+    <InfoPage label="CONTACT // 01" title={tp("contact")} intro={t("intro")}>
+      <InfoSection id="details" title={t("detailsTitle")}>
+        <dl className="divide-y divide-graphite-700 rounded border border-graphite-700 bg-graphite-800 px-4">
+          {rows.map(([label, value]) => (
+            <div key={label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="text-bone-300">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </InfoSection>
+      <InfoSection id="business" title={t("businessTitle")}>
+        <p>{t("businessText")}</p>
+        <Button asChild variant="secondary">
+          <Link href="/wholesale">{t("businessCta")}</Link>
+        </Button>
+      </InfoSection>
+    </InfoPage>
+  );
 }

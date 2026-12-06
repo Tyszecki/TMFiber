@@ -62,6 +62,16 @@ Pliki bazy:
 - `supabase/seed.sql` – 14 produktów jako szkice, nazwy w 10 językach (generowane: `npm run db:seed:generate`)
 - `supabase/seed.dev.sql` – **tylko do testów**: ceny, wagi, stany i stawki wysyłki testowe
 
+## Logowanie klientów (Supabase Auth)
+
+1. Supabase → **Authentication → URL Configuration**:
+   - **Site URL**: adres sklepu (lokalnie `http://localhost:3000`, na produkcji `https://twojadomena.pl`)
+   - **Redirect URLs**: dodaj `http://localhost:3000/**` oraz (na produkcji) `https://twojadomena.pl/**`
+   Bez tego linki z e-maili (potwierdzenie konta, logowanie linkiem, reset hasła) nie zadziałają.
+2. Wbudowana poczta Supabase wysyła e-maile tylko do członków zespołu projektu i ma niski limit – do testów wystarczy,
+   na produkcję ustaw własny serwer SMTP przez Resend (sekcja „E-maile”).
+3. Pierwszy administrator: `npm run make-admin -- email@domena` (etap 5).
+
 ## Płatności (Stripe) – tryb testowy
 
 1. Załóż konto na https://dashboard.stripe.com/register. Nowe konto działa w **trybie testowym** – żadne pieniądze nie są pobierane.

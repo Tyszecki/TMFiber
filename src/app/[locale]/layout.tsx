@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Oswald } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { BRAND_NAME, SITE_URL } from "@/lib/brand";
 import { Header } from "@/components/layout/header";
@@ -64,6 +65,10 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           </main>
           <Footer />
         </NextIntlClientProvider>
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (
+          // Cookie-less statistics (no consent banner needed), only when configured.
+          <Script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js" />
+        ) : null}
       </body>
     </html>
   );

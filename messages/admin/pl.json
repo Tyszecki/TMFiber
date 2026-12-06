@@ -33,6 +33,17 @@
       "vat": "VAT",
       "total": "Wartość brutto"
     },
-    "seller": "Sprzedawca"
+    "seller": "Sprzedawca",
+    "withdrawal": {
+      "subject": "Odstąpienie od umowy – zamówienie {number}",
+      "intro": "Klient złożył oświadczenie o odstąpieniu od umowy:"
+    },
+    "rfq": {
+      "subject": "Zapytanie hurtowe – {company}",
+      "intro": "Wpłynęło nowe zapytanie hurtowe.",
+      "items": "Produkty",
+      "endUser": "Użytkownik końcowy",
+      "intendedUse": "Zastosowanie"
+    }
   }
 }

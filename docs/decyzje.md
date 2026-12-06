@@ -64,3 +64,18 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   (`src/lib/pdf/fonts`, licencja OFL). Pakiet `@ibm/plex-sans` został odinstalowany, bo przy instalacji wysyła telemetrię do IBM.
 - 2026-12-06 – **Blokada startu** działa tylko na produkcji (Vercel production lub `SHOP_ENV=production`); lokalnie i
   na środowisku testowym zamówienia są możliwe.
+- 2026-12-06 – **Konta**: logowanie hasłem albo linkiem e-mail; formularze nigdy nie zdradzają, czy dany e-mail ma konto.
+  Po potwierdzeniu e-maila zamówienia złożone wcześniej jako gość (ten sam adres) są automatycznie przypisywane do konta.
+- 2026-12-06 – **Koszyk na koncie**: po zalogowaniu koszyk z przeglądarki łączy się z koszykiem z konta (dla każdego
+  produktu bierzemy większą ilość – nic się nie dubluje).
+- 2026-12-06 – **Usunięcie konta (RODO)**: usuwamy konto, profil, adresy i koszyk; zamówienia zostają (z e-mailem i adresami),
+  bo wymagają tego przepisy podatkowe – w zamówieniach nie ma już powiązania z kontem.
+- 2026-12-06 – **Limity prób** (logowanie, rejestracja, reset hasła, formularz hurtowy, odstąpienie) zapisywane w bazie,
+  z adresem IP w postaci skrótu (nie przechowujemy adresów IP). Turnstile włącza się automatycznie po podaniu kluczy.
+- 2026-12-06 – **Odstąpienie od umowy**: numer zamówienia + e-mail, wybór produktów i ilości, osobny krok
+  „Potwierdzam odstąpienie od umowy”, zapis z dokładnym czasem. Można odstąpić od części produktów; formularz pilnuje,
+  żeby nie odstąpić dwa razy od tej samej ilości. Dostępny także dla firm (przedsiębiorcy na prawach konsumenta).
+- 2026-12-06 – **Dokumenty prawne** jako pliki Markdown w `content/legal/{język}/` – prawnik lub właściciel może je
+  edytować bez programisty. Generator szkieletów nie nadpisuje istniejących plików.
+- 2026-12-06 – **Nagłówki bezpieczeństwa**: CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy.
+  CSP dopuszcza skrypty inline (wymagane przez Next.js przy stronach statycznych).

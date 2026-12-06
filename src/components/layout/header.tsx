@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { User } from "lucide-react";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { BRAND_NAME } from "@/lib/brand";
 import { Container } from "@/components/ui/container";
+import { AccountLink, AccountLinkFallback } from "./account-link";
 import { CartButton } from "./cart-button";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
@@ -40,15 +41,9 @@ export async function Header() {
 
         <div className="ml-auto flex items-center gap-1">
           <LanguageSwitcher />
-          {/* Auth state arrives in stage 4; until then this always links to sign-in. */}
-          <Link
-            href="/account"
-            className="inline-flex h-10 items-center gap-2 rounded px-2 text-sm text-bone-100 hover:bg-graphite-800"
-          >
-            <User className="size-5" strokeWidth={1.5} aria-hidden />
-            <span className="hidden sm:inline">{t("login")}</span>
-            <span className="sr-only sm:hidden">{t("login")}</span>
-          </Link>
+          <Suspense fallback={<AccountLinkFallback />}>
+            <AccountLink />
+          </Suspense>
           <CartButton />
           <MobileMenu />
         </div>

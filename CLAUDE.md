@@ -84,3 +84,12 @@ section 0 (working rules) and section 17 (stages).
 - Proforma PDF: `src/lib/pdf/proforma.tsx` (fonts vendored in `src/lib/pdf/fonts`).
 - Invoices: `InvoiceProvider` in `src/lib/invoices` (Fakturownia), enabled by `INVOICING_ENABLED=true`.
 - Server Actions cannot use `next/root-params`: pass `locale` explicitly.
+
+## Accounts, withdrawal, RFQ (stage 4)
+- Auth: `src/lib/auth/actions.ts` (Server Actions), callback `src/app/api/auth/callback/route.ts`, session refresh in `src/proxy.ts`.
+  Current user: `getCurrentUser()` (`src/lib/auth/user.server.ts`) – reads cookies, so call it inside `<Suspense>`.
+- Rate limiting: `allowAttempt()` in `src/lib/security/rate-limit.server.ts` (DB function `hit_rate_limit`);
+  Turnstile optional via env (`src/lib/security/turnstile.server.ts`).
+- Withdrawal: `src/lib/withdrawal` (pure eligibility + actions). RFQ: `src/lib/rfq/actions.ts`.
+- Legal documents: Markdown in `content/legal/{locale}/` rendered by `LegalPage`; skeleton generator never overwrites.
+- New tables must also get GRANTs (see `supabase/migrations/*_grants.sql`); hosted Supabase does not grant by default.

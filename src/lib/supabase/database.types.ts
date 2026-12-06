@@ -92,6 +92,26 @@ export type Database = {
 
         ];
       };
+      carts: {
+        Row: {
+          user_id: string;
+          lines: Json;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          lines?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          lines?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+
+        ];
+      };
       order_items: {
         Row: {
           id: string;
@@ -659,6 +679,26 @@ export type Database = {
 
         ];
       };
+      rate_limits: {
+        Row: {
+          key: string;
+          window_start: string;
+          hits: number;
+        };
+        Insert: {
+          key: string;
+          window_start?: string;
+          hits?: number;
+        };
+        Update: {
+          key?: string;
+          window_start?: string;
+          hits?: number;
+        };
+        Relationships: [
+
+        ];
+      };
       rfq_requests: {
         Row: {
           id: string;
@@ -899,9 +939,21 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      claim_guest_orders: {
+        Args: never;
+        Returns: number;
+      };
       consume_order_stock: {
         Args: {
           p_order_id: string;
+        };
+        Returns: boolean;
+      };
+      hit_rate_limit: {
+        Args: {
+          p_key: string;
+          p_max: number;
+          p_window_seconds: number;
         };
         Returns: boolean;
       };

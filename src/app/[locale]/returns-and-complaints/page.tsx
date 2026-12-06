@@ -1,7 +1,48 @@
-import { ComingSoon, comingSoonMetadata } from "@/components/layout/coming-soon";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { InfoPage, InfoSection } from "@/components/layout/info-page";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { getPublicSettings } from "@/lib/settings/public";
 
-export const generateMetadata = comingSoonMetadata("returns");
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Pages");
+  return { title: t("returns") };
+}
 
-export default function Page() {
-  return <ComingSoon page="returns" />;
+export default async function ReturnsPage() {
+  const [t, tp, tc, settings] = await Promise.all([
+    getTranslations("Info.returns"),
+    getTranslations("Pages"),
+    getTranslations("Common"),
+    getPublicSettings(),
+  ]);
+  const ret = settings.returnAddress;
+  return (
+    <InfoPage label="RMA // 01" title={tp("returns")}>
+      <InfoSection id="withdrawal" title={t("withdrawalTitle")}>
+        <p>{t("withdrawalText")}</p>
+        <Button asChild variant="secondary">
+          <Link href="/withdrawal">{t("withdrawalCta")}</Link>
+        </Button>
+      </InfoSection>
+      <InfoSection id="return-address" title={t("addressTitle")}>
+        {ret ? (
+          <address className="not-italic">
+            {ret.name}
+            <br />
+            {ret.address}
+            <br />
+            {ret.contact}
+          </address>
+        ) : (
+          <p className="font-mono text-sm text-bone-300">TODO – {tc("todo")}</p>
+        )}
+      </InfoSection>
+      <InfoSection id="complaints" title={t("complaintsTitle")}>
+        <p>{t("complaintsText")}</p>
+        <p className="font-mono text-sm text-bone-300">TODO – {tc("todo")}</p>
+      </InfoSection>
+    </InfoPage>
+  );
 }

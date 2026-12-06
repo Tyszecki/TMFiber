@@ -94,3 +94,15 @@ export function useCart(): CartLine[] {
 export function useCartCount() {
   return useCart().reduce((sum, line) => sum + line.qty, 0);
 }
+
+/** Replaces the whole cart (used when merging with the cart stored on the account). */
+export function replaceCart(lines: CartLine[]) {
+  write(sanitize(lines));
+}
+
+/** Merge rule: union of products, higher quantity wins (never doubles quantities). */
+export function mergeCarts(a: CartLine[], b: CartLine[]): CartLine[] {
+  const map = new Map<string, number>();
+  for (const l of [...a, ...b]) map.set(l.productId, Math.max(map.get(l.productId) ?? 0, l.qty));
+  return [...map].map(([productId, qty]) => ({ productId, qty }));
+}
