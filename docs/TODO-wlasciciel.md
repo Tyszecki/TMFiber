@@ -1,0 +1,42 @@
+# Do uzupełnienia przez właściciela
+
+Lista danych, których nie wolno wymyślać. Sklep nie przyjmie zamówień w produkcji, dopóki
+najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w panelu admina).
+
+## Marka i firma
+- [ ] Nazwa marki (teraz roboczo `MARKA`) – zmienna `NEXT_PUBLIC_BRAND_NAME` w `.env.local`
+- [ ] Domena sklepu – zmienna `NEXT_PUBLIC_SITE_URL`
+- [ ] Pełna nazwa firmy, adres, NIP, e-mail i telefon kontaktowy
+- [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
+- [ ] Adres do zwrotów towaru (odstąpienie od umowy)
+- [ ] Importer / osoba odpowiedzialna w UE (dane do bloku GPSR na karcie produktu)
+
+## Produkty
+- [ ] Parametry techniczne każdej szpuli (typ włókna, tłumienność, średnica, masa, wymiary, temperatura pracy itd.)
+- [ ] Parametry modułów sky i ground
+- [ ] Zawartość opakowania każdego produktu
+- [ ] Ceny netto w PLN i EUR, progi ilościowe
+- [ ] Zdjęcia produktów
+- [ ] Karty katalogowe (PDF) i deklaracje zgodności CE
+- [ ] Dane producenta do GPSR (nazwa, adres, kontakt) i ostrzeżenia bezpieczeństwa
+- [ ] Kody celne (HS) – potrzebne przy wysyłce na Ukrainę
+
+> Informacja z etykiety od dostawcy (tylko do wiadomości, **nie** jest przypisana do żadnego produktu):
+> szpula 25,8 km, wymiary 147 × 276 mm, masa 2,50 kg. Włókno deklarowane jako G.657.A2 – do potwierdzenia kartą techniczną.
+
+## Wysyłka i sprzedaż
+- [ ] Stawki wysyłki dla stref PL, EU1, EU2, UA (progi wagowe) i ewentualny próg darmowej dostawy
+- [ ] Przewoźnicy (np. dla UE i Ukrainy)
+- [ ] Decyzja o rejestracji w OSS (VAT kraju klienta dla konsumentów z UE) – do ustalenia z księgową
+- [ ] Próg wartości zamówienia firmowego wymagający oświadczenia o użytkowniku końcowym
+- [ ] Próg ilości od nowego klienta wymagający weryfikacji
+
+## Dokumenty prawne
+- [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika (szkielety powstaną w etapie 4)
+
+## Konta w usługach (każde zakłada właściciel sam)
+- [ ] Supabase (baza danych, region Frankfurt) – etap 2
+- [ ] Stripe (płatności) – etap 3
+- [ ] Resend (e-maile) i weryfikacja domeny – etap 3
+- [ ] Fakturownia (faktury, KSeF) – etap 3
+- [ ] Vercel (hosting, plan Pro) – etap 7

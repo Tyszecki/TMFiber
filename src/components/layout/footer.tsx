@@ -1,0 +1,124 @@
+import { getTranslations } from "next-intl/server";
+import { cacheLife } from "next/cache";
+import { Link } from "@/i18n/navigation";
+import type { AppPathname } from "@/i18n/routing";
+import { BRAND_NAME } from "@/lib/brand";
+import { PLACEHOLDER_COMPANY } from "@/lib/company";
+import { Container } from "@/components/ui/container";
+
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+const INFO_LINKS = [
+  { href: "/shipping-and-payment", key: "shipping" },
+  { href: "/returns-and-complaints", key: "returns" },
+  { href: "/faq", key: "faq" },
+  { href: "/about", key: "about" },
+  { href: "/contact", key: "contact" },
+  { href: "/wholesale", key: "wholesale" },
+] as const satisfies ReadonlyArray<{ href: AppPathname; key: string }>;
+
+const LEGAL_LINKS = [
+  { href: "/terms", key: "terms" },
+  { href: "/privacy", key: "privacy" },
+  { href: "/cookies", key: "cookies" },
+  { href: "/documents", key: "documents" },
+] as const satisfies ReadonlyArray<{ href: AppPathname; key: string }>;
+
+export async function Footer() {
+  const t = await getTranslations("Footer");
+  const tPages = await getTranslations("Pages");
+  const tCommon = await getTranslations("Common");
+  const year = await getCurrentYear();
+  const company = PLACEHOLDER_COMPANY;
+  const todo = `TODO – ${tCommon("todo")}`;
+
+  const companyRows = [
+    { label: t("companyName"), value: company.legalName },
+    { label: t("address"), value: company.addressLine },
+    { label: t("vatId"), value: company.vatId },
+    { label: t("email"), value: company.email },
+    { label: t("phone"), value: company.phone },
+  ];
+
+  return (
+    <footer className="mt-24 border-t border-graphite-700 bg-graphite-950 text-sm">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-labelledby="footer-company">
+          <h2 id="footer-company" className="tech-label mb-4">
+            {t("companyHeading")}
+          </h2>
+          <p className="mb-3 font-display text-lg uppercase tracking-[0.08em]">{BRAND_NAME}</p>
+          <dl className="space-y-1 text-bone-300">
+            {companyRows.map((row) => (
+              <div key={row.label} className="flex gap-2">
+                <dt className="sr-only">{row.label}</dt>
+                <dd className={row.value ? "" : "font-mono text-xs"}>{row.value ?? `${row.label}: ${todo}`}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <nav aria-labelledby="footer-info">
+          <h2 id="footer-info" className="tech-label mb-4">
+            {t("infoHeading")}
+          </h2>
+          <ul className="space-y-2">
+            {INFO_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-bone-100 hover:text-sand-400">
+                  {tPages(l.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-legal">
+          <h2 id="footer-legal" className="tech-label mb-4">
+            {t("legalHeading")}
+          </h2>
+          <ul className="space-y-2">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-bone-100 hover:text-sand-400">
+                  {tPages(l.key)}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-2">
+              {/* Required by Directive (EU) 2023/2673: a clearly visible withdrawal function. */}
+              <Link
+                href="/withdrawal"
+                className="inline-flex rounded border border-sand-400 px-3 py-1.5 font-medium text-sand-400 hover:border-sand-300 hover:text-sand-300"
+              >
+                {t("withdraw")}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="space-y-6">
+          <section aria-labelledby="footer-payment">
+            <h2 id="footer-payment" className="tech-label mb-3">
+              {t("paymentHeading")}
+            </h2>
+            <p className="text-bone-300">{t("paymentMethods")}</p>
+          </section>
+          <section aria-labelledby="footer-shipping">
+            <h2 id="footer-shipping" className="tech-label mb-3">
+              {t("shippingHeading")}
+            </h2>
+            <p className="text-bone-300">{t("shippingCountries")}</p>
+          </section>
+        </div>
+      </Container>
+      <div className="border-t border-graphite-800">
+        <Container className="py-5 text-xs text-bone-300">{t("rights", { year, brand: BRAND_NAME })}</Container>
+      </div>
+    </footer>
+  );
+}

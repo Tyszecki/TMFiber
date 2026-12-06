@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Fibre-optic spools and modules for unmanned systems",
+    "description": "Fibre-optic spools from 5 to 50 km and sky and ground modules for fibre-optic control of unmanned vehicles. Supplying companies, institutions and individual customers in Poland, the EU and Ukraine."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "inStock": "In stock",
+    "preorder": "Pre-order",
+    "forBusiness": "For business",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} days",
+    "draftBanner": "Draft version – content is not final.",
+    "todo": "to be completed",
+    "comingSoonTitle": "Page in preparation",
+    "comingSoonText": "This part of the shop is under construction and will be available in a later stage.",
+    "backHome": "Back to the home page"
+  },
+  "Nav": {
+    "mainLabel": "Main menu",
+    "shop": "Shop",
+    "business": "For business",
+    "shipping": "Shipping",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "Header": {
+    "homeLink": "{brand} – home page",
+    "login": "Sign in",
+    "myAccount": "My account",
+    "cart": "Cart",
+    "cartCount": "{count, plural, =0 {Cart is empty} one {Cart: # item} other {Cart: # items}}",
+    "language": "Language",
+    "changeLanguage": "Change language, current: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Seller",
+    "companyName": "Company name",
+    "address": "Address",
+    "vatId": "VAT ID",
+    "email": "Email",
+    "phone": "Phone",
+    "infoHeading": "Information",
+    "legalHeading": "Legal",
+    "withdraw": "Withdraw from contract",
+    "paymentHeading": "Payment",
+    "paymentMethods": "Payment card, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Businesses can also pay by bank transfer against a proforma invoice.",
+    "shippingHeading": "Shipping",
+    "shippingCountries": "All 27 European Union countries and Ukraine.",
+    "rights": "© {year} {brand}. All rights reserved."
+  },
+  "Pages": {
+    "shop": "Shop",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "checkoutSuccess": "Order received",
+    "checkoutCancelled": "Payment cancelled",
+    "account": "My account",
+    "withdrawal": "Withdrawal from contract",
+    "wholesale": "Wholesale enquiry",
+    "shipping": "Shipping and payment",
+    "returns": "Returns and complaints",
+    "faq": "Frequently asked questions",
+    "about": "About us",
+    "contact": "Contact",
+    "documents": "Downloads",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "cookies": "Cookies"
+  },
+  "Home": {
+    "hero": {
+      "label": "Fibre-optic link // 5–50 km",
+      "title": "Fibre-optic spools and modules for unmanned vehicle control",
+      "subtitle": "Spools from 5 to 50 km in length plus airborne and ground modules. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union and Ukraine.",
+      "ctaShop": "View spools",
+      "ctaWholesale": "Wholesale enquiry"
+    },
+    "benefits": {
+      "label": "Benefits",
+      "leadTimeTitle": "Lead time",
+      "leadTimeText": "Dispatch within {min}–{max} days of payment being received. The exact date is shown on each product.",
+      "invoiceTitle": "VAT invoice",
+      "invoiceText": "An invoice with every order. EU businesses get reverse charge once their VAT number is verified.",
+      "shippingTitle": "Shipping to the EU and Ukraine",
+      "shippingText": "Delivery to all 27 European Union countries and Ukraine, with a tracking number.",
+      "adviceTitle": "Selection support",
+      "adviceText": "Help choosing the right spool length and modules for your application."
+    },
+    "lengths": {
+      "label": "Spool length",
+      "title": "Choose a length",
+      "subtitle": "Lengths from 5 to 50 km. Most popular: 25, 30 and 35 km.",
+      "popular": "Popular",
+      "tileAction": "{length} km spools"
+    },
+    "process": {
+      "label": "Process",
+      "title": "How we fulfil your order",
+      "step1Title": "Order and payment",
+      "step1Text": "Place your order online and pay by card, BLIK, Przelewy24 or by bank transfer against a proforma invoice (businesses).",
+      "step2Title": "Production order",
+      "step2Text": "Once payment is received, the goods are ordered from the manufacturer. You can follow the order status in your account and by email.",
+      "step3Title": "Dispatch",
+      "step3Text": "The parcel is dispatched within the time shown on the product page. The tracking number is sent by email and appears in your account."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "For companies and institutions",
+      "text": "Wholesale orders, tenders and recurring purchases for UAV manufacturers, integrators and institutions.",
+      "point1": "Net prices and volume discounts shown on each product",
+      "point2": "EU VAT number verification in VIES and reverse charge",
+      "point3": "Payment by bank transfer against a proforma invoice",
+      "point4": "Custom quotes for larger quantities",
+      "cta": "Send an enquiry"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Frequently asked questions",
+      "q1": "How long does order fulfilment take?",
+      "a1": "Orders are currently dispatched within {min}–{max} days of payment being received. The estimated dispatch date is shown on each product and in the order confirmation.",
+      "q2": "Which countries do you ship to?",
+      "a2": "All 27 European Union countries and Ukraine. Shipping to Russia and Belarus is not possible.",
+      "q3": "Which payment methods are available?",
+      "a3": "Payment card, BLIK, Przelewy24, Apple Pay, Google Pay and SEPA. Businesses can also pay by bank transfer against a proforma invoice.",
+      "q4": "Do I get a VAT invoice?",
+      "a4": "Yes. Businesses in other EU countries with a valid EU VAT number receive a reverse-charge invoice.",
+      "q5": "How do I choose the spool length?",
+      "a5": "The length depends on the planned range and flight path. If in doubt, please contact us and we will help you choose a spool and modules.",
+      "q6": "Can I withdraw from the contract?",
+      "a6": "Yes, within 14 days of delivery, and at any time before delivery. The form is available via the “Withdraw from contract” link in the page footer."
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Questions",
+      "text": "For product selection, wholesale orders or order status, please contact us by email or phone.",
+      "ctaContact": "Contact details"
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page does not exist or has been moved."
+  },
+  "Styleguide": {
+    "title": "Style guide",
+    "intro": "Available in development mode only. Shows the interface tokens and components.",
+    "typography": "Typography",
+    "colors": "Colours",
+    "buttons": "Buttons",
+    "forms": "Form fields",
+    "badges": "Badges",
+    "productCard": "Product card",
+    "specTable": "Specification table",
+    "sampleText": "Fibre-optic spool for unmanned vehicle control. Body text is at most 72 characters wide, with 1.6 line height and 16 px size.",
+    "sampleLabel": "Email address",
+    "sampleHint": "The confirmation will be sent to this address.",
+    "sampleError": "Enter a valid email address.",
+    "samplePrimary": "Add to cart",
+    "sampleSecondary": "Buy now",
+    "sampleGhost": "Cancel",
+    "sampleProduct": "Fibre-optic spool 25 km",
+    "sampleSpecLength": "Length",
+    "sampleSpecFiber": "Fibre type",
+    "sampleSpecWeight": "Weight"
+  }
+}

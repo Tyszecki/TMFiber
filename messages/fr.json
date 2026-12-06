@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Bobines de fibre optique et modules pour systèmes sans pilote",
+    "description": "Bobines de fibre optique de 5 à 50 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE et en Ukraine."
+  },
+  "Common": {
+    "skipToContent": "Aller au contenu",
+    "inStock": "En stock",
+    "preorder": "Précommande",
+    "forBusiness": "Professionnels",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} jours",
+    "draftBanner": "Version provisoire – le contenu n’est pas définitif.",
+    "todo": "à compléter",
+    "comingSoonTitle": "Page en préparation",
+    "comingSoonText": "Cette partie de la boutique est en cours de construction et sera disponible lors d’une prochaine étape.",
+    "backHome": "Retour à l’accueil"
+  },
+  "Nav": {
+    "mainLabel": "Menu principal",
+    "shop": "Boutique",
+    "business": "Professionnels",
+    "shipping": "Livraison",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "menuTitle": "Menu"
+  },
+  "Header": {
+    "homeLink": "{brand} – page d’accueil",
+    "login": "Se connecter",
+    "myAccount": "Mon compte",
+    "cart": "Panier",
+    "cartCount": "{count, plural, =0 {Le panier est vide} one {Panier : # article} other {Panier : # articles}}",
+    "language": "Langue",
+    "changeLanguage": "Changer de langue, actuelle : {language}"
+  },
+  "Footer": {
+    "companyHeading": "Vendeur",
+    "companyName": "Raison sociale",
+    "address": "Adresse",
+    "vatId": "N° de TVA / NIP",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "infoHeading": "Informations",
+    "legalHeading": "Mentions légales",
+    "withdraw": "Se rétracter du contrat",
+    "paymentHeading": "Paiement",
+    "paymentMethods": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Les professionnels peuvent aussi payer par virement sur facture proforma.",
+    "shippingHeading": "Livraison",
+    "shippingCountries": "Les 27 pays de l’Union européenne et l’Ukraine.",
+    "rights": "© {year} {brand}. Tous droits réservés."
+  },
+  "Pages": {
+    "shop": "Boutique",
+    "cart": "Panier",
+    "checkout": "Commande",
+    "checkoutSuccess": "Commande enregistrée",
+    "checkoutCancelled": "Paiement interrompu",
+    "account": "Mon compte",
+    "withdrawal": "Rétractation",
+    "wholesale": "Demande de devis professionnel",
+    "shipping": "Livraison et paiement",
+    "returns": "Retours et réclamations",
+    "faq": "Questions fréquentes",
+    "about": "À propos",
+    "contact": "Contact",
+    "documents": "Documents à télécharger",
+    "terms": "Conditions générales de vente",
+    "privacy": "Politique de confidentialité",
+    "cookies": "Cookies"
+  },
+  "Home": {
+    "hero": {
+      "label": "Liaison par fibre optique // 5–50 km",
+      "title": "Bobines de fibre optique et modules pour le pilotage de véhicules sans pilote",
+      "subtitle": "Bobines de 5 à 50 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne et en Ukraine.",
+      "ctaShop": "Voir les bobines",
+      "ctaWholesale": "Demande de devis"
+    },
+    "benefits": {
+      "label": "Avantages",
+      "leadTimeTitle": "Délai d’exécution",
+      "leadTimeText": "Expédition sous {min} à {max} jours après réception du paiement. La date exacte est indiquée sur chaque produit.",
+      "invoiceTitle": "Facture avec TVA",
+      "invoiceText": "Une facture pour chaque commande. Autoliquidation pour les entreprises de l’UE après vérification du numéro de TVA.",
+      "shippingTitle": "Livraison UE et Ukraine",
+      "shippingText": "Livraison dans les 27 pays de l’Union européenne et en Ukraine, avec numéro de suivi.",
+      "adviceTitle": "Aide au choix",
+      "adviceText": "Conseil pour choisir la longueur de bobine et les modules adaptés à votre application."
+    },
+    "lengths": {
+      "label": "Longueur de bobine",
+      "title": "Choisir la longueur",
+      "subtitle": "Longueurs de 5 à 50 km. Les plus demandées : 25, 30 et 35 km.",
+      "popular": "Populaire",
+      "tileAction": "Bobines {length} km"
+    },
+    "process": {
+      "label": "Processus",
+      "title": "Comment nous traitons votre commande",
+      "step1Title": "Commande et paiement",
+      "step1Text": "La commande se passe en ligne et se règle par carte, BLIK, Przelewy24 ou par virement sur facture proforma (professionnels).",
+      "step2Title": "Commande auprès du fabricant",
+      "step2Text": "Après réception du paiement, la marchandise est commandée auprès du fabricant. Le statut est visible dans votre compte et communiqué par e-mail.",
+      "step3Title": "Expédition",
+      "step3Text": "Le colis est expédié dans le délai indiqué sur la fiche produit. Le numéro de suivi est envoyé par e-mail et disponible dans votre compte."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Pour les entreprises et les institutions",
+      "text": "Commandes en gros, appels d’offres et achats récurrents pour les fabricants de drones, les intégrateurs et les institutions.",
+      "point1": "Prix HT et remises sur quantité affichés sur chaque produit",
+      "point2": "Vérification du numéro de TVA intracommunautaire dans VIES et autoliquidation",
+      "point3": "Paiement par virement sur facture proforma",
+      "point4": "Devis personnalisé pour les grandes quantités",
+      "cta": "Envoyer une demande"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Questions fréquentes",
+      "q1": "Quel est le délai de traitement d’une commande ?",
+      "a1": "L’expédition intervient actuellement sous {min} à {max} jours après réception du paiement. La date d’expédition estimée figure sur chaque produit et dans la confirmation de commande.",
+      "q2": "Dans quels pays livrez-vous ?",
+      "a2": "Dans les 27 pays de l’Union européenne et en Ukraine. La livraison vers la Russie et la Biélorussie n’est pas possible.",
+      "q3": "Quels moyens de paiement sont acceptés ?",
+      "a3": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay et SEPA. Les professionnels peuvent également payer par virement sur facture proforma.",
+      "q4": "Une facture avec TVA est-elle émise ?",
+      "a4": "Oui. Les entreprises d’autres pays de l’UE disposant d’un numéro de TVA intracommunautaire valide reçoivent une facture en autoliquidation.",
+      "q5": "Comment choisir la longueur de bobine ?",
+      "a5": "La longueur dépend de la portée et du trajet de vol prévus. En cas de doute, contactez-nous : nous vous aiderons à choisir la bobine et les modules.",
+      "q6": "Puis-je me rétracter du contrat ?",
+      "a6": "Oui, dans les 14 jours suivant la livraison, et à tout moment avant la livraison. Le formulaire est accessible via le lien « Se rétracter du contrat » en bas de page."
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Une question",
+      "text": "Pour le choix des produits, les commandes en gros ou le suivi d’une commande, contactez-nous par e-mail ou par téléphone.",
+      "ctaContact": "Coordonnées"
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "La page n’existe pas ou a été déplacée."
+  },
+  "Styleguide": {
+    "title": "Guide de style",
+    "intro": "Disponible uniquement en mode développement. Présente les jetons et composants de l’interface.",
+    "typography": "Typographie",
+    "colors": "Couleurs",
+    "buttons": "Boutons",
+    "forms": "Champs de formulaire",
+    "badges": "Badges",
+    "productCard": "Fiche produit",
+    "specTable": "Tableau des caractéristiques",
+    "sampleText": "Bobine de fibre optique pour le pilotage d’un véhicule sans pilote. Le texte courant mesure au plus 72 caractères de large, avec un interlignage de 1,6 et une taille de 16 px.",
+    "sampleLabel": "Adresse e-mail",
+    "sampleHint": "La confirmation sera envoyée à cette adresse.",
+    "sampleError": "Saisissez une adresse e-mail valide.",
+    "samplePrimary": "Ajouter au panier",
+    "sampleSecondary": "Acheter maintenant",
+    "sampleGhost": "Annuler",
+    "sampleProduct": "Bobine de fibre optique 25 km",
+    "sampleSpecLength": "Longueur",
+    "sampleSpecFiber": "Type de fibre",
+    "sampleSpecWeight": "Masse"
+  }
+}

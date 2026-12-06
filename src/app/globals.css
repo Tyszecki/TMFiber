@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens – "Tactical" style. See docs/design.md.
+ * Only these colors exist in the theme; Tailwind's default palette is removed on purpose.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-graphite-950: #14171a;
+  --color-graphite-900: #1e2224;
+  --color-graphite-800: #2b3033;
+  --color-graphite-700: #3a4044;
+  --color-olive-600: #4b5320;
+  --color-olive-500: #5e6a2b;
+  --color-olive-300: #a3ad72;
+  --color-sand-400: #c8b27a;
+  --color-sand-300: #d9c89d;
+  --color-bone-100: #e9e4d6;
+  --color-bone-300: #b9b29c;
+  --color-paper-50: #f4f1ea;
+  --color-ink-900: #1e2224;
+
+  /* Status colors: base values for fills, borders and icons. */
+  --color-success: #6e9a45;
+  --color-warning: #c99a2e;
+  --color-danger: #c0533a;
+  --color-info: #5b8799;
+  /* Text variants that pass WCAG AA (4.5:1) on graphite-800/900 (dark UI). */
+  --color-success-text: #7fae52;
+  --color-warning-text: #c99a2e;
+  --color-danger-text: #e3836a;
+  --color-info-text: #7aa6b8;
+  /* Text variants that pass WCAG AA on paper-50 (documents, e-mails). */
+  --color-success-ink: #4e7030;
+  --color-warning-ink: #8a6512;
+  --color-danger-ink: #a8432c;
+  --color-info-ink: #3f6878;
+
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --container-prose: 72ch;
+
+  --animate-duration: 180ms;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-graphite-900);
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 2.125rem; /* 34px mobile */
+  }
+  h2 {
+    font-size: 1.625rem; /* 26px */
+  }
+  h3 {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 500;
+  }
+  h4 {
+    font-size: 1.125rem; /* 18px */
+    font-weight: 500;
+  }
+  @media (min-width: 64rem) {
+    h1 {
+      font-size: 3.25rem; /* 52px desktop */
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    h3 {
+      font-size: 1.375rem;
+    }
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sand-400);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-sand-400);
+    color: var(--color-ink-900);
+  }
+}
+
+@utility font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Technical label motif, e.g. "SPEC // 01". Use sparingly. */
+@utility tech-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-bone-300);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle technical grid, hero sections only. */
+@utility bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--color-graphite-800) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-graphite-800) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Long-form text on light document pages. */
+@utility prose-doc {
+  max-width: var(--container-prose);
+  & h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  & h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  & p,
+  & ul,
+  & ol {
+    margin-bottom: 1rem;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

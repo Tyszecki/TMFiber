@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Bobine in fibra ottica e moduli per sistemi senza pilota",
+    "description": "Bobine in fibra ottica da 5 a 50 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE e in Ucraina."
+  },
+  "Common": {
+    "skipToContent": "Vai al contenuto",
+    "inStock": "Disponibile",
+    "preorder": "Preordine",
+    "forBusiness": "Per aziende",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} giorni",
+    "draftBanner": "Bozza – il contenuto non è definitivo.",
+    "todo": "da completare",
+    "comingSoonTitle": "Pagina in preparazione",
+    "comingSoonText": "Questa sezione del negozio è in costruzione e sarà disponibile in una fase successiva.",
+    "backHome": "Torna alla home page"
+  },
+  "Nav": {
+    "mainLabel": "Menu principale",
+    "shop": "Negozio",
+    "business": "Per aziende",
+    "shipping": "Spedizione",
+    "contact": "Contatti",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "menuTitle": "Menu"
+  },
+  "Header": {
+    "homeLink": "{brand} – home page",
+    "login": "Accedi",
+    "myAccount": "Il mio account",
+    "cart": "Carrello",
+    "cartCount": "{count, plural, =0 {Il carrello è vuoto} one {Carrello: # articolo} other {Carrello: # articoli}}",
+    "language": "Lingua",
+    "changeLanguage": "Cambia lingua, attuale: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Venditore",
+    "companyName": "Ragione sociale",
+    "address": "Indirizzo",
+    "vatId": "Partita IVA / NIP",
+    "email": "E-mail",
+    "phone": "Telefono",
+    "infoHeading": "Informazioni",
+    "legalHeading": "Documenti legali",
+    "withdraw": "Recedi dal contratto",
+    "paymentHeading": "Pagamento",
+    "paymentMethods": "Carta di pagamento, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Le aziende possono pagare anche con bonifico su fattura proforma.",
+    "shippingHeading": "Spedizione",
+    "shippingCountries": "Tutti i 27 paesi dell’Unione europea e l’Ucraina.",
+    "rights": "© {year} {brand}. Tutti i diritti riservati."
+  },
+  "Pages": {
+    "shop": "Negozio",
+    "cart": "Carrello",
+    "checkout": "Cassa",
+    "checkoutSuccess": "Ordine ricevuto",
+    "checkoutCancelled": "Pagamento interrotto",
+    "account": "Il mio account",
+    "withdrawal": "Recesso dal contratto",
+    "wholesale": "Richiesta all’ingrosso",
+    "shipping": "Spedizione e pagamento",
+    "returns": "Resi e reclami",
+    "faq": "Domande frequenti",
+    "about": "Chi siamo",
+    "contact": "Contatti",
+    "documents": "Documenti da scaricare",
+    "terms": "Termini e condizioni",
+    "privacy": "Informativa sulla privacy",
+    "cookies": "Cookie"
+  },
+  "Home": {
+    "hero": {
+      "label": "Collegamento in fibra ottica // 5–50 km",
+      "title": "Bobine in fibra ottica e moduli per il controllo di veicoli senza pilota",
+      "subtitle": "Bobine da 5 a 50 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea e in Ucraina.",
+      "ctaShop": "Vedi le bobine",
+      "ctaWholesale": "Richiesta all’ingrosso"
+    },
+    "benefits": {
+      "label": "Vantaggi",
+      "leadTimeTitle": "Tempi di consegna",
+      "leadTimeText": "Spedizione entro {min}–{max} giorni dalla ricezione del pagamento. La data esatta è indicata su ogni prodotto.",
+      "invoiceTitle": "Fattura con IVA",
+      "invoiceText": "Fattura per ogni ordine. Per le aziende UE inversione contabile dopo la verifica della partita IVA.",
+      "shippingTitle": "Spedizione in UE e Ucraina",
+      "shippingText": "Consegna in tutti i 27 paesi dell’Unione europea e in Ucraina, con numero di tracciamento.",
+      "adviceTitle": "Supporto nella scelta",
+      "adviceText": "Aiuto nella scelta della lunghezza della bobina e dei moduli per l’applicazione specifica."
+    },
+    "lengths": {
+      "label": "Lunghezza bobina",
+      "title": "Scegli la lunghezza",
+      "subtitle": "Lunghezze da 5 a 50 km. Le più richieste: 25, 30 e 35 km.",
+      "popular": "Popolare",
+      "tileAction": "Bobine da {length} km"
+    },
+    "process": {
+      "label": "Processo",
+      "title": "Come evadiamo l’ordine",
+      "step1Title": "Ordine e pagamento",
+      "step1Text": "L’ordine si effettua online e si paga con carta, BLIK, Przelewy24 o con bonifico su fattura proforma (aziende).",
+      "step2Title": "Ordine al produttore",
+      "step2Text": "Dopo la ricezione del pagamento, la merce viene ordinata al produttore. Lo stato dell’ordine è visibile nell’account e comunicato via e-mail.",
+      "step3Title": "Spedizione",
+      "step3Text": "Il pacco viene spedito entro i tempi indicati sul prodotto. Il numero di tracciamento arriva via e-mail ed è disponibile nell’account."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Per aziende ed enti",
+      "text": "Ordini all’ingrosso, gare d’appalto e acquisti ricorrenti per produttori di droni, integratori ed enti.",
+      "point1": "Prezzi netti e sconti per quantità indicati su ogni prodotto",
+      "point2": "Verifica della partita IVA UE nel sistema VIES e inversione contabile",
+      "point3": "Pagamento con bonifico su fattura proforma",
+      "point4": "Offerte personalizzate per quantità maggiori",
+      "cta": "Invia una richiesta"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Domande frequenti",
+      "q1": "Quanto tempo richiede l’evasione dell’ordine?",
+      "a1": "Attualmente la spedizione avviene entro {min}–{max} giorni dalla ricezione del pagamento. La data di spedizione stimata è indicata su ogni prodotto e nella conferma d’ordine.",
+      "q2": "In quali paesi spedite?",
+      "a2": "In tutti i 27 paesi dell’Unione europea e in Ucraina. Non è possibile spedire in Russia e Bielorussia.",
+      "q3": "Quali metodi di pagamento sono disponibili?",
+      "a3": "Carta di pagamento, BLIK, Przelewy24, Apple Pay, Google Pay e SEPA. Le aziende possono pagare anche con bonifico su fattura proforma.",
+      "q4": "Viene emessa la fattura con IVA?",
+      "a4": "Sì. Le aziende di altri paesi UE con partita IVA comunitaria valida ricevono una fattura in inversione contabile.",
+      "q5": "Come scegliere la lunghezza della bobina?",
+      "a5": "La lunghezza dipende dalla portata e dal percorso di volo previsti. In caso di dubbi, contattateci: vi aiuteremo a scegliere bobina e moduli.",
+      "q6": "È possibile recedere dal contratto?",
+      "a6": "Sì, entro 14 giorni dalla consegna e in qualsiasi momento prima della consegna. Il modulo è disponibile tramite il link «Recedi dal contratto» nel piè di pagina."
+    },
+    "contact": {
+      "label": "Contatti",
+      "title": "Domande",
+      "text": "Per la scelta dei prodotti, ordini all’ingrosso o lo stato dell’ordine, contattateci via e-mail o telefono.",
+      "ctaContact": "Recapiti"
+    }
+  },
+  "NotFound": {
+    "title": "Pagina non trovata",
+    "text": "La pagina non esiste o è stata spostata."
+  },
+  "Styleguide": {
+    "title": "Guida di stile",
+    "intro": "Disponibile solo in modalità sviluppo. Mostra i token e i componenti dell’interfaccia.",
+    "typography": "Tipografia",
+    "colors": "Colori",
+    "buttons": "Pulsanti",
+    "forms": "Campi del modulo",
+    "badges": "Etichette",
+    "productCard": "Scheda prodotto",
+    "specTable": "Tabella delle specifiche",
+    "sampleText": "Bobina in fibra ottica per il controllo di un veicolo senza pilota. Il testo continuo è largo al massimo 72 caratteri, con interlinea 1,6 e dimensione 16 px.",
+    "sampleLabel": "Indirizzo e-mail",
+    "sampleHint": "La conferma verrà inviata a questo indirizzo.",
+    "sampleError": "Inserire un indirizzo e-mail valido.",
+    "samplePrimary": "Aggiungi al carrello",
+    "sampleSecondary": "Acquista ora",
+    "sampleGhost": "Annulla",
+    "sampleProduct": "Bobina in fibra ottica 25 km",
+    "sampleSpecLength": "Lunghezza",
+    "sampleSpecFiber": "Tipo di fibra",
+    "sampleSpecWeight": "Peso"
+  }
+}

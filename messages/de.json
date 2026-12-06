@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Glasfaserspulen und Module für unbemannte Systeme",
+    "description": "Glasfaserspulen von 5 bis 50 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU und der Ukraine."
+  },
+  "Common": {
+    "skipToContent": "Zum Inhalt springen",
+    "inStock": "Auf Lager",
+    "preorder": "Vorbestellung",
+    "forBusiness": "Für Unternehmen",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} Tage",
+    "draftBanner": "Entwurf – der Inhalt ist nicht endgültig.",
+    "todo": "wird ergänzt",
+    "comingSoonTitle": "Seite in Vorbereitung",
+    "comingSoonText": "Dieser Bereich des Shops befindet sich im Aufbau und wird in einer späteren Phase freigeschaltet.",
+    "backHome": "Zur Startseite"
+  },
+  "Nav": {
+    "mainLabel": "Hauptmenü",
+    "shop": "Shop",
+    "business": "Für Unternehmen",
+    "shipping": "Versand",
+    "contact": "Kontakt",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "menuTitle": "Menü"
+  },
+  "Header": {
+    "homeLink": "{brand} – Startseite",
+    "login": "Anmelden",
+    "myAccount": "Mein Konto",
+    "cart": "Warenkorb",
+    "cartCount": "{count, plural, =0 {Warenkorb ist leer} one {Warenkorb: # Artikel} other {Warenkorb: # Artikel}}",
+    "language": "Sprache",
+    "changeLanguage": "Sprache ändern, aktuell: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Verkäufer",
+    "companyName": "Firmenname",
+    "address": "Anschrift",
+    "vatId": "USt-IdNr. / NIP",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "infoHeading": "Informationen",
+    "legalHeading": "Rechtliches",
+    "withdraw": "Vom Vertrag zurücktreten",
+    "paymentHeading": "Zahlung",
+    "paymentMethods": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Unternehmen können zusätzlich per Überweisung auf Proforma-Rechnung zahlen.",
+    "shippingHeading": "Versand",
+    "shippingCountries": "Alle 27 Länder der Europäischen Union sowie die Ukraine.",
+    "rights": "© {year} {brand}. Alle Rechte vorbehalten."
+  },
+  "Pages": {
+    "shop": "Shop",
+    "cart": "Warenkorb",
+    "checkout": "Kasse",
+    "checkoutSuccess": "Bestellung eingegangen",
+    "checkoutCancelled": "Zahlung abgebrochen",
+    "account": "Mein Konto",
+    "withdrawal": "Widerruf",
+    "wholesale": "Großhandelsanfrage",
+    "shipping": "Versand und Zahlung",
+    "returns": "Rückgabe und Reklamation",
+    "faq": "Häufige Fragen",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "documents": "Downloads",
+    "terms": "AGB",
+    "privacy": "Datenschutzerklärung",
+    "cookies": "Cookies"
+  },
+  "Home": {
+    "hero": {
+      "label": "Glasfaserverbindung // 5–50 km",
+      "title": "Glasfaserspulen und Module zur Steuerung unbemannter Fahrzeuge",
+      "subtitle": "Spulen mit 5 bis 50 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union und der Ukraine.",
+      "ctaShop": "Spulen ansehen",
+      "ctaWholesale": "Großhandelsanfrage"
+    },
+    "benefits": {
+      "label": "Vorteile",
+      "leadTimeTitle": "Lieferzeit",
+      "leadTimeText": "Versand innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das genaue Datum steht beim jeweiligen Produkt.",
+      "invoiceTitle": "Rechnung mit MwSt.",
+      "invoiceText": "Rechnung zu jeder Bestellung. EU-Unternehmen erhalten nach Prüfung der USt-IdNr. eine Rechnung im Reverse-Charge-Verfahren.",
+      "shippingTitle": "Versand in die EU und Ukraine",
+      "shippingText": "Lieferung in alle 27 Länder der Europäischen Union und in die Ukraine, mit Sendungsverfolgung.",
+      "adviceTitle": "Beratung bei der Auswahl",
+      "adviceText": "Unterstützung bei der Wahl der Spulenlänge und der Module für die jeweilige Anwendung."
+    },
+    "lengths": {
+      "label": "Spulenlänge",
+      "title": "Länge wählen",
+      "subtitle": "Längen von 5 bis 50 km. Am häufigsten gewählt: 25, 30 und 35 km.",
+      "popular": "Beliebt",
+      "tileAction": "Spulen {length} km"
+    },
+    "process": {
+      "label": "Ablauf",
+      "title": "So wird Ihre Bestellung abgewickelt",
+      "step1Title": "Bestellung und Zahlung",
+      "step1Text": "Die Bestellung erfolgt online, bezahlt wird per Karte, BLIK, Przelewy24 oder per Überweisung auf Proforma-Rechnung (Unternehmen).",
+      "step2Title": "Bestellung beim Hersteller",
+      "step2Text": "Nach Zahlungseingang wird die Ware beim Hersteller bestellt. Der Bestellstatus ist im Kundenkonto sichtbar und wird per E-Mail mitgeteilt.",
+      "step3Title": "Versand",
+      "step3Text": "Das Paket wird innerhalb der beim Produkt angegebenen Frist versendet. Die Sendungsnummer erhalten Sie per E-Mail und im Kundenkonto."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Für Unternehmen und Behörden",
+      "text": "Großbestellungen, Ausschreibungen und wiederkehrende Beschaffung für UAV-Hersteller, Integratoren und Behörden.",
+      "point1": "Nettopreise und Mengenrabatte direkt beim Produkt",
+      "point2": "Prüfung der USt-IdNr. über VIES und Reverse-Charge-Verfahren",
+      "point3": "Zahlung per Überweisung auf Proforma-Rechnung",
+      "point4": "Individuelle Angebote für größere Mengen",
+      "cta": "Anfrage senden"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Häufige Fragen",
+      "q1": "Wie lange dauert die Abwicklung einer Bestellung?",
+      "a1": "Der Versand erfolgt derzeit innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das voraussichtliche Versanddatum steht bei jedem Produkt und in der Bestellbestätigung.",
+      "q2": "In welche Länder wird geliefert?",
+      "a2": "In alle 27 Länder der Europäischen Union und in die Ukraine. Lieferungen nach Russland und Belarus sind nicht möglich.",
+      "q3": "Welche Zahlungsarten gibt es?",
+      "a3": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay und SEPA. Unternehmen können außerdem per Überweisung auf Proforma-Rechnung zahlen.",
+      "q4": "Erhalte ich eine Rechnung mit ausgewiesener MwSt.?",
+      "a4": "Ja. Unternehmen aus anderen EU-Ländern mit gültiger USt-IdNr. erhalten eine Rechnung im Reverse-Charge-Verfahren.",
+      "q5": "Wie wähle ich die richtige Spulenlänge?",
+      "a5": "Die Länge hängt von der geplanten Reichweite und Flugroute ab. Bei Fragen kontaktieren Sie uns bitte – wir helfen bei der Auswahl von Spule und Modulen.",
+      "q6": "Kann ich vom Vertrag zurücktreten?",
+      "a6": "Ja, innerhalb von 14 Tagen nach Lieferung und vor der Lieferung jederzeit. Das Formular erreichen Sie über den Link „Vom Vertrag zurücktreten“ in der Fußzeile."
+    },
+    "contact": {
+      "label": "Kontakt",
+      "title": "Fragen",
+      "text": "Zur Produktauswahl, zu Großbestellungen oder zum Bestellstatus erreichen Sie uns per E-Mail oder Telefon.",
+      "ctaContact": "Kontaktdaten"
+    }
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Die Seite existiert nicht oder wurde verschoben."
+  },
+  "Styleguide": {
+    "title": "Styleguide",
+    "intro": "Nur im Entwicklungsmodus verfügbar. Zeigt die Tokens und Komponenten der Oberfläche.",
+    "typography": "Typografie",
+    "colors": "Farben",
+    "buttons": "Schaltflächen",
+    "forms": "Formularfelder",
+    "badges": "Kennzeichnungen",
+    "productCard": "Produktkarte",
+    "specTable": "Spezifikationstabelle",
+    "sampleText": "Glasfaserspule zur Steuerung eines unbemannten Fahrzeugs. Fließtext ist höchstens 72 Zeichen breit, mit Zeilenhöhe 1,6 und 16 px Schriftgröße.",
+    "sampleLabel": "E-Mail-Adresse",
+    "sampleHint": "An diese Adresse wird die Bestätigung gesendet.",
+    "sampleError": "Bitte eine gültige E-Mail-Adresse eingeben.",
+    "samplePrimary": "In den Warenkorb",
+    "sampleSecondary": "Sofort kaufen",
+    "sampleGhost": "Abbrechen",
+    "sampleProduct": "Glasfaserspule 25 km",
+    "sampleSpecLength": "Länge",
+    "sampleSpecFiber": "Fasertyp",
+    "sampleSpecWeight": "Gewicht"
+  }
+}

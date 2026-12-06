@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Valokuitukelat ja moduulit miehittämättömiin järjestelmiin",
+    "description": "Valokuitukelat 5–50 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa ja Ukrainassa."
+  },
+  "Common": {
+    "skipToContent": "Siirry sisältöön",
+    "inStock": "Varastossa",
+    "preorder": "Ennakkotilaus",
+    "forBusiness": "Yrityksille",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} päivää",
+    "draftBanner": "Luonnos – sisältö ei ole lopullinen.",
+    "todo": "täydennetään",
+    "comingSoonTitle": "Sivu on valmisteilla",
+    "comingSoonText": "Tämä kaupan osa on rakenteilla ja otetaan käyttöön myöhemmässä vaiheessa.",
+    "backHome": "Takaisin etusivulle"
+  },
+  "Nav": {
+    "mainLabel": "Päävalikko",
+    "shop": "Kauppa",
+    "business": "Yrityksille",
+    "shipping": "Toimitus",
+    "contact": "Yhteystiedot",
+    "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko",
+    "menuTitle": "Valikko"
+  },
+  "Header": {
+    "homeLink": "{brand} – etusivu",
+    "login": "Kirjaudu sisään",
+    "myAccount": "Oma tili",
+    "cart": "Ostoskori",
+    "cartCount": "{count, plural, =0 {Ostoskori on tyhjä} one {Ostoskori: # tuote} other {Ostoskori: # tuotetta}}",
+    "language": "Kieli",
+    "changeLanguage": "Vaihda kieli, nykyinen: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Myyjä",
+    "companyName": "Yrityksen nimi",
+    "address": "Osoite",
+    "vatId": "ALV-tunniste / NIP",
+    "email": "Sähköposti",
+    "phone": "Puhelin",
+    "infoHeading": "Tietoa",
+    "legalHeading": "Asiakirjat",
+    "withdraw": "Peru sopimus",
+    "paymentHeading": "Maksaminen",
+    "paymentMethods": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
+    "shippingHeading": "Toimitus",
+    "shippingCountries": "Kaikki 27 EU-maata sekä Ukraina.",
+    "rights": "© {year} {brand}. Kaikki oikeudet pidätetään."
+  },
+  "Pages": {
+    "shop": "Kauppa",
+    "cart": "Ostoskori",
+    "checkout": "Kassa",
+    "checkoutSuccess": "Tilaus vastaanotettu",
+    "checkoutCancelled": "Maksu keskeytyi",
+    "account": "Oma tili",
+    "withdrawal": "Sopimuksen peruuttaminen",
+    "wholesale": "Tukkutarjouspyyntö",
+    "shipping": "Toimitus ja maksaminen",
+    "returns": "Palautukset ja reklamaatiot",
+    "faq": "Usein kysytyt kysymykset",
+    "about": "Meistä",
+    "contact": "Yhteystiedot",
+    "documents": "Ladattavat asiakirjat",
+    "terms": "Toimitusehdot",
+    "privacy": "Tietosuojaseloste",
+    "cookies": "Evästeet"
+  },
+  "Home": {
+    "hero": {
+      "label": "Valokuituyhteys // 5–50 km",
+      "title": "Valokuitukelat ja moduulit miehittämättömien alusten ohjaukseen",
+      "subtitle": "Kelat 5–50 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa ja Ukrainassa.",
+      "ctaShop": "Katso kelat",
+      "ctaWholesale": "Tukkutarjouspyyntö"
+    },
+    "benefits": {
+      "label": "Edut",
+      "leadTimeTitle": "Toimitusaika",
+      "leadTimeText": "Lähetys {min}–{max} päivän kuluessa maksun vastaanottamisesta. Tarkka päivä näkyy jokaisen tuotteen kohdalla.",
+      "invoiceTitle": "ALV-lasku",
+      "invoiceText": "Lasku jokaisesta tilauksesta. EU-yrityksille käännetty verovelvollisuus ALV-tunnisteen tarkistuksen jälkeen.",
+      "shippingTitle": "Toimitus EU:hun ja Ukrainaan",
+      "shippingText": "Toimitus kaikkiin 27 EU-maahan ja Ukrainaan seurantanumerolla.",
+      "adviceTitle": "Apua valintaan",
+      "adviceText": "Apua kelan pituuden ja moduulien valintaan käyttötarkoituksen mukaan."
+    },
+    "lengths": {
+      "label": "Kelan pituus",
+      "title": "Valitse pituus",
+      "subtitle": "Pituudet 5–50 km. Suosituimmat: 25, 30 ja 35 km.",
+      "popular": "Suosittu",
+      "tileAction": "Kelat {length} km"
+    },
+    "process": {
+      "label": "Prosessi",
+      "title": "Näin tilaus käsitellään",
+      "step1Title": "Tilaus ja maksu",
+      "step1Text": "Tilaus tehdään verkossa ja maksetaan kortilla, BLIK-maksulla, Przelewy24:llä tai tilisiirrolla proformalaskua vastaan (yritykset).",
+      "step2Title": "Tilaus valmistajalta",
+      "step2Text": "Kun maksu on vastaanotettu, tuote tilataan valmistajalta. Tilauksen tila näkyy tilillä ja ilmoitetaan sähköpostitse.",
+      "step3Title": "Lähetys",
+      "step3Text": "Paketti lähetetään tuotteen kohdalla ilmoitetussa ajassa. Seurantanumero lähetetään sähköpostitse ja näkyy tilillä."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Yrityksille ja julkisille organisaatioille",
+      "text": "Tukkutilaukset, tarjouskilpailut ja säännölliset hankinnat lennokkivalmistajille, integraattoreille ja julkisille organisaatioille.",
+      "point1": "Verottomat hinnat ja määräalennukset tuotteen kohdalla",
+      "point2": "EU-ALV-tunnisteen tarkistus VIES-järjestelmässä ja käännetty verovelvollisuus",
+      "point3": "Maksu tilisiirrolla proformalaskua vastaan",
+      "point4": "Yksilöllinen tarjous suuremmille määrille",
+      "cta": "Lähetä tarjouspyyntö"
+    },
+    "faq": {
+      "label": "UKK",
+      "title": "Usein kysytyt kysymykset",
+      "q1": "Kuinka kauan tilauksen toimitus kestää?",
+      "a1": "Lähetys tapahtuu tällä hetkellä {min}–{max} päivän kuluessa maksun vastaanottamisesta. Arvioitu lähetyspäivä näkyy jokaisen tuotteen kohdalla ja tilausvahvistuksessa.",
+      "q2": "Mihin maihin toimitetaan?",
+      "a2": "Kaikkiin 27 EU-maahan ja Ukrainaan. Toimitus Venäjälle ja Valko-Venäjälle ei ole mahdollista.",
+      "q3": "Mitä maksutapoja on käytettävissä?",
+      "a3": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay ja SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
+      "q4": "Saako tilauksesta ALV-laskun?",
+      "a4": "Kyllä. Muiden EU-maiden yritykset, joilla on voimassa oleva EU-ALV-tunniste, saavat laskun käännetyllä verovelvollisuudella.",
+      "q5": "Miten kelan pituus valitaan?",
+      "a5": "Pituus riippuu suunnitellusta kantamasta ja lentoreitistä. Ota tarvittaessa yhteyttä, niin autamme valitsemaan kelan ja moduulit.",
+      "q6": "Voiko sopimuksen perua?",
+      "a6": "Kyllä, 14 päivän kuluessa toimituksesta ja milloin tahansa ennen toimitusta. Lomake löytyy sivun alalaidan linkistä ”Peru sopimus”."
+    },
+    "contact": {
+      "label": "Yhteystiedot",
+      "title": "Kysyttävää",
+      "text": "Tuotevalintaan, tukkutilauksiin tai tilauksen tilaan liittyvissä asioissa ota yhteyttä sähköpostitse tai puhelimitse.",
+      "ctaContact": "Yhteystiedot"
+    }
+  },
+  "NotFound": {
+    "title": "Sivua ei löytynyt",
+    "text": "Sivua ei ole olemassa tai se on siirretty."
+  },
+  "Styleguide": {
+    "title": "Tyyliopas",
+    "intro": "Käytettävissä vain kehitystilassa. Näyttää käyttöliittymän tokenit ja komponentit.",
+    "typography": "Typografia",
+    "colors": "Värit",
+    "buttons": "Painikkeet",
+    "forms": "Lomakekentät",
+    "badges": "Merkit",
+    "productCard": "Tuotekortti",
+    "specTable": "Tekniset tiedot -taulukko",
+    "sampleText": "Valokuitukela miehittämättömän aluksen ohjaukseen. Leipäteksti on enintään 72 merkkiä leveä, riviväli 1,6 ja koko 16 px.",
+    "sampleLabel": "Sähköpostiosoite",
+    "sampleHint": "Vahvistus lähetetään tähän osoitteeseen.",
+    "sampleError": "Anna kelvollinen sähköpostiosoite.",
+    "samplePrimary": "Lisää ostoskoriin",
+    "sampleSecondary": "Osta nyt",
+    "sampleGhost": "Peruuta",
+    "sampleProduct": "Valokuitukela 25 km",
+    "sampleSpecLength": "Pituus",
+    "sampleSpecFiber": "Kuitutyyppi",
+    "sampleSpecWeight": "Paino"
+  }
+}

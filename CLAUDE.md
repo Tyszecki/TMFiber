@@ -1,0 +1,67 @@
+# CLAUDE.md – project context
+
+Online shop (B2C + B2B) for fibre-optic spools (5–50 km) and "sky"/"ground" communication modules
+for fibre-controlled unmanned vehicles. Customers in Poland, the EU and Ukraine. Goods are ordered
+from the supplier (China) after payment; the customer sees the lead time on the site.
+
+Full specification: `PROMPT_SKLEP.md` (Polish). Read it before larger changes – especially
+section 0 (working rules) and section 17 (stages).
+
+@AGENTS.md
+
+## Owner communication
+- The owner is **not a programmer**. Talk to them in **Polish**, plain language, briefly.
+- Code, code comments and commit messages in **English**.
+- After each stage: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, fix errors,
+  commit, then 3–6 sentences to the owner (what is ready, how to see it, what is needed from them).
+  Stop and wait at checkpoints marked ⏸ in the spec.
+
+## Stack
+- Next.js 16 (App Router, `cacheComponents` + `partialPrefetching`, `proxy.ts` instead of middleware),
+  React 19, TypeScript strict, npm.
+- **This Next.js version differs from older training data** – read `node_modules/next/dist/docs/` first.
+- Tailwind CSS 4 (CSS-first config in `src/app/globals.css`, default palette removed – only design tokens).
+- Radix UI (`radix-ui` package), lucide-react icons (`strokeWidth={1.5}`).
+- next-intl 4 with `next/root-params` (no `setRequestLocale`), localized `pathnames`.
+- Planned: Supabase (@supabase/ssr, RLS), Stripe Checkout, Resend + React Email,
+  @react-pdf/renderer, Fakturownia via `InvoiceProvider`, Zod + React Hook Form, Vitest, Playwright + axe.
+
+## Commands
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Dev server on http://localhost:3000 |
+| `npm run build` / `npm start` | Production build / run |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `next typegen` + `tsc --noEmit` |
+| `npm test` | Vitest unit tests (`tests/unit`, `src/**/*.test.ts`) |
+| `npm run test:e2e` | Playwright end-to-end tests |
+
+## Structure
+- `src/app/[locale]/…` – all public pages; `[locale]/layout.tsx` is the root layout.
+  Folder names are **English internal paths**; public localized URLs come from
+  `src/i18n/routing.ts` (`pathnames`). Every new route must be added there for all 10 locales.
+- `src/i18n/` – routing, navigation helpers (`Link`, `redirect`, `useRouter`, `getPathname`), request config.
+- `src/proxy.ts` – next-intl locale routing (later also Supabase session refresh).
+- `src/components/ui` – design-system primitives; `src/components/layout` – header/footer etc.
+- `messages/{locale}.json` – all UI text. `pl` is the reference file; tests enforce identical keys
+  and placeholders in all locales and no exclamation marks.
+- `supabase/migrations/` – the only way to change the database schema.
+- `docs/` – owner-facing docs in Polish (`TODO-wlasciciel.md`, `decyzje.md`, `design.md`, …).
+
+## Conventions and rules
+- **No hard-coded UI strings** in components – always `useTranslations` / `getTranslations`.
+  Exceptions: language endonyms (`src/i18n/locale-names.ts`) and technical label motifs like `SPEC // 01`.
+- **Do not invent data**: product specs, prices, company data, legal text, shipping rates → `TODO`
+  and list in `docs/TODO-wlasciciel.md`.
+- **Secrets**: never ask the owner to paste keys into chat. Keys go to `.env.local` (git-ignored),
+  documented in `.env.example`. Never log secrets.
+- **Ask before**: creating a remote repo, any paid action, deleting files outside the project,
+  deploying to Vercel, operations on the production database.
+- Money is stored as integer minor units (grosze/cents). The server always recalculates prices.
+- Small decisions: make them and record them in `docs/decyzje.md`.
+- Tone of copy: factual, technical, polite; no exclamation marks; no "bojowy/kamikaze/zabójczy";
+  Polish UI uses impersonal forms, e-mails use "Państwo".
+- Design: dark graphite UI, 4 px radius, 1 px borders, no gradients/shadows, one primary button per view.
+  Tokens and contrast notes in `docs/design.md`.
+- Cache Components: `new Date()`/`Date.now()` in Server Components need `"use cache"` or a dynamic
+  boundary; dynamic per-request data must sit inside `<Suspense>`.

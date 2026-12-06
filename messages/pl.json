@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Szpule światłowodowe i moduły do bezzałogowców",
+    "description": "Szpule światłowodowe 5–50 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE i na Ukrainie."
+  },
+  "Common": {
+    "skipToContent": "Przejdź do treści",
+    "inStock": "Na stanie",
+    "preorder": "Przedsprzedaż",
+    "forBusiness": "Dla firm",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} dni",
+    "draftBanner": "Wersja robocza – treść nie jest ostateczna.",
+    "todo": "do uzupełnienia",
+    "comingSoonTitle": "Strona w przygotowaniu",
+    "comingSoonText": "Ta część sklepu jest w budowie i zostanie udostępniona w kolejnym etapie.",
+    "backHome": "Wróć na stronę główną"
+  },
+  "Nav": {
+    "mainLabel": "Menu główne",
+    "shop": "Sklep",
+    "business": "Dla firm",
+    "shipping": "Dostawa",
+    "contact": "Kontakt",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "menuTitle": "Menu"
+  },
+  "Header": {
+    "homeLink": "{brand} – strona główna",
+    "login": "Zaloguj się",
+    "myAccount": "Moje konto",
+    "cart": "Koszyk",
+    "cartCount": "{count, plural, =0 {Koszyk jest pusty} one {Koszyk: # produkt} few {Koszyk: # produkty} many {Koszyk: # produktów} other {Koszyk: # produktu}}",
+    "language": "Język",
+    "changeLanguage": "Zmień język, obecnie: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Sprzedawca",
+    "companyName": "Nazwa firmy",
+    "address": "Adres",
+    "vatId": "NIP",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "infoHeading": "Informacje",
+    "legalHeading": "Dokumenty",
+    "withdraw": "Odstąp od umowy",
+    "paymentHeading": "Płatności",
+    "paymentMethods": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Dla firm również przelew tradycyjny na podstawie faktury proforma.",
+    "shippingHeading": "Wysyłka",
+    "shippingCountries": "27 krajów Unii Europejskiej oraz Ukraina.",
+    "rights": "© {year} {brand}. Wszelkie prawa zastrzeżone."
+  },
+  "Pages": {
+    "shop": "Sklep",
+    "cart": "Koszyk",
+    "checkout": "Zamówienie",
+    "checkoutSuccess": "Zamówienie przyjęte",
+    "checkoutCancelled": "Płatność przerwana",
+    "account": "Moje konto",
+    "withdrawal": "Odstąpienie od umowy",
+    "wholesale": "Zapytanie hurtowe",
+    "shipping": "Dostawa i płatności",
+    "returns": "Reklamacje i zwroty",
+    "faq": "Najczęstsze pytania",
+    "about": "O nas",
+    "contact": "Kontakt",
+    "documents": "Dokumenty do pobrania",
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "cookies": "Pliki cookies"
+  },
+  "Home": {
+    "hero": {
+      "label": "Łączność światłowodowa // 5–50 km",
+      "title": "Szpule światłowodowe i moduły do sterowania bezzałogowcami",
+      "subtitle": "Szpule o długości od 5 do 50 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej i na Ukrainie.",
+      "ctaShop": "Zobacz szpule",
+      "ctaWholesale": "Zapytanie hurtowe"
+    },
+    "benefits": {
+      "label": "Zalety",
+      "leadTimeTitle": "Termin realizacji",
+      "leadTimeText": "Wysyłka w ciągu {min}–{max} dni od zaksięgowania płatności. Dokładna data jest widoczna przy produkcie.",
+      "invoiceTitle": "Faktura VAT",
+      "invoiceText": "Faktura do każdego zamówienia. Dla firm z UE odwrotne obciążenie po weryfikacji numeru VAT.",
+      "shippingTitle": "Wysyłka UE i Ukraina",
+      "shippingText": "Dostawa do 27 krajów Unii Europejskiej oraz na Ukrainę, z numerem śledzenia przesyłki.",
+      "adviceTitle": "Pomoc w doborze",
+      "adviceText": "Pomoc w doborze długości szpuli i modułów do konkretnego zastosowania."
+    },
+    "lengths": {
+      "label": "Długość szpuli",
+      "title": "Wybierz długość",
+      "subtitle": "Dostępne długości od 5 do 50 km. Najczęściej wybierane: 25, 30 i 35 km.",
+      "popular": "Popularna",
+      "tileAction": "Szpule {length} km"
+    },
+    "process": {
+      "label": "Proces",
+      "title": "Jak realizujemy zamówienie",
+      "step1Title": "Zamówienie i płatność",
+      "step1Text": "Zamówienie składa się online i opłaca kartą, BLIK, Przelewy24 lub przelewem na podstawie proformy (firmy).",
+      "step2Title": "Realizacja u producenta",
+      "step2Text": "Po zaksięgowaniu płatności towar jest zamawiany u producenta. Status zamówienia jest widoczny na koncie i przesyłany e-mailem.",
+      "step3Title": "Wysyłka",
+      "step3Text": "Przesyłka jest nadawana w terminie podanym przy produkcie. Numer śledzenia trafia na adres e-mail i do konta."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Dla firm i instytucji",
+      "text": "Obsługa zamówień hurtowych, przetargów i zakupów cyklicznych dla producentów bezzałogowców, integratorów i instytucji.",
+      "point1": "Ceny netto i rabaty ilościowe widoczne przy produkcie",
+      "point2": "Weryfikacja numeru VAT-UE w systemie VIES i odwrotne obciążenie",
+      "point3": "Płatność przelewem na podstawie faktury proforma",
+      "point4": "Indywidualna wycena większych ilości",
+      "cta": "Wyślij zapytanie"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Najczęstsze pytania",
+      "q1": "Jak długo trwa realizacja zamówienia?",
+      "a1": "Termin wysyłki wynosi obecnie {min}–{max} dni od zaksięgowania płatności. Szacowana data wysyłki jest podana przy każdym produkcie i w potwierdzeniu zamówienia.",
+      "q2": "Do jakich krajów jest realizowana wysyłka?",
+      "a2": "Do wszystkich 27 krajów Unii Europejskiej oraz na Ukrainę. Wysyłka do Rosji i Białorusi nie jest możliwa.",
+      "q3": "Jakie są metody płatności?",
+      "a3": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay i SEPA. Firmy mogą również zapłacić przelewem tradycyjnym na podstawie faktury proforma.",
+      "q4": "Czy do zamówienia jest wystawiana faktura VAT?",
+      "a4": "Tak. Firmy z innych krajów UE z ważnym numerem VAT-UE otrzymują fakturę z odwrotnym obciążeniem.",
+      "q5": "Jak dobrać długość szpuli?",
+      "a5": "Długość zależy od planowanego zasięgu i trasy lotu. W razie wątpliwości prosimy o kontakt – pomożemy dobrać szpulę i moduły.",
+      "q6": "Czy można odstąpić od umowy?",
+      "a6": "Tak, w ciągu 14 dni od dostawy, a przed dostawą w każdej chwili. Formularz jest dostępny pod linkiem „Odstąp od umowy” w stopce strony."
+    },
+    "contact": {
+      "label": "Kontakt",
+      "title": "Pytania i kontakt",
+      "text": "W sprawie doboru produktów, zamówień hurtowych lub statusu zamówienia prosimy o kontakt e-mailowy lub telefoniczny.",
+      "ctaContact": "Dane kontaktowe"
+    }
+  },
+  "NotFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Strona nie istnieje lub została przeniesiona."
+  },
+  "Styleguide": {
+    "title": "Przewodnik stylu",
+    "intro": "Strona dostępna tylko w trybie deweloperskim. Pokazuje tokeny i komponenty interfejsu.",
+    "typography": "Typografia",
+    "colors": "Kolory",
+    "buttons": "Przyciski",
+    "forms": "Pola formularzy",
+    "badges": "Odznaki",
+    "productCard": "Karta produktu",
+    "specTable": "Tabela specyfikacji",
+    "sampleText": "Szpula światłowodowa do sterowania bezzałogowcem. Tekst ciągły ma szerokość maksymalnie 72 znaków, interlinię 1,6 i rozmiar 16 px.",
+    "sampleLabel": "Adres e-mail",
+    "sampleHint": "Na ten adres zostanie wysłane potwierdzenie.",
+    "sampleError": "Podaj poprawny adres e-mail.",
+    "samplePrimary": "Dodaj do koszyka",
+    "sampleSecondary": "Kup teraz",
+    "sampleGhost": "Anuluj",
+    "sampleProduct": "Szpula światłowodowa 25 km",
+    "sampleSpecLength": "Długość",
+    "sampleSpecFiber": "Typ włókna",
+    "sampleSpecWeight": "Masa"
+  }
+}

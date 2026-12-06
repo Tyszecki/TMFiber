@@ -1,0 +1,168 @@
+{
+  "Metadata": {
+    "title": "Fiberoptiske spoler og moduler til ubemandede systemer",
+    "description": "Fiberoptiske spoler på 5–50 km samt sky- og ground-moduler til styring af ubemandede fartøjer via fiber. Salg til virksomheder, institutioner og privatkunder i Polen, EU og Ukraine."
+  },
+  "Common": {
+    "skipToContent": "Gå til indhold",
+    "inStock": "På lager",
+    "preorder": "Forudbestilling",
+    "forBusiness": "Til virksomheder",
+    "lengthKm": "{length} km",
+    "leadTimeDays": "{min}–{max} dage",
+    "draftBanner": "Kladde – indholdet er ikke endeligt.",
+    "todo": "udfyldes senere",
+    "comingSoonTitle": "Siden er under udarbejdelse",
+    "comingSoonText": "Denne del af butikken er under opbygning og bliver tilgængelig i en senere fase.",
+    "backHome": "Tilbage til forsiden"
+  },
+  "Nav": {
+    "mainLabel": "Hovedmenu",
+    "shop": "Butik",
+    "business": "Til virksomheder",
+    "shipping": "Levering",
+    "contact": "Kontakt",
+    "openMenu": "Åbn menu",
+    "closeMenu": "Luk menu",
+    "menuTitle": "Menu"
+  },
+  "Header": {
+    "homeLink": "{brand} – forside",
+    "login": "Log ind",
+    "myAccount": "Min konto",
+    "cart": "Kurv",
+    "cartCount": "{count, plural, =0 {Kurven er tom} one {Kurv: # vare} other {Kurv: # varer}}",
+    "language": "Sprog",
+    "changeLanguage": "Skift sprog, nuværende: {language}"
+  },
+  "Footer": {
+    "companyHeading": "Sælger",
+    "companyName": "Firmanavn",
+    "address": "Adresse",
+    "vatId": "Momsnummer / NIP",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "infoHeading": "Information",
+    "legalHeading": "Juridisk",
+    "withdraw": "Fortryd købet",
+    "paymentHeading": "Betaling",
+    "paymentMethods": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
+    "shippingHeading": "Levering",
+    "shippingCountries": "Alle 27 EU-lande samt Ukraine.",
+    "rights": "© {year} {brand}. Alle rettigheder forbeholdes."
+  },
+  "Pages": {
+    "shop": "Butik",
+    "cart": "Kurv",
+    "checkout": "Kassen",
+    "checkoutSuccess": "Ordren er modtaget",
+    "checkoutCancelled": "Betalingen blev afbrudt",
+    "account": "Min konto",
+    "withdrawal": "Fortrydelsesret",
+    "wholesale": "Engrosforespørgsel",
+    "shipping": "Levering og betaling",
+    "returns": "Returnering og reklamation",
+    "faq": "Ofte stillede spørgsmål",
+    "about": "Om os",
+    "contact": "Kontakt",
+    "documents": "Dokumenter til download",
+    "terms": "Handelsbetingelser",
+    "privacy": "Privatlivspolitik",
+    "cookies": "Cookies"
+  },
+  "Home": {
+    "hero": {
+      "label": "Fiberoptisk forbindelse // 5–50 km",
+      "title": "Fiberoptiske spoler og moduler til styring af ubemandede fartøjer",
+      "subtitle": "Spoler på 5 til 50 km samt luftbårne moduler og jordmoduler. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union og Ukraine.",
+      "ctaShop": "Se spoler",
+      "ctaWholesale": "Engrosforespørgsel"
+    },
+    "benefits": {
+      "label": "Fordele",
+      "leadTimeTitle": "Leveringstid",
+      "leadTimeText": "Afsendelse inden for {min}–{max} dage efter modtaget betaling. Den præcise dato står ved hvert produkt.",
+      "invoiceTitle": "Momsfaktura",
+      "invoiceText": "Faktura til hver ordre. EU-virksomheder får omvendt betalingspligt efter kontrol af momsnummeret.",
+      "shippingTitle": "Levering til EU og Ukraine",
+      "shippingText": "Levering til alle 27 EU-lande og Ukraine, med sporingsnummer.",
+      "adviceTitle": "Hjælp til valg",
+      "adviceText": "Hjælp til at vælge spolelængde og moduler til den konkrete anvendelse."
+    },
+    "lengths": {
+      "label": "Spolelængde",
+      "title": "Vælg længde",
+      "subtitle": "Længder fra 5 til 50 km. Mest valgte: 25, 30 og 35 km.",
+      "popular": "Populær",
+      "tileAction": "Spoler {length} km"
+    },
+    "process": {
+      "label": "Proces",
+      "title": "Sådan behandles ordren",
+      "step1Title": "Ordre og betaling",
+      "step1Text": "Ordren afgives online og betales med kort, BLIK, Przelewy24 eller via bankoverførsel mod proformafaktura (virksomheder).",
+      "step2Title": "Bestilling hos producenten",
+      "step2Text": "Når betalingen er modtaget, bestilles varen hos producenten. Ordrestatus kan ses på kontoen og sendes pr. e-mail.",
+      "step3Title": "Afsendelse",
+      "step3Text": "Pakken afsendes inden for den tid, der er angivet ved produktet. Sporingsnummeret sendes pr. e-mail og vises på kontoen."
+    },
+    "business": {
+      "label": "B2B",
+      "title": "Til virksomheder og institutioner",
+      "text": "Engrosordrer, udbud og tilbagevendende indkøb for droneproducenter, integratorer og institutioner.",
+      "point1": "Nettopriser og mængderabatter ved hvert produkt",
+      "point2": "Kontrol af EU-momsnummer i VIES og omvendt betalingspligt",
+      "point3": "Betaling via bankoverførsel mod proformafaktura",
+      "point4": "Individuelle tilbud på større mængder",
+      "cta": "Send forespørgsel"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Ofte stillede spørgsmål",
+      "q1": "Hvor lang tid tager en ordre?",
+      "a1": "Afsendelse sker i øjeblikket inden for {min}–{max} dage efter modtaget betaling. Forventet afsendelsesdato står ved hvert produkt og i ordrebekræftelsen.",
+      "q2": "Hvilke lande leveres der til?",
+      "a2": "Til alle 27 EU-lande og Ukraine. Levering til Rusland og Belarus er ikke mulig.",
+      "q3": "Hvilke betalingsmetoder findes der?",
+      "a3": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay og SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
+      "q4": "Udstedes der momsfaktura?",
+      "a4": "Ja. Virksomheder i andre EU-lande med gyldigt EU-momsnummer modtager en faktura med omvendt betalingspligt.",
+      "q5": "Hvordan vælger man spolelængde?",
+      "a5": "Længden afhænger af den planlagte rækkevidde og flyverute. Kontakt os ved tvivl, så hjælper vi med at vælge spole og moduler.",
+      "q6": "Kan man fortryde købet?",
+      "a6": "Ja, inden for 14 dage efter levering og når som helst før levering. Formularen findes via linket „Fortryd købet“ nederst på siden."
+    },
+    "contact": {
+      "label": "Kontakt",
+      "title": "Spørgsmål",
+      "text": "Kontakt os pr. e-mail eller telefon om produktvalg, engrosordrer eller ordrestatus.",
+      "ctaContact": "Kontaktoplysninger"
+    }
+  },
+  "NotFound": {
+    "title": "Siden blev ikke fundet",
+    "text": "Siden findes ikke eller er blevet flyttet."
+  },
+  "Styleguide": {
+    "title": "Stilguide",
+    "intro": "Kun tilgængelig i udviklingstilstand. Viser grænsefladens tokens og komponenter.",
+    "typography": "Typografi",
+    "colors": "Farver",
+    "buttons": "Knapper",
+    "forms": "Formularfelter",
+    "badges": "Mærkater",
+    "productCard": "Produktkort",
+    "specTable": "Specifikationstabel",
+    "sampleText": "Fiberoptisk spole til styring af et ubemandet fartøj. Brødtekst er højst 72 tegn bred, med linjeafstand 1,6 og størrelse 16 px.",
+    "sampleLabel": "E-mailadresse",
+    "sampleHint": "Bekræftelsen sendes til denne adresse.",
+    "sampleError": "Angiv en gyldig e-mailadresse.",
+    "samplePrimary": "Læg i kurven",
+    "sampleSecondary": "Køb nu",
+    "sampleGhost": "Annuller",
+    "sampleProduct": "Fiberoptisk spole 25 km",
+    "sampleSpecLength": "Længde",
+    "sampleSpecFiber": "Fibertype",
+    "sampleSpecWeight": "Vægt"
+  }
+}
