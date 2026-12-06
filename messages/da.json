@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fiberoptiske spoler og moduler til ubemandede systemer",
-    "description": "Fiberoptiske spoler på 5–50 km samt sky- og ground-moduler til styring af ubemandede fartøjer via fiber. Salg til virksomheder, institutioner og privatkunder i Polen, EU og Ukraine."
+    "description": "Fiberoptiske spoler på 5–50 km samt sky- og ground-moduler til styring af ubemandede fartøjer via fiber. Salg til virksomheder, institutioner og privatkunder i Polen, EU, Ukraine og NATO-lande."
   },
   "Common": {
     "skipToContent": "Gå til indhold",
@@ -48,7 +48,7 @@
     "paymentHeading": "Betaling",
     "paymentMethods": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
     "shippingHeading": "Levering",
-    "shippingCountries": "Alle 27 EU-lande samt Ukraine.",
+    "shippingCountries": "Alle 27 EU-lande, Ukraine samt øvrige NATO-lande.",
     "rights": "© {year} {brand}. Alle rettigheder forbeholdes."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Fiberoptisk forbindelse // 5–50 km",
       "title": "Fiberoptiske spoler og moduler til styring af ubemandede fartøjer",
-      "subtitle": "Spoler på 5 til 50 km samt luftbårne moduler og jordmoduler. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union og Ukraine.",
+      "subtitle": "Spoler på 5 til 50 km samt luftbårne moduler og jordmoduler. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
       "ctaShop": "Se spoler",
       "ctaWholesale": "Engrosforespørgsel"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Afsendelse inden for {min}–{max} dage efter modtaget betaling. Den præcise dato står ved hvert produkt.",
       "invoiceTitle": "Momsfaktura",
       "invoiceText": "Faktura til hver ordre. EU-virksomheder får omvendt betalingspligt efter kontrol af momsnummeret.",
-      "shippingTitle": "Levering til EU og Ukraine",
-      "shippingText": "Levering til alle 27 EU-lande og Ukraine, med sporingsnummer.",
+      "shippingTitle": "Levering til EU, Ukraine og NATO",
+      "shippingText": "Levering til alle 27 EU-lande, Ukraine og øvrige NATO-lande, med sporingsnummer.",
       "adviceTitle": "Hjælp til valg",
       "adviceText": "Hjælp til at vælge spolelængde og moduler til den konkrete anvendelse."
     },
@@ -112,7 +112,7 @@
       "q1": "Hvor lang tid tager en ordre?",
       "a1": "Afsendelse sker i øjeblikket inden for {min}–{max} dage efter modtaget betaling. Forventet afsendelsesdato står ved hvert produkt og i ordrebekræftelsen.",
       "q2": "Hvilke lande leveres der til?",
-      "a2": "Til alle 27 EU-lande og Ukraine. Levering til Rusland og Belarus er ikke mulig.",
+      "a2": "Til alle 27 EU-lande, Ukraine og øvrige NATO-lande (bl.a. USA, Canada, Storbritannien, Norge og Tyrkiet). Levering til Rusland og Belarus er ikke mulig.",
       "q3": "Hvilke betalingsmetoder findes der?",
       "a3": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay og SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
       "q4": "Udstedes der momsfaktura?",

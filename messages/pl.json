@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Szpule światłowodowe i moduły do bezzałogowców",
-    "description": "Szpule światłowodowe 5–50 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE i na Ukrainie."
+    "description": "Szpule światłowodowe 5–50 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE, na Ukrainie i w krajach NATO."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -48,7 +48,7 @@
     "paymentHeading": "Płatności",
     "paymentMethods": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Dla firm również przelew tradycyjny na podstawie faktury proforma.",
     "shippingHeading": "Wysyłka",
-    "shippingCountries": "27 krajów Unii Europejskiej oraz Ukraina.",
+    "shippingCountries": "27 krajów Unii Europejskiej, Ukraina oraz pozostałe kraje NATO.",
     "rights": "© {year} {brand}. Wszelkie prawa zastrzeżone."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Łączność światłowodowa // 5–50 km",
       "title": "Szpule światłowodowe i moduły do sterowania bezzałogowcami",
-      "subtitle": "Szpule o długości od 5 do 50 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej i na Ukrainie.",
+      "subtitle": "Szpule o długości od 5 do 50 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
       "ctaShop": "Zobacz szpule",
       "ctaWholesale": "Zapytanie hurtowe"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Wysyłka w ciągu {min}–{max} dni od zaksięgowania płatności. Dokładna data jest widoczna przy produkcie.",
       "invoiceTitle": "Faktura VAT",
       "invoiceText": "Faktura do każdego zamówienia. Dla firm z UE odwrotne obciążenie po weryfikacji numeru VAT.",
-      "shippingTitle": "Wysyłka UE i Ukraina",
-      "shippingText": "Dostawa do 27 krajów Unii Europejskiej oraz na Ukrainę, z numerem śledzenia przesyłki.",
+      "shippingTitle": "Wysyłka UE, Ukraina, NATO",
+      "shippingText": "Dostawa do 27 krajów Unii Europejskiej, na Ukrainę i do pozostałych krajów NATO, z numerem śledzenia przesyłki.",
       "adviceTitle": "Pomoc w doborze",
       "adviceText": "Pomoc w doborze długości szpuli i modułów do konkretnego zastosowania."
     },
@@ -112,7 +112,7 @@
       "q1": "Jak długo trwa realizacja zamówienia?",
       "a1": "Termin wysyłki wynosi obecnie {min}–{max} dni od zaksięgowania płatności. Szacowana data wysyłki jest podana przy każdym produkcie i w potwierdzeniu zamówienia.",
       "q2": "Do jakich krajów jest realizowana wysyłka?",
-      "a2": "Do wszystkich 27 krajów Unii Europejskiej oraz na Ukrainę. Wysyłka do Rosji i Białorusi nie jest możliwa.",
+      "a2": "Do wszystkich 27 krajów Unii Europejskiej, na Ukrainę oraz do pozostałych krajów NATO (m.in. USA, Kanada, Wielka Brytania, Norwegia, Turcja). Wysyłka do Rosji i Białorusi nie jest możliwa.",
       "q3": "Jakie są metody płatności?",
       "a3": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay i SEPA. Firmy mogą również zapłacić przelewem tradycyjnym na podstawie faktury proforma.",
       "q4": "Czy do zamówienia jest wystawiana faktura VAT?",

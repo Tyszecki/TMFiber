@@ -18,3 +18,7 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-06 – **Kolory statusów**: dodano warianty tekstowe spełniające WCAG AA (szczegóły w `docs/design.md`).
 - 2026-12-06 – **Strony z kolejnych etapów** (sklep, koszyk, konto, strony informacyjne i prawne) mają tymczasową
   treść „Strona w przygotowaniu” i są wyłączone z indeksowania, żeby linki w menu i stopce nie prowadziły do błędu 404.
+- 2026-12-06 – **Sprzedaż także do krajów NATO spoza UE** (decyzja właściciela): Albania, Czarnogóra, Islandia,
+  Kanada, Macedonia Północna, Norwegia, Turcja, USA, Wielka Brytania. Domyślna lista krajów wysyłki:
+  UE-27 + Ukraina + te kraje (`src/lib/countries.ts`). Wysyłka poza UE jest traktowana jak eksport (VAT 0%),
+  tak jak Ukraina, w walucie EUR.

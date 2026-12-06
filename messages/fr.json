@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Bobines de fibre optique et modules pour systèmes sans pilote",
-    "description": "Bobines de fibre optique de 5 à 50 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE et en Ukraine."
+    "description": "Bobines de fibre optique de 5 à 50 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE, en Ukraine et dans les pays de l’OTAN."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -48,7 +48,7 @@
     "paymentHeading": "Paiement",
     "paymentMethods": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Les professionnels peuvent aussi payer par virement sur facture proforma.",
     "shippingHeading": "Livraison",
-    "shippingCountries": "Les 27 pays de l’Union européenne et l’Ukraine.",
+    "shippingCountries": "Les 27 pays de l’Union européenne, l’Ukraine et les autres pays de l’OTAN.",
     "rights": "© {year} {brand}. Tous droits réservés."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Liaison par fibre optique // 5–50 km",
       "title": "Bobines de fibre optique et modules pour le pilotage de véhicules sans pilote",
-      "subtitle": "Bobines de 5 à 50 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne et en Ukraine.",
+      "subtitle": "Bobines de 5 à 50 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
       "ctaShop": "Voir les bobines",
       "ctaWholesale": "Demande de devis"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Expédition sous {min} à {max} jours après réception du paiement. La date exacte est indiquée sur chaque produit.",
       "invoiceTitle": "Facture avec TVA",
       "invoiceText": "Une facture pour chaque commande. Autoliquidation pour les entreprises de l’UE après vérification du numéro de TVA.",
-      "shippingTitle": "Livraison UE et Ukraine",
-      "shippingText": "Livraison dans les 27 pays de l’Union européenne et en Ukraine, avec numéro de suivi.",
+      "shippingTitle": "Livraison UE, Ukraine et OTAN",
+      "shippingText": "Livraison dans les 27 pays de l’Union européenne, en Ukraine et dans les autres pays de l’OTAN, avec numéro de suivi.",
       "adviceTitle": "Aide au choix",
       "adviceText": "Conseil pour choisir la longueur de bobine et les modules adaptés à votre application."
     },
@@ -112,7 +112,7 @@
       "q1": "Quel est le délai de traitement d’une commande ?",
       "a1": "L’expédition intervient actuellement sous {min} à {max} jours après réception du paiement. La date d’expédition estimée figure sur chaque produit et dans la confirmation de commande.",
       "q2": "Dans quels pays livrez-vous ?",
-      "a2": "Dans les 27 pays de l’Union européenne et en Ukraine. La livraison vers la Russie et la Biélorussie n’est pas possible.",
+      "a2": "Dans les 27 pays de l’Union européenne, en Ukraine et dans les autres pays de l’OTAN (notamment États-Unis, Canada, Royaume-Uni, Norvège, Turquie). La livraison vers la Russie et la Biélorussie n’est pas possible.",
       "q3": "Quels moyens de paiement sont acceptés ?",
       "a3": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay et SEPA. Les professionnels peuvent également payer par virement sur facture proforma.",
       "q4": "Une facture avec TVA est-elle émise ?",

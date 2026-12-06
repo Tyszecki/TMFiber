@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Glasfaserspulen und Module für unbemannte Systeme",
-    "description": "Glasfaserspulen von 5 bis 50 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU und der Ukraine."
+    "description": "Glasfaserspulen von 5 bis 50 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU, der Ukraine und NATO-Staaten."
   },
   "Common": {
     "skipToContent": "Zum Inhalt springen",
@@ -48,7 +48,7 @@
     "paymentHeading": "Zahlung",
     "paymentMethods": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Unternehmen können zusätzlich per Überweisung auf Proforma-Rechnung zahlen.",
     "shippingHeading": "Versand",
-    "shippingCountries": "Alle 27 Länder der Europäischen Union sowie die Ukraine.",
+    "shippingCountries": "Alle 27 Länder der Europäischen Union, die Ukraine sowie weitere NATO-Staaten.",
     "rights": "© {year} {brand}. Alle Rechte vorbehalten."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Glasfaserverbindung // 5–50 km",
       "title": "Glasfaserspulen und Module zur Steuerung unbemannter Fahrzeuge",
-      "subtitle": "Spulen mit 5 bis 50 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union und der Ukraine.",
+      "subtitle": "Spulen mit 5 bis 50 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
       "ctaShop": "Spulen ansehen",
       "ctaWholesale": "Großhandelsanfrage"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Versand innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das genaue Datum steht beim jeweiligen Produkt.",
       "invoiceTitle": "Rechnung mit MwSt.",
       "invoiceText": "Rechnung zu jeder Bestellung. EU-Unternehmen erhalten nach Prüfung der USt-IdNr. eine Rechnung im Reverse-Charge-Verfahren.",
-      "shippingTitle": "Versand in die EU und Ukraine",
-      "shippingText": "Lieferung in alle 27 Länder der Europäischen Union und in die Ukraine, mit Sendungsverfolgung.",
+      "shippingTitle": "Versand in EU, Ukraine und NATO",
+      "shippingText": "Lieferung in alle 27 Länder der Europäischen Union, in die Ukraine und in weitere NATO-Staaten, mit Sendungsverfolgung.",
       "adviceTitle": "Beratung bei der Auswahl",
       "adviceText": "Unterstützung bei der Wahl der Spulenlänge und der Module für die jeweilige Anwendung."
     },
@@ -112,7 +112,7 @@
       "q1": "Wie lange dauert die Abwicklung einer Bestellung?",
       "a1": "Der Versand erfolgt derzeit innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das voraussichtliche Versanddatum steht bei jedem Produkt und in der Bestellbestätigung.",
       "q2": "In welche Länder wird geliefert?",
-      "a2": "In alle 27 Länder der Europäischen Union und in die Ukraine. Lieferungen nach Russland und Belarus sind nicht möglich.",
+      "a2": "In alle 27 Länder der Europäischen Union, in die Ukraine und in weitere NATO-Staaten (u. a. USA, Kanada, Vereinigtes Königreich, Norwegen, Türkei). Lieferungen nach Russland und Belarus sind nicht möglich.",
       "q3": "Welche Zahlungsarten gibt es?",
       "a3": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay und SEPA. Unternehmen können außerdem per Überweisung auf Proforma-Rechnung zahlen.",
       "q4": "Erhalte ich eine Rechnung mit ausgewiesener MwSt.?",

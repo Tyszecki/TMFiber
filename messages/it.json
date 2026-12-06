@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Bobine in fibra ottica e moduli per sistemi senza pilota",
-    "description": "Bobine in fibra ottica da 5 a 50 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE e in Ucraina."
+    "description": "Bobine in fibra ottica da 5 a 50 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE, in Ucraina e nei paesi NATO."
   },
   "Common": {
     "skipToContent": "Vai al contenuto",
@@ -48,7 +48,7 @@
     "paymentHeading": "Pagamento",
     "paymentMethods": "Carta di pagamento, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Le aziende possono pagare anche con bonifico su fattura proforma.",
     "shippingHeading": "Spedizione",
-    "shippingCountries": "Tutti i 27 paesi dell’Unione europea e l’Ucraina.",
+    "shippingCountries": "Tutti i 27 paesi dell’Unione europea, l’Ucraina e gli altri paesi NATO.",
     "rights": "© {year} {brand}. Tutti i diritti riservati."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Collegamento in fibra ottica // 5–50 km",
       "title": "Bobine in fibra ottica e moduli per il controllo di veicoli senza pilota",
-      "subtitle": "Bobine da 5 a 50 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea e in Ucraina.",
+      "subtitle": "Bobine da 5 a 50 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
       "ctaShop": "Vedi le bobine",
       "ctaWholesale": "Richiesta all’ingrosso"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Spedizione entro {min}–{max} giorni dalla ricezione del pagamento. La data esatta è indicata su ogni prodotto.",
       "invoiceTitle": "Fattura con IVA",
       "invoiceText": "Fattura per ogni ordine. Per le aziende UE inversione contabile dopo la verifica della partita IVA.",
-      "shippingTitle": "Spedizione in UE e Ucraina",
-      "shippingText": "Consegna in tutti i 27 paesi dell’Unione europea e in Ucraina, con numero di tracciamento.",
+      "shippingTitle": "Spedizione in UE, Ucraina e NATO",
+      "shippingText": "Consegna in tutti i 27 paesi dell’Unione europea, in Ucraina e negli altri paesi NATO, con numero di tracciamento.",
       "adviceTitle": "Supporto nella scelta",
       "adviceText": "Aiuto nella scelta della lunghezza della bobina e dei moduli per l’applicazione specifica."
     },
@@ -112,7 +112,7 @@
       "q1": "Quanto tempo richiede l’evasione dell’ordine?",
       "a1": "Attualmente la spedizione avviene entro {min}–{max} giorni dalla ricezione del pagamento. La data di spedizione stimata è indicata su ogni prodotto e nella conferma d’ordine.",
       "q2": "In quali paesi spedite?",
-      "a2": "In tutti i 27 paesi dell’Unione europea e in Ucraina. Non è possibile spedire in Russia e Bielorussia.",
+      "a2": "In tutti i 27 paesi dell’Unione europea, in Ucraina e negli altri paesi NATO (tra cui Stati Uniti, Canada, Regno Unito, Norvegia, Turchia). Non è possibile spedire in Russia e Bielorussia.",
       "q3": "Quali metodi di pagamento sono disponibili?",
       "a3": "Carta di pagamento, BLIK, Przelewy24, Apple Pay, Google Pay e SEPA. Le aziende possono pagare anche con bonifico su fattura proforma.",
       "q4": "Viene emessa la fattura con IVA?",

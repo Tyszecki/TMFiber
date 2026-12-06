@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Valokuitukelat ja moduulit miehittämättömiin järjestelmiin",
-    "description": "Valokuitukelat 5–50 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa ja Ukrainassa."
+    "description": "Valokuitukelat 5–50 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa, Ukrainassa ja Nato-maissa."
   },
   "Common": {
     "skipToContent": "Siirry sisältöön",
@@ -48,7 +48,7 @@
     "paymentHeading": "Maksaminen",
     "paymentMethods": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
     "shippingHeading": "Toimitus",
-    "shippingCountries": "Kaikki 27 EU-maata sekä Ukraina.",
+    "shippingCountries": "Kaikki 27 EU-maata, Ukraina sekä muut Nato-maat.",
     "rights": "© {year} {brand}. Kaikki oikeudet pidätetään."
   },
   "Pages": {
@@ -74,7 +74,7 @@
     "hero": {
       "label": "Valokuituyhteys // 5–50 km",
       "title": "Valokuitukelat ja moduulit miehittämättömien alusten ohjaukseen",
-      "subtitle": "Kelat 5–50 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa ja Ukrainassa.",
+      "subtitle": "Kelat 5–50 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
       "ctaShop": "Katso kelat",
       "ctaWholesale": "Tukkutarjouspyyntö"
     },
@@ -84,8 +84,8 @@
       "leadTimeText": "Lähetys {min}–{max} päivän kuluessa maksun vastaanottamisesta. Tarkka päivä näkyy jokaisen tuotteen kohdalla.",
       "invoiceTitle": "ALV-lasku",
       "invoiceText": "Lasku jokaisesta tilauksesta. EU-yrityksille käännetty verovelvollisuus ALV-tunnisteen tarkistuksen jälkeen.",
-      "shippingTitle": "Toimitus EU:hun ja Ukrainaan",
-      "shippingText": "Toimitus kaikkiin 27 EU-maahan ja Ukrainaan seurantanumerolla.",
+      "shippingTitle": "Toimitus EU:hun, Ukrainaan ja Nato-maihin",
+      "shippingText": "Toimitus kaikkiin 27 EU-maahan, Ukrainaan ja muihin Nato-maihin seurantanumerolla.",
       "adviceTitle": "Apua valintaan",
       "adviceText": "Apua kelan pituuden ja moduulien valintaan käyttötarkoituksen mukaan."
     },
@@ -112,7 +112,7 @@
       "q1": "Kuinka kauan tilauksen toimitus kestää?",
       "a1": "Lähetys tapahtuu tällä hetkellä {min}–{max} päivän kuluessa maksun vastaanottamisesta. Arvioitu lähetyspäivä näkyy jokaisen tuotteen kohdalla ja tilausvahvistuksessa.",
       "q2": "Mihin maihin toimitetaan?",
-      "a2": "Kaikkiin 27 EU-maahan ja Ukrainaan. Toimitus Venäjälle ja Valko-Venäjälle ei ole mahdollista.",
+      "a2": "Kaikkiin 27 EU-maahan, Ukrainaan ja muihin Nato-maihin (mm. Yhdysvallat, Kanada, Iso-Britannia, Norja, Turkki). Toimitus Venäjälle ja Valko-Venäjälle ei ole mahdollista.",
       "q3": "Mitä maksutapoja on käytettävissä?",
       "a3": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay ja SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
       "q4": "Saako tilauksesta ALV-laskun?",

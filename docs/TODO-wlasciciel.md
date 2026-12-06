@@ -28,7 +28,9 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 
 ## Wysyłka i sprzedaż
 - [ ] Stawki wysyłki dla stref PL, EU1, EU2, UA (progi wagowe) i ewentualny próg darmowej dostawy
-- [ ] Przewoźnicy (np. dla UE i Ukrainy)
+- [ ] Przewoźnicy (UE, Ukraina, kraje NATO spoza UE)
+- [ ] Stawki wysyłki dla krajów NATO spoza UE (USA, Kanada, Wielka Brytania, Norwegia, Turcja itd.) – osobna strefa
+- [ ] Sprawdzenie z doradcą celnym / prawnikiem wymogów eksportowych dla tych krajów (np. USA, Wielka Brytania)
 - [ ] Decyzja o rejestracji w OSS (VAT kraju klienta dla konsumentów z UE) – do ustalenia z księgową
 - [ ] Próg wartości zamówienia firmowego wymagający oświadczenia o użytkowniku końcowym
 - [ ] Próg ilości od nowego klienta wymagający weryfikacji
