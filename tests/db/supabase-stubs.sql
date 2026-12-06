@@ -5,9 +5,10 @@ create role authenticated nologin noinherit;
 create role service_role nologin noinherit bypassrls;
 
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+-- Mirrors hosted Supabase (2026): new objects created by postgres in public are NOT readable or
+-- writable by the API roles until a migration grants it explicitly; functions are not executable by PUBLIC.
+alter default privileges in schema public grant truncate, references, trigger on tables to anon, authenticated, service_role;
+alter default privileges in schema public revoke execute on functions from public;
 
 create schema auth;
 grant usage on schema auth to anon, authenticated, service_role;

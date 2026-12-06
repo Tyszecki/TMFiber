@@ -80,13 +80,11 @@ describe("anonymous visitor", () => {
 
   it("cannot read customer data, orders or internal tables", async () => {
     await anon(async () => {
-      for (const table of ["profiles", "addresses", "orders", "order_items", "order_status_history", "withdrawals"]) {
-        expect(await count(`select 1 from public.${table}`), table).toBe(0);
+      const tables = ["profiles", "addresses", "orders", "order_items", "order_status_history", "withdrawals",
+        "stripe_events", "audit_log", "rfq_requests", "price_history", "supplier_batches", "supplier_batch_items"];
+      for (const table of tables) {
+        await expect(db.query(`select * from public.${table}`), table).rejects.toThrow(/permission denied/);
       }
-      await expect(db.query("select * from public.stripe_events")).rejects.toThrow(/permission denied/);
-      expect(await count("select 1 from public.audit_log")).toBe(0);
-      expect(await count("select 1 from public.rfq_requests")).toBe(0);
-      expect(await count("select 1 from public.price_history")).toBe(0);
     });
   });
 
@@ -103,7 +101,10 @@ describe("anonymous visitor", () => {
 
   it("cannot write anything", async () => {
     await anon(async () => {
-      await expect(db.query("update public.products set stock_qty = 99")).resolves.toMatchObject({ affectedRows: 0 });
+      await expect(db.query("update public.products set stock_qty = 99")).rejects.toThrow(/permission denied/);
+      await expect(db.query("update public.settings set value = 'true' where key = 'oss_enabled'")).rejects.toThrow(
+        /permission denied/,
+      );
       await expect(
         db.query(`insert into public.orders (email, customer_type, billing_address, shipping_address, shipping_country,
           currency, subtotal_net, vat_total, total_gross, vat_scheme, payment_method)
@@ -232,7 +233,14 @@ describe("service role", () => {
     await as(db, { role: "service_role" }, async () => {
       expect(await count("select 1 from public.stripe_events")).toBe(1);
       expect(await count("select 1 from public.orders")).toBe(3);
+      // can create orders (uses the order number sequence and function) and log events
+      await db.query(`insert into public.orders (email, customer_type, billing_address, shipping_address,
+        shipping_country, currency, subtotal_net, vat_total, total_gross, vat_scheme, payment_method)
+        values ('svc@example.com', 'business', '{}', '{}', 'DE', 'EUR', 100, 0, 100, 'eu_reverse_charge', 'stripe')`);
+      await db.query("insert into public.stripe_events (id, type) values ('evt_2', 'charge.refunded')");
+      await db.query("insert into public.audit_log (action) values ('svc')");
     });
+    await db.query("delete from public.orders where email = 'svc@example.com'");
   });
 });
 
@@ -252,6 +260,21 @@ describe("storage policies", () => {
     await as(db, { role: "authenticated", userId: admin }, async () => {
       expect(await count("select 1 from storage.objects")).toBe(3);
       await db.query("insert into storage.objects (bucket_id, name) values ('product-images', 'c.jpg')");
+    });
+  });
+});
+
+describe("admin writes allowed by grants", () => {
+  it("can create supplier batches and update RFQs", async () => {
+    await as(db, { role: "authenticated", userId: admin }, async () => {
+      await db.query("insert into public.supplier_batches (notes) values ('week 1')");
+      const res = await db.query("update public.rfq_requests set status = 'quoted'");
+      expect(res.affectedRows).toBe(1);
+    });
+    await as(db, { role: "authenticated", userId: alice }, async () => {
+      await expect(db.query("insert into public.supplier_batches (notes) values ('x')")).rejects.toThrow(
+        /row-level security/,
+      );
     });
   });
 });

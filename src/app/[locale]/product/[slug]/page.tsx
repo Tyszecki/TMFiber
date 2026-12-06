@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { locale as localeParam } from "next/root-params";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Markdown from "react-markdown";
 import { ChevronRight, Download, FileText } from "lucide-react";
 import { Link, getPathname, redirect } from "@/i18n/navigation";
@@ -85,21 +86,47 @@ function ContactBlock({ person, pending }: { person: Partial<ContactPerson> | nu
   );
 }
 
-export default async function ProductPage({ params }: PageProps<"/[locale]/product/[slug]">) {
+function ProductSkeleton() {
+  return (
+    <Container className="py-8" aria-busy="true">
+      <div className="mb-8 h-5 w-64 rounded bg-graphite-800" />
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="aspect-square rounded border border-graphite-700 bg-graphite-800" />
+        <div className="space-y-4">
+          <div className="h-4 w-24 rounded bg-graphite-800" />
+          <div className="h-10 w-3/4 rounded bg-graphite-800" />
+          <div className="h-80 rounded border border-graphite-700 bg-graphite-800" />
+        </div>
+      </div>
+    </Container>
+  );
+}
+
+/** The URL-dependent part streams in, so the layout shell renders instantly on navigation. */
+export default function ProductPage({ params }: PageProps<"/[locale]/product/[slug]">) {
+  return (
+    <Suspense fallback={<ProductSkeleton />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slug]">, "params">) {
   const { slug } = await params;
   const { locale, product } = await loadProduct(slug);
-  const [t, tPages, tCommon, settings, catalog] = await Promise.all([
+  const [t, tPages, tCommon, settings, catalog, format] = await Promise.all([
     getTranslations("Product"),
     getTranslations("Pages"),
     getTranslations("Common"),
     getPublicSettings(),
     getCatalog(locale),
+    getFormatter(),
   ]);
   const currency = defaultCurrencyForLocale(locale);
   const vatRate = settings.vat.domestic_rate;
 
   const specRows: SpecRow[] = [];
-  if (product.lengthKm != null) specRows.push({ label: t("length"), value: tCommon("lengthKm", { length: product.lengthKm }) });
+  if (product.lengthKm != null) specRows.push({ label: t("length"), value: tCommon("lengthKm", { length: format.number(product.lengthKm) }) });
   for (const spec of product.specs) {
     const label = localizedText(spec.label, locale);
     const value = localizedText(spec.value, locale);
@@ -110,11 +137,11 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       const name = ["diameter", "height", "length", "width"].includes(key)
         ? t(`dimension.${key as "diameter" | "height" | "length" | "width"}`)
         : key;
-      return `${name} ${value} mm`;
+      return `${name} ${format.number(value)} mm`;
     });
     specRows.push({ label: t("dimensions"), value: parts.join(", ") });
   }
-  if (product.weightKg != null) specRows.push({ label: t("weight"), value: `${product.weightKg} kg` });
+  if (product.weightKg != null) specRows.push({ label: t("weight"), value: `${format.number(product.weightKg)} kg` });
 
   const gpsr = product.gpsr;
   const euResponsible = gpsr.eu_responsible?.name ? gpsr.eu_responsible : settings.euResponsiblePerson;

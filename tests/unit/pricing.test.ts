@@ -70,6 +70,16 @@ describe("quantity tiers", () => {
     expect(pickTier([{ minQty: 5, unitNet: 1, compareAtNet: null }], 2)).toBeNull();
   });
 
+  it("never charges more per unit for a larger quantity", () => {
+    const misconfigured = [
+      { minQty: 1, unitNet: 900, compareAtNet: 1000 }, // discounted single-unit price
+      { minQty: 10, unitNet: 950, compareAtNet: null },
+      { minQty: 50, unitNet: 850, compareAtNet: null },
+    ];
+    expect(pickTier(misconfigured, 10)?.unitNet).toBe(900);
+    expect(pickTier(misconfigured, 50)?.unitNet).toBe(850);
+  });
+
   it("base tier is the lowest minimum quantity", () => {
     expect(baseTier(tiers)?.minQty).toBe(1);
     expect(baseTier([])).toBeNull();

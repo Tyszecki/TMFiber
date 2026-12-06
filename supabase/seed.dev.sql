@@ -41,11 +41,11 @@ select b.id, c.currency::public.currency_code, t.min_qty,
 from base b cross join tiers t cross join (values ('PLN'), ('EUR')) as c(currency)
 on conflict (product_id, currency, min_qty) do nothing;
 
--- TEST discount on SP-30K to exercise "lowest price in 30 days".
+-- TEST discount (-10% on all tiers) on SP-30K to exercise "lowest price in 30 days".
 update public.product_prices pp set compare_at_net = pp.unit_net,
   unit_net = round(pp.unit_net * 0.9)::int
 from public.products p
-where p.id = pp.product_id and p.sku = 'SP-30K' and pp.min_qty = 1;
+where p.id = pp.product_id and p.sku = 'SP-30K' and pp.compare_at_net is null;
 
 -- TEST shipping rates (net, minor units) per zone and weight tier.
 update public.settings set value = jsonb_set(jsonb_set(value, '{rates}', '{
