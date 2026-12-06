@@ -74,16 +74,16 @@ export default async function HomePage() {
           </div>
           <Link
             href={{ pathname: "/product/[slug]", params: { slug: "spool-case-tmfiber" } }}
-            className="group mx-auto block w-full max-w-sm overflow-hidden rounded border border-graphite-700 hover:border-olive-500"
+            className="mx-auto block w-fit transition-transform duration-200 hover:-translate-y-1"
           >
             <Image
-              src="/home/spool-cases.jpg"
+              src="/home/spool-case-olive.png"
               alt={t("hero.imageAlt")}
-              width={896}
-              height={1172}
+              width={559}
+              height={1164}
               priority
-              sizes="(min-width: 1024px) 24rem, 100vw"
-              className="h-auto w-full"
+              sizes="(min-width: 1024px) 14rem, 10rem"
+              className="h-80 w-auto lg:h-[30rem]"
             />
           </Link>
         </Container>
