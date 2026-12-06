@@ -70,14 +70,14 @@ Pliki bazy:
    winget install Stripe.StripeCli
    ```
    Zamknij i otwórz PowerShell ponownie.
-3. Zaloguj CLI: `stripe login` (otworzy się przeglądarka – kliknij **Allow access**).
+3. Logowanie CLI nie jest wymagane – CLI może działać na samym kluczu tajnym (krok 5).
 4. Klucz tajny: w panelu Stripe kliknij **Developers** (lewy dolny róg) → **API keys** → przy **Secret key** kliknij **Reveal test key** i skopiuj (zaczyna się od `sk_test_`). Wklej go w `.env.local` po `STRIPE_SECRET_KEY=`.
    Klucz publiczny (`pk_test_…`) wpisz po `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=` (na razie nieużywany, przyda się później).
 5. Webhook lokalnie – w osobnym oknie PowerShell (musi być otwarte podczas testów):
    ```
-   stripe listen --forward-to localhost:3000/api/stripe/webhook
+   stripe listen --api-key TWÓJ_KLUCZ_sk_test --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired,charge.refunded --forward-to localhost:3000/api/stripe/webhook
    ```
-   Wypisany sekret `whsec_…` wpisz w `.env.local` po `STRIPE_WEBHOOK_SECRET=` i uruchom ponownie `npm run dev`.
+   Sekret `whsec_…` (stały dla danego klucza; wypisuje go też `stripe listen --api-key … --print-secret`) wpisz w `.env.local` po `STRIPE_WEBHOOK_SECRET=` i uruchom ponownie `npm run dev`.
 6. BLIK i Przelewy24: w panelu Stripe **Settings → Payments → Payment methods** włącz BLIK i Przelewy24 (działają tylko dla płatności w PLN; Przelewy24 także w EUR).
 7. Testowa karta: `4242 4242 4242 4242`, dowolna przyszła data, dowolny CVC.
 
