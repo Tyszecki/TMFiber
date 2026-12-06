@@ -75,3 +75,12 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] **Pisemna akceptacja Stripe** dla asortymentu (szpule i moduły do bezzałogowców, wysyłka na Ukrainę i do krajów NATO)
 - [ ] **Domena u niezależnego rejestratora** (nie przez Vercel), konto rejestratora tylko na właściciela, blokada transferu
 - [ ] Cała lista `docs/go-live.md`
+
+## Cennik i zdjęcia (7.12.2026)
+- [ ] Ceny w euro – wyliczone z cen złotowych po kursie 4,26 zł/€ i zaokrąglone do pełnych euro (np. 10 km = 309 € netto). Do potwierdzenia lub podania własnych.
+- [ ] Ceny 5, 20, 25, 35, 40, 50 km – wyliczone proporcjonalnie z podanych (10 km 1620 zł, 15 km 2200 zł, 30 km 4600 zł brutto). Do potwierdzenia.
+- [ ] Ceny modułów i zestawów – nadal testowe.
+- [ ] 20 km pokazuje 2999,99 zł, obudowa 64,99 zł – patrz `docs/decyzje.md` (zaokrąglenie VAT); decyzja, czy tak zostaje.
+- [ ] Spool Case: masa (do kosztu wysyłki – teraz liczona jako 0 kg), materiał wydruku, wymiary dla poszczególnych długości szpul.
+- [ ] Zdjęcia 1 km i 45 km – w sklepie nie ma takich szpul; jeśli mają być w ofercie, podać ceny i parametry.
+- [ ] `Fiber Optic Spool SPECS.pdf` – można z niego uzupełnić parametry techniczne szpul (wskazać, które dane są aktualne).

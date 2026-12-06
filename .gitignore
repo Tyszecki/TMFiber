@@ -49,3 +49,6 @@ next-env.d.ts
 
 # end-to-end test outbox
 /.e2e/
+
+# owner source photos (uploaded to Supabase Storage by scripts/catalog-update.mjs)
+/zdjecia_produktow/

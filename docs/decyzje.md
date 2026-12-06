@@ -107,3 +107,12 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-07 – **Hosting przenośny**: `output: "standalone"`, region `fra1` w `vercel.json`, brak usług Vercel KV/Blob/Edge Config/Analytics;
   `npm run start:standalone` uruchamia sklep na dowolnym serwerze Node.js. Plan Hobby do czasu włączenia sprzedaży.
 - 2026-12-07 – **Termin realizacji** domyślnie 7–14 dni (decyzja właściciela); zmiana w panelu: Ustawienia → Termin realizacji.
+- 2026-12-07 – **Cennik szpul** (brutto, PLN): 10 km 1620 zł, 15 km 2200 zł, 30 km 4600 zł (od właściciela); pozostałe
+  długości liniowo: 5 km 1040 zł (krok 10→15 km), 20 km 3000 zł, 25 km 3800 zł, 35 km 5400 zł, 40 km 6200 zł, 50 km 7800 zł
+  (krok 15→30 km = 160 zł na 5 km). Ceny w EUR z kursu 4,26 zł/€, pełne euro. Bez rabatów ilościowych (wszystkie produkty).
+  Skrypt: `scripts/catalog-update.mjs` (można go uruchomić ponownie, także na bazie produkcyjnej).
+- 2026-12-07 – **Zaokrąglenie VAT**: ceny są zapisywane netto, a VAT liczony od ceny netto jednej sztuki. Dla 3000 zł i 65 zł
+  brutto nie istnieje cena netto, która daje dokładnie tę kwotę, więc sklep pokazuje 2999,99 zł i 64,99 zł (wybrana kwota
+  nie wyższa niż podana). Alternatywa do decyzji z księgową: ceny brutto dla konsumentów („VAT od brutto”).
+- 2026-12-07 – **Spool Case by TMFiber** (SKU `CASE-3D`, akcesorium, przedsprzedaż): jedno ogłoszenie dla obudów wszystkich
+  wielkości, kolor i długość szpuli klient podaje w zapytaniu o ofertę.
