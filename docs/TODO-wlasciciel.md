@@ -11,7 +11,8 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Adres firmy, NIP, e-mail kontaktowy (oraz pełna nazwa rejestrowa, jeśli inna niż TMfiber)
 - [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
 - [ ] Adres do zwrotów towaru (odstąpienie od umowy)
-- [ ] Importer / osoba odpowiedzialna w UE (dane do bloku GPSR na karcie produktu)
+- [ ] Importer / podmiot odpowiedzialny w UE (dane do bloku GPSR na karcie produktu) – jeśli to Twoja firma, wystarczą jej dane
+- [ ] Dane producenta (z Chin) do bloku GPSR: nazwa, adres, kontakt
 
 ## Produkty
 - [ ] Parametry techniczne każdej szpuli (typ włókna, tłumienność, średnica, masa, wymiary, temperatura pracy itd.)
@@ -20,14 +21,16 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Ceny netto w PLN i EUR, progi ilościowe
 - [ ] Zdjęcia produktów
 - [ ] Karty katalogowe (PDF) i deklaracje zgodności CE
-- [ ] Dane producenta do GPSR (nazwa, adres, kontakt) i ostrzeżenia bezpieczeństwa
+- [ ] Ostrzeżenia bezpieczeństwa dla każdego produktu (GPSR), najlepiej z instrukcji producenta
 - [ ] Kody celne (HS) – potrzebne przy wysyłce na Ukrainę
 
 > Informacja z etykiety od dostawcy (tylko do wiadomości, **nie** jest przypisana do żadnego produktu):
 > szpula 25,8 km, wymiary 147 × 276 mm, masa 2,50 kg. Włókno deklarowane jako G.657.A2 – do potwierdzenia kartą techniczną.
 
 ## Wysyłka i sprzedaż
-- [ ] Stawki wysyłki dla stref PL, EU1, EU2, UA (progi wagowe) i ewentualny próg darmowej dostawy
+- [ ] Stawki wysyłki dla stref PL, EU1, EU2, UA, INT (progi wagowe) i ewentualny próg darmowej dostawy
+- [ ] Sprawdzenie podziału krajów na strefy EU1 i EU2 (propozycja w `docs/decyzje.md`)
+- [ ] Masa każdego produktu (potrzebna do wyliczenia kosztu wysyłki)
 - [ ] Przewoźnicy (UE, Ukraina, kraje NATO spoza UE)
 - [ ] Stawki wysyłki dla krajów NATO spoza UE (USA, Kanada, Wielka Brytania, Norwegia, Turcja itd.) – osobna strefa
 - [ ] Sprawdzenie z doradcą celnym / prawnikiem wymogów eksportowych dla tych krajów (np. USA, Wielka Brytania)
@@ -39,7 +42,7 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika (szkielety powstaną w etapie 4)
 
 ## Konta w usługach (każde zakłada właściciel sam)
-- [ ] Supabase (baza danych, region Frankfurt) – etap 2
+- [ ] Supabase (baza danych, region Frankfurt) – etap 2: **projekt testowy** (instrukcja w README, sekcja „Baza danych”)
 - [ ] Stripe (płatności) – etap 3
 - [ ] Resend (e-maile) i weryfikacja domeny – etap 3
 - [ ] Fakturownia (faktury, KSeF) – etap 3

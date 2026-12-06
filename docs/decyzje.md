@@ -22,3 +22,24 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   Kanada, Macedonia Północna, Norwegia, Turcja, USA, Wielka Brytania. Domyślna lista krajów wysyłki:
   UE-27 + Ukraina + te kraje (`src/lib/countries.ts`). Wysyłka poza UE jest traktowana jak eksport (VAT 0%),
   tak jak Ukraina, w walucie EUR.
+- 2026-12-06 – **Testy bazy bez Dockera**: migracje i zasady dostępu (RLS) są testowane na wbudowanym Postgresie
+  (PGlite) z małą imitacją Supabase (`tests/db/supabase-stubs.sql`). Typy TypeScript bazy generuje
+  `npm run db:types` z tych samych migracji; po podłączeniu projektu można też użyć `npm run db:types:remote`.
+- 2026-12-06 – **Dwa projekty Supabase**: teraz projekt testowy (dane testowe, ceny testowe), a przy starcie
+  sklepu osobny projekt produkcyjny. Dzięki temu dane testowe nigdy nie trafią do prawdziwego sklepu.
+- 2026-12-06 – **Zamówienia zapisuje tylko serwer** (klucz service role) po pełnej walidacji; klient w przeglądarce
+  może tylko czytać swoje zamówienia. Zmiana statusu zawsze przez funkcję `set_order_status`, która zapisuje historię.
+- 2026-12-06 – **Strefy wysyłki**: PL, EU1 (kraje bliżej: DE, CZ, SK, LT, LV, EE, AT, HU, DK, NL, BE, LU, SI),
+  EU2 (pozostałe kraje UE), UA oraz dodatkowa strefa INT dla krajów NATO spoza UE. Podział EU1/EU2 do weryfikacji
+  z cennikiem przewoźnika – można go zmienić w ustawieniach.
+- 2026-12-06 – **Najniższa cena z 30 dni (Omnibus)**: liczona z historii cen z 30 dni *przed wprowadzeniem obecnej
+  ceny*; obecna (obniżona) cena nie jest brana pod uwagę. Historia zapisuje się automatycznie przy każdej zmianie ceny.
+- 2026-12-06 – **Ceny przed podaniem adresu**: konsument widzi cenę brutto z polskim VAT 23% (sprzedaż z Polski,
+  OSS wyłączony); dokładny VAT liczy się w zamówieniu po podaniu kraju i typu klienta.
+- 2026-12-06 – **Stawki VAT krajów UE** pobrane z serwisu Komisji Europejskiej „Your Europe – VAT rates”
+  (strona sprawdzona przez KE 13.07.2026): m.in. Estonia 24%, Finlandia 25,5%, Rumunia 21%, Słowacja 23%.
+  Oznaczone w ustawieniach jako „do weryfikacji z księgową”.
+- 2026-12-06 – **Szacowana data wysyłki na karcie produktu** jest liczona w przeglądarce (strona produktu jest
+  statyczna i szybka); data zapisywana w zamówieniu jest liczona na serwerze w chwili składania zamówienia.
+- 2026-12-06 – **Adres produktu w innym języku**: jeśli ktoś wejdzie na adres produktu z innego języka
+  (np. polski adres w wersji niemieckiej), strona przekierowuje na właściwy adres.

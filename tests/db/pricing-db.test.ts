@@ -1,0 +1,90 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { as, createTestDb, type TestDb } from "./harness";
+
+let db: TestDb;
+let productId: string;
+
+async function lowest() {
+  return as(db, { role: "anon" }, async () => {
+    const { rows } = await db.query<{ v: number | null }>("select public.lowest_price_30d($1, 'PLN') as v", [
+      productId,
+    ]);
+    return rows[0].v;
+  });
+}
+
+async function addHistory(unitNet: number, daysAgo: number) {
+  await db.query(
+    `insert into public.price_history (product_id, currency, min_qty, unit_net, valid_from)
+     values ($1, 'PLN', 1, $2, now() - make_interval(days => $3))`,
+    [productId, unitNet, daysAgo],
+  );
+}
+
+beforeAll(async () => {
+  db = await createTestDb({ seeds: ["seed.sql"] });
+  const { rows } = await db.query<{ id: string }>(
+    "update public.products set status = 'active' where sku = 'SP-25K' returning id",
+  );
+  productId = rows[0].id;
+});
+
+describe("price history and lowest price in 30 days (Omnibus)", () => {
+  it("logs inserts and price changes automatically", async () => {
+    await db.query("insert into public.product_prices (product_id, currency, min_qty, unit_net) values ($1, 'PLN', 1, 1000)", [
+      productId,
+    ]);
+    await db.query("update public.product_prices set unit_net = 900 where product_id = $1", [productId]);
+    await db.query("update public.product_prices set compare_at_net = 1000 where product_id = $1", [productId]);
+    const { rows } = await db.query<{ unit_net: number }>(
+      "select unit_net from public.price_history where product_id = $1 order by id",
+      [productId],
+    );
+    expect(rows.map((r) => r.unit_net)).toEqual([1000, 900]);
+  });
+
+  it("returns the lowest earlier price, excluding the current (discounted) price", async () => {
+    // history: 1000 (just now), 900 (current). Lowest before current = 1000.
+    expect(await lowest()).toBe(1000);
+  });
+
+  it("considers the price valid at the start of the window and changes within it", async () => {
+    await db.query("delete from public.price_history where product_id = $1", [productId]);
+    await addHistory(1200, 60); // valid at the window start
+    await addHistory(950, 20); // inside the window
+    await addHistory(1100, 10); // inside the window
+    await addHistory(800, 0); // current discounted price
+    expect(await lowest()).toBe(950);
+  });
+
+  it("ignores prices older than the one valid at the window start", async () => {
+    await db.query("delete from public.price_history where product_id = $1", [productId]);
+    await addHistory(500, 90); // too old
+    await addHistory(1200, 45); // valid at window start
+    await addHistory(800, 0);
+    expect(await lowest()).toBe(1200);
+  });
+
+  it("returns null without earlier prices or for draft products", async () => {
+    await db.query("delete from public.price_history where product_id = $1", [productId]);
+    await addHistory(800, 0);
+    expect(await lowest()).toBeNull();
+    await addHistory(1000, 5);
+    await db.query("update public.products set status = 'draft' where id = $1", [productId]);
+    expect(await lowest()).toBeNull();
+  });
+});
+
+describe("dev seed", () => {
+  it("applies on top of the base seed and activates products with test prices", async () => {
+    const dev = await createTestDb({ seeds: ["seed.sql", "seed.dev.sql"] });
+    const { rows } = await dev.query<{ n: number }>(
+      "select count(*)::int as n from public.product_prices",
+    );
+    expect(rows[0].n).toBe(14 * 3 * 2);
+    const shipping = await dev.query<{ value: { is_test_data: boolean } }>(
+      "select value from public.settings where key = 'shipping'",
+    );
+    expect(shipping.rows[0].value.is_test_data).toBe(true);
+  });
+});

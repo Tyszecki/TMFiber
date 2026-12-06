@@ -1,7 +1,89 @@
-import { ComingSoon, comingSoonMetadata } from "@/components/layout/coming-soon";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
+import { Container } from "@/components/ui/container";
+import { TechLabel } from "@/components/ui/tech-label";
+import { BuyerTypeToggle } from "@/components/product/buyer-type-toggle";
+import { CatalogCard } from "@/components/shop/catalog-card";
+import { ShopFiltersBar } from "@/components/shop/shop-filters";
+import { applyShopFilters, availableLengths, parseShopFilters, PRODUCT_TYPES } from "@/lib/catalog/filters";
+import { getCatalog } from "@/lib/catalog/queries";
+import { defaultCurrencyForLocale } from "@/lib/pricing/money";
+import { getPublicSettings } from "@/lib/settings/public";
 
-export const generateMetadata = comingSoonMetadata("shop");
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Pages");
+  const tShop = await getTranslations("Shop");
+  return { title: t("shop"), description: tShop("intro") };
+}
 
-export default function Page() {
-  return <ComingSoon page="shop" />;
+async function ShopResults({ searchParams }: { searchParams: PageProps<"/[locale]/shop">["searchParams"] }) {
+  const locale = (await getLocale()) as AppLocale;
+  const t = await getTranslations("Shop");
+  const [params, catalog, settings] = await Promise.all([searchParams, getCatalog(locale), getPublicSettings()]);
+  const filters = parseShopFilters(params);
+  const currency = defaultCurrencyForLocale(locale);
+  const products = applyShopFilters([...catalog], filters, currency);
+  const types = PRODUCT_TYPES.filter((type) => catalog.some((p) => p.type === type));
+
+  if (catalog.length === 0) {
+    return <p className="rounded border border-graphite-700 bg-graphite-800 p-6 text-bone-300">{t("emptyCatalog")}</p>;
+  }
+
+  return (
+    <div className="space-y-6">
+      <ShopFiltersBar filters={filters} lengths={availableLengths(catalog)} types={types} />
+      <p className="tech-label" aria-live="polite">
+        {t("results", { count: products.length })}
+      </p>
+      {products.length ? (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {products.map((product) => (
+            <li key={product.id} className="flex">
+              <CatalogCard product={product} currency={currency} vatRate={settings.vat.domestic_rate} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="rounded border border-graphite-700 bg-graphite-800 p-6">
+          <p className="text-bone-300">{t("empty")}</p>
+          <Link href="/shop" className="mt-3 inline-block text-sand-400 underline underline-offset-4 hover:text-sand-300">
+            {t("clearFilters")}
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ResultsSkeleton({ label }: { label: string }) {
+  return (
+    <div aria-busy="true" aria-label={label} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {Array.from({ length: 8 }, (_, i) => (
+        <div key={i} className="h-80 rounded border border-graphite-700 bg-graphite-800" />
+      ))}
+    </div>
+  );
+}
+
+export default async function ShopPage({ searchParams }: PageProps<"/[locale]/shop">) {
+  const t = await getTranslations("Pages");
+  const tShop = await getTranslations("Shop");
+  return (
+    <Container className="py-12">
+      <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <TechLabel>CATALOG // TMF</TechLabel>
+          <h1 className="mt-2">{t("shop")}</h1>
+          <p className="mt-3 max-w-prose text-bone-300">{tShop("intro")}</p>
+        </div>
+        <BuyerTypeToggle className="lg:max-w-sm" />
+      </div>
+      <Suspense fallback={<ResultsSkeleton label={tShop("loading")} />}>
+        <ShopResults searchParams={searchParams} />
+      </Suspense>
+    </Container>
+  );
 }

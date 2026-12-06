@@ -118,7 +118,7 @@ export default async function StyleguidePage() {
           <ProductCard
             name={t("sampleProduct")}
             sku="SP-25K"
-            priceLabel={price}
+            price={<p className="font-mono text-xl font-tabular">{price}</p>}
             badge={{ tone: "preorder", label: tCommon("preorder") }}
             featured
           >
@@ -127,7 +127,7 @@ export default async function StyleguidePage() {
           <ProductCard
             name={t("sampleProduct")}
             sku="SP-30K"
-            priceLabel={price}
+            price={<p className="font-mono text-xl font-tabular">{price}</p>}
             badge={{ tone: "in-stock", label: tCommon("inStock") }}
           />
         </div>

@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
 import { SpoolPlaceholder } from "@/components/ui/spool-placeholder";
-import { DEFAULT_LEAD_TIME_DAYS, POPULAR_SPOOL_LENGTHS_KM, SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
+import { POPULAR_SPOOL_LENGTHS_KM, SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
+import { getPublicSettings } from "@/lib/settings/public";
 import { cn } from "@/lib/utils";
 
 function SectionHeading({ label, title, id }: { label: string; title: string; id: string }) {
@@ -21,8 +22,7 @@ function SectionHeading({ label, title, id }: { label: string; title: string; id
 
 export default async function HomePage() {
   const t = await getTranslations("Home");
-  // TODO(stage 2): read lead time from settings.lead_time_days
-  const lead = DEFAULT_LEAD_TIME_DAYS;
+  const lead = (await getPublicSettings()).leadTimeDays;
 
   const benefits = [
     { icon: Clock, title: t("benefits.leadTimeTitle"), text: t("benefits.leadTimeText", lead) },

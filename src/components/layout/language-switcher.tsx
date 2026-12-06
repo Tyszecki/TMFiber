@@ -8,6 +8,7 @@ import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { LOCALE_ENDONYMS } from "@/i18n/locale-names";
+import { useAlternateSlugs } from "@/lib/alternate-slugs";
 
 export function LanguageSwitcher() {
   const t = useTranslations("Header");
@@ -16,12 +17,16 @@ export function LanguageSwitcher() {
   const pathname = usePathname();
   const params = useParams();
   const [isPending, startTransition] = useTransition();
+  const alternateSlugs = useAlternateSlugs();
 
   function switchTo(next: AppLocale) {
+    // Product URLs have a different slug in every language.
+    const targetParams =
+      pathname === "/product/[slug]" && alternateSlugs?.[next] ? { ...params, slug: alternateSlugs[next] } : params;
     startTransition(() => {
       router.replace(
         // @ts-expect-error -- params always match the current pathname
-        { pathname, params },
+        { pathname, params: targetParams },
         { locale: next },
       );
     });

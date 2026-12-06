@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import type { AppPathname } from "@/i18n/routing";
 import { BRAND_NAME } from "@/lib/brand";
-import { PLACEHOLDER_COMPANY } from "@/lib/company";
+import { getPublicSettings } from "@/lib/settings/public";
 import { Container } from "@/components/ui/container";
 
 async function getCurrentYear() {
@@ -33,13 +33,16 @@ export async function Footer() {
   const tPages = await getTranslations("Pages");
   const tCommon = await getTranslations("Common");
   const year = await getCurrentYear();
-  const company = PLACEHOLDER_COMPANY;
+  const { company } = await getPublicSettings();
+  const address = company.address
+    ? `${company.address.street}, ${company.address.postal_code} ${company.address.city}`
+    : null;
   const todo = `TODO – ${tCommon("todo")}`;
 
   const companyRows = [
-    { label: t("companyName"), value: company.legalName },
-    { label: t("address"), value: company.addressLine },
-    { label: t("vatId"), value: company.vatId },
+    { label: t("companyName"), value: company.legal_name },
+    { label: t("address"), value: address },
+    { label: t("vatId"), value: company.vat_id },
     { label: t("email"), value: company.email },
   ];
 

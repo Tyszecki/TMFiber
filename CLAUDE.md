@@ -35,6 +35,8 @@ section 0 (working rules) and section 17 (stages).
 | `npm run typecheck` | `next typegen` + `tsc --noEmit` |
 | `npm test` | Vitest unit tests (`tests/unit`, `src/**/*.test.ts`) |
 | `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` from migrations (PGlite, no Docker) |
+| `npm run db:seed:generate` | Regenerate `supabase/seed.sql` from `scripts/generate-seed.mjs` |
 
 ## Structure
 - `src/app/[locale]/…` – all public pages; `[locale]/layout.tsx` is the root layout.
@@ -45,7 +47,13 @@ section 0 (working rules) and section 17 (stages).
 - `src/components/ui` – design-system primitives; `src/components/layout` – header/footer etc.
 - `messages/{locale}.json` – all UI text. `pl` is the reference file; tests enforce identical keys
   and placeholders in all locales and no exclamation marks.
-- `supabase/migrations/` – the only way to change the database schema.
+- `supabase/migrations/` – the only way to change the database schema. After changing a migration run
+  `npm run db:types` and `npm test` (DB/RLS tests in `tests/db` run on PGlite with Supabase stubs).
+- Data access: `src/lib/supabase/` (`public.ts` cookieless anon client for cached reads, `server.ts` user session,
+  `admin.ts` service role – server only). Catalog reads in `src/lib/catalog/queries.ts` use `"use cache"` +
+  `cacheTag("catalog")`; settings use `cacheTag("settings")`. Revalidate these tags after admin edits.
+- Pure business logic (tested): `src/lib/pricing`, `src/lib/lead-time.ts`, `src/lib/catalog/{filters,localize,related}.ts`.
+- No Docker on the dev machine: `supabase start` is not available. Use the linked remote **test** project.
 - `docs/` – owner-facing docs in Polish (`TODO-wlasciciel.md`, `decyzje.md`, `design.md`, …).
 
 ## Conventions and rules

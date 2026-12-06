@@ -1,0 +1,284 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { locale as localeParam } from "next/root-params";
+import { getLocale, getTranslations } from "next-intl/server";
+import Markdown from "react-markdown";
+import { ChevronRight, Download, FileText } from "lucide-react";
+import { Link, getPathname, redirect } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { LOCALE_ENDONYMS } from "@/i18n/locale-names";
+import { Container } from "@/components/ui/container";
+import { SpecTable, type SpecRow } from "@/components/ui/spec-table";
+import { TechLabel } from "@/components/ui/tech-label";
+import { Gallery } from "@/components/product/gallery";
+import { PurchasePanel } from "@/components/product/purchase-panel";
+import { CatalogCard } from "@/components/shop/catalog-card";
+import { RegisterAlternateSlugs } from "@/lib/alternate-slugs";
+import { localizedText } from "@/lib/catalog/localize";
+import { getCatalog, getProductBySlug, getProductSlugs } from "@/lib/catalog/queries";
+import { relatedProducts } from "@/lib/catalog/related";
+import type { ProductDetail } from "@/lib/catalog/types";
+import { defaultCurrencyForLocale } from "@/lib/pricing/money";
+import { getPublicSettings } from "@/lib/settings/public";
+import type { ContactPerson } from "@/lib/settings/schema";
+
+const PLACEHOLDER_SLUG = "__placeholder__";
+
+export async function generateStaticParams() {
+  const current = await localeParam();
+  const locale = (routing.locales as readonly string[]).includes(current) ? (current as AppLocale) : "pl";
+  const slugs = await getProductSlugs(locale);
+  // Cache Components requires at least one param; the placeholder renders a 404.
+  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
+}
+
+async function loadProduct(slug: string) {
+  const locale = (await getLocale()) as AppLocale;
+  if (slug === PLACEHOLDER_SLUG) notFound();
+  const result = await getProductBySlug(locale, slug);
+  if (result.status === "not_found") notFound();
+  if (result.status === "redirect") {
+    redirect({ href: { pathname: "/product/[slug]", params: { slug: result.slug } }, locale });
+  }
+  return { locale, product: (result as { product: ProductDetail }).product };
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/product/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const { locale, product } = await loadProduct(slug);
+  const languages = Object.fromEntries(
+    Object.entries(product.slugs).map(([l, s]) => [
+      l,
+      getPathname({ locale: l as AppLocale, href: { pathname: "/product/[slug]", params: { slug: s } } }),
+    ]),
+  );
+  return {
+    title: product.seoTitle || product.name,
+    description: product.seoDescription || product.shortDescription || undefined,
+    alternates: {
+      canonical: getPathname({ locale, href: { pathname: "/product/[slug]", params: { slug: product.slug } } }),
+      languages,
+    },
+    openGraph: { title: product.seoTitle || product.name, images: product.images[0]?.url },
+  };
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="border-t border-graphite-700 py-10">
+      <h2 id={id} className="mb-6 text-2xl">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function ContactBlock({ person, pending }: { person: Partial<ContactPerson> | null | undefined; pending: string }) {
+  if (!person || !person.name) return <p className="text-bone-300">{pending}</p>;
+  return (
+    <address className="not-italic text-bone-100">
+      <p>{person.name}</p>
+      {person.address ? <p className="text-bone-300">{person.address}</p> : null}
+      {person.contact ? <p className="text-bone-300">{person.contact}</p> : null}
+    </address>
+  );
+}
+
+export default async function ProductPage({ params }: PageProps<"/[locale]/product/[slug]">) {
+  const { slug } = await params;
+  const { locale, product } = await loadProduct(slug);
+  const [t, tPages, tCommon, settings, catalog] = await Promise.all([
+    getTranslations("Product"),
+    getTranslations("Pages"),
+    getTranslations("Common"),
+    getPublicSettings(),
+    getCatalog(locale),
+  ]);
+  const currency = defaultCurrencyForLocale(locale);
+  const vatRate = settings.vat.domestic_rate;
+
+  const specRows: SpecRow[] = [];
+  if (product.lengthKm != null) specRows.push({ label: t("length"), value: tCommon("lengthKm", { length: product.lengthKm }) });
+  for (const spec of product.specs) {
+    const label = localizedText(spec.label, locale);
+    const value = localizedText(spec.value, locale);
+    if (label && value) specRows.push({ label, value });
+  }
+  if (product.dimensionsMm) {
+    const parts = Object.entries(product.dimensionsMm).map(([key, value]) => {
+      const name = ["diameter", "height", "length", "width"].includes(key)
+        ? t(`dimension.${key as "diameter" | "height" | "length" | "width"}`)
+        : key;
+      return `${name} ${value} mm`;
+    });
+    specRows.push({ label: t("dimensions"), value: parts.join(", ") });
+  }
+  if (product.weightKg != null) specRows.push({ label: t("weight"), value: `${product.weightKg} kg` });
+
+  const gpsr = product.gpsr;
+  const euResponsible = gpsr.eu_responsible?.name ? gpsr.eu_responsible : settings.euResponsiblePerson;
+  const warnings = localizedText(gpsr.warnings ?? null, locale);
+  const related = relatedProducts(product, catalog);
+
+  return (
+    <>
+      <RegisterAlternateSlugs slugs={product.slugs} />
+      <Container className="py-8">
+        <nav aria-label={t("breadcrumb")} className="mb-8">
+          <ol className="flex flex-wrap items-center gap-1 text-sm text-bone-300">
+            <li>
+              <Link href="/" className="hover:text-sand-400">
+                {t("home")}
+              </Link>
+            </li>
+            <ChevronRight className="size-4" strokeWidth={1.5} aria-hidden />
+            <li>
+              <Link href="/shop" className="hover:text-sand-400">
+                {tPages("shop")}
+              </Link>
+            </li>
+            <ChevronRight className="size-4" strokeWidth={1.5} aria-hidden />
+            <li aria-current="page" className="text-bone-100">
+              {product.name}
+            </li>
+          </ol>
+        </nav>
+
+        <div className="grid gap-10 lg:grid-cols-2">
+          <Gallery images={product.images} name={product.name} />
+          <div>
+            <TechLabel>SKU {product.sku}</TechLabel>
+            <h1 className="mt-2 text-3xl lg:text-4xl" lang={product.contentLocale !== locale ? product.contentLocale : undefined}>
+              {product.name}
+            </h1>
+            {product.shortDescription ? (
+              <p className="mt-4 max-w-prose text-bone-300">{product.shortDescription}</p>
+            ) : null}
+            <div className="mt-8 rounded border border-graphite-700 bg-graphite-800 p-5">
+              <PurchasePanel
+                productId={product.id}
+                tiers={product.prices[currency]}
+                currency={currency}
+                vatRate={vatRate}
+                lowest30d={product.lowestPrice30d[currency]}
+                stockQty={product.stockQty}
+                allowPreorder={product.allowPreorder}
+                leadTimeOverride={product.leadTimeOverride}
+                defaultLeadTime={settings.leadTimeDays}
+              />
+            </div>
+            <p className="mt-4 text-sm text-bone-300">
+              <Link href="/wholesale" className="text-sand-400 underline underline-offset-4 hover:text-sand-300">
+                {t("wholesaleCta")}
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        {product.descriptionMd ? (
+          <Section id="description" title={t("description")}>
+            <div className="prose-doc text-bone-100">
+              <Markdown>{product.descriptionMd}</Markdown>
+            </div>
+          </Section>
+        ) : null}
+
+        <div className="grid gap-x-10 lg:grid-cols-2">
+          <Section id="specs" title={t("specs")}>
+            <div className="rounded border border-graphite-700 bg-graphite-800 px-4">
+              <SpecTable rows={specRows} />
+            </div>
+            {product.specs.length === 0 ? <p className="mt-3 text-sm text-bone-300">{t("specsMissing")}</p> : null}
+          </Section>
+
+          <Section id="in-the-box" title={t("inTheBox")}>
+            {product.inTheBox ? (
+              <ul className="space-y-2">
+                {product.inTheBox
+                  .split("\n")
+                  .map((line) => line.replace(/^[-*]\s*/, "").trim())
+                  .filter(Boolean)
+                  .map((line) => (
+                    <li key={line} className="flex gap-3 border-b border-graphite-700 pb-2">
+                      <span className="tech-label pt-0.5">—</span>
+                      {line}
+                    </li>
+                  ))}
+              </ul>
+            ) : (
+              <p className="text-bone-300">{t("infoPending")}</p>
+            )}
+          </Section>
+        </div>
+
+        <div className="grid gap-x-10 lg:grid-cols-2">
+          <Section id="documents" title={t("documents")}>
+            {product.documents.length ? (
+              <ul className="space-y-2">
+                {product.documents.map((doc) => (
+                  <li key={doc.url}>
+                    <a
+                      href={doc.url}
+                      download
+                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-olive-500"
+                    >
+                      <FileText className="size-5 text-olive-300" strokeWidth={1.5} aria-hidden />
+                      <span className="flex-1">
+                        {t(`documentKind.${doc.kind}`)}
+                        {doc.locale && doc.locale !== locale ? (
+                          <span className="ml-2 text-sm text-bone-300">({LOCALE_ENDONYMS[doc.locale]})</span>
+                        ) : null}
+                      </span>
+                      <span className="tech-label">PDF</span>
+                      <Download className="size-4 text-sand-400" strokeWidth={1.5} aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-bone-300">{t("documentsMissing")}</p>
+            )}
+          </Section>
+
+          <Section id="safety" title={t("safety")}>
+            <dl className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <dt className="tech-label mb-1">{t("manufacturer")}</dt>
+                <dd>
+                  <ContactBlock person={gpsr.manufacturer} pending={t("infoPending")} />
+                </dd>
+              </div>
+              <div>
+                <dt className="tech-label mb-1">{t("euResponsible")}</dt>
+                <dd>
+                  <ContactBlock person={euResponsible} pending={t("infoPending")} />
+                </dd>
+              </div>
+              <div>
+                <dt className="tech-label mb-1">{t("modelId")}</dt>
+                <dd className="font-mono">{gpsr.model_id || product.sku}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="tech-label mb-1">{t("warnings")}</dt>
+                <dd className={warnings ? "whitespace-pre-line" : "text-bone-300"}>{warnings ?? t("infoPending")}</dd>
+              </div>
+            </dl>
+          </Section>
+        </div>
+
+        {related.length ? (
+          <Section id="related" title={t("related")}>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((p) => (
+                <li key={p.id} className="flex">
+                  <CatalogCard product={p} currency={currency} vatRate={vatRate} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+      </Container>
+    </>
+  );
+}
