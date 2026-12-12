@@ -126,9 +126,7 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
               <div>
                 <dt>{t("length")}</dt>
                 <dd className={s.readoutBig}>
-                  <span ref={kmRef} className={s.odo} aria-hidden>
-                    {km}
-                  </span>
+                  <span ref={kmRef} className={s.odo} aria-hidden />
                   <small aria-hidden> km</small>
                   <span className="sr-only">{t("kmValue", { km })}</span>
                 </dd>
@@ -138,9 +136,7 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
                 <dd>
                   {weightText ? (
                     <>
-                      <span ref={kgRef} className={s.odo} aria-hidden>
-                        {weightText}
-                      </span>
+                      <span ref={kgRef} className={s.odo} aria-hidden />
                       <small aria-hidden> kg</small>
                       <span className="sr-only">{t("kgValue", { kg: weightText })}</span>
                     </>
@@ -154,9 +150,7 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
                 <dd>
                   {price != null ? (
                     <>
-                      <span ref={priceRef} className={s.odo} aria-hidden>
-                        {money(price)}
-                      </span>
+                      <span ref={priceRef} className={s.odo} aria-hidden />
                       <span className="sr-only">{money(price)}</span>
                       <small className={s.readoutNote}>
                         {business ? tP("plusVat", { rate: format.number(vatRate) }) : tP("inclVat", { rate: format.number(vatRate) })}

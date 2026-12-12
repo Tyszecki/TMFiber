@@ -234,9 +234,7 @@ export function SceneDistance({ spools }: { spools: SpoolData[] }) {
               {t("title")}
             </h2>
             <p className={s.distanceOdo} aria-hidden>
-              <span ref={odoRef} className={s.odo}>
-                0.0
-              </span>
+              <span ref={odoRef} className={s.odo} />
               <small>km</small>
             </p>
             <span ref={srRef} className="sr-only" />
