@@ -3,7 +3,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { AppLocale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import type { Currency } from "@/lib/pricing/money";
-import { sortTiers, type PriceTier } from "@/lib/pricing/tiers";
+import { baseTiers, type CountryPriceRow } from "@/lib/pricing/country-prices";
+import type { PriceTier } from "@/lib/pricing/tiers";
 import { publicStorageUrl } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Json } from "@/lib/supabase/database.types";
@@ -17,7 +18,7 @@ const LIST_SELECT = `
   lead_time_override_min_days, lead_time_override_max_days, sort_order, dimensions_mm,
   product_translations ( locale, name, slug, short_description ),
   product_images ( storage_path, alt, position ),
-  product_prices ( currency, min_qty, unit_net, compare_at_net )
+  product_prices ( currency, country, min_qty, unit_net, compare_at_net )
 ` as const;
 
 const DETAIL_SELECT = `
@@ -27,20 +28,15 @@ const DETAIL_SELECT = `
   product_translations ( locale, name, slug, short_description, description_md, in_the_box, seo_title, seo_description ),
   product_images ( storage_path, alt, position ),
   product_documents ( kind, locale, storage_path ),
-  product_prices ( currency, min_qty, unit_net, compare_at_net )
+  product_prices ( currency, country, min_qty, unit_net, compare_at_net )
 ` as const;
 
-type PriceRow = { currency: Currency; min_qty: number; unit_net: number; compare_at_net: number | null };
+type PriceRow = CountryPriceRow;
 type ImageRow = { storage_path: string; alt: Json; position: number };
 
+/** Base prices only: country prices apply in the cart/checkout once the delivery country is known. */
 function mapPrices(rows: PriceRow[]): Record<Currency, PriceTier[]> {
-  const byCurrency = (c: Currency) =>
-    sortTiers(
-      rows
-        .filter((r) => r.currency === c)
-        .map((r) => ({ minQty: r.min_qty, unitNet: r.unit_net, compareAtNet: r.compare_at_net })),
-    );
-  return { PLN: byCurrency("PLN"), EUR: byCurrency("EUR") };
+  return { PLN: baseTiers(rows, "PLN"), EUR: baseTiers(rows, "EUR") };
 }
 
 function mapImages(rows: ImageRow[], locale: AppLocale, fallbackAlt: string) {

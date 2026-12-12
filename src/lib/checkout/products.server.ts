@@ -2,7 +2,7 @@ import "server-only";
 import type { AppLocale } from "@/i18n/routing";
 import { pickTranslation } from "@/lib/catalog/localize";
 import type { Currency } from "@/lib/pricing/money";
-import { sortTiers } from "@/lib/pricing/tiers";
+import { tiersFor } from "@/lib/pricing/country-prices";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { PricedProduct } from "./calculate";
 
@@ -11,6 +11,8 @@ export async function loadPricedProducts(
   ids: string[],
   currency: Currency,
   locale: AppLocale,
+  /** Delivery country; a country price (if the product has one) replaces the base price. */
+  country: string | null = null,
 ): Promise<Map<string, PricedProduct>> {
   const unique = [...new Set(ids)].filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   if (!unique.length) return new Map();
@@ -20,7 +22,7 @@ export async function loadPricedProducts(
     .select(
       `id, sku, weight_kg, stock_qty, allow_preorder, lead_time_override_min_days, lead_time_override_max_days,
        product_translations ( locale, name ),
-       product_prices ( currency, min_qty, unit_net, compare_at_net )`,
+       product_prices ( currency, country, min_qty, unit_net, compare_at_net )`,
     )
     .in("id", unique)
     .eq("status", "active");
@@ -40,11 +42,7 @@ export async function loadPricedProducts(
           p.lead_time_override_min_days != null && p.lead_time_override_max_days != null
             ? { min: p.lead_time_override_min_days, max: p.lead_time_override_max_days }
             : null,
-        tiers: sortTiers(
-          p.product_prices
-            .filter((r) => r.currency === currency)
-            .map((r) => ({ minQty: r.min_qty, unitNet: r.unit_net, compareAtNet: r.compare_at_net })),
-        ),
+        tiers: tiersFor(p.product_prices, currency, country),
       };
       return [p.id, product];
     }),

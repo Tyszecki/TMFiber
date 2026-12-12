@@ -71,6 +71,7 @@ export default async function AdminProduct({ params }: PageProps<"/[locale]/admi
               <label className="flex items-center gap-2 self-end text-sm"><input type="checkbox" name="allow_preorder" defaultChecked={p.allow_preorder} className="accent-sand-400" /> {t("products.allowPreorder")}</label>
             </div>
             <p className="text-xs text-bone-300">{t("products.leadHint")}</p>
+            <p className="text-xs text-bone-300">{t("products.stockHint")}</p>
           </ActionForm>
         </Card>
 
@@ -78,8 +79,14 @@ export default async function AdminProduct({ params }: PageProps<"/[locale]/admi
           <PriceEditor
             productId={p.id}
             initial={[...p.product_prices]
-              .sort((a, b) => a.currency.localeCompare(b.currency) || a.min_qty - b.min_qty)
-              .map((r) => ({ currency: r.currency, min_qty: String(r.min_qty), unit_net: major(r.unit_net), compare_at_net: major(r.compare_at_net) }))}
+              .sort((a, b) => (a.country ?? "").localeCompare(b.country ?? "") || a.currency.localeCompare(b.currency) || a.min_qty - b.min_qty)
+              .map((r) => ({
+                currency: r.currency,
+                country: r.country ?? "",
+                min_qty: String(r.min_qty),
+                unit_net: major(r.unit_net),
+                compare_at_net: major(r.compare_at_net),
+              }))}
           />
         </Card>
       </div>

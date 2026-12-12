@@ -432,6 +432,7 @@ export type Database = {
           min_qty: number;
           unit_net: number;
           valid_from: string;
+          country: string | null;
         };
         Insert: {
           id?: never;
@@ -440,6 +441,7 @@ export type Database = {
           min_qty?: number;
           unit_net: number;
           valid_from?: string;
+          country?: string | null;
         };
         Update: {
           id?: never;
@@ -448,6 +450,7 @@ export type Database = {
           min_qty?: number;
           unit_net?: number;
           valid_from?: string;
+          country?: string | null;
         };
         Relationships: [
           {
@@ -539,6 +542,7 @@ export type Database = {
           compare_at_net: number | null;
           created_at: string;
           updated_at: string;
+          country: string | null;
         };
         Insert: {
           id?: string;
@@ -549,6 +553,7 @@ export type Database = {
           compare_at_net?: number | null;
           created_at?: string;
           updated_at?: string;
+          country?: string | null;
         };
         Update: {
           id?: string;
@@ -559,6 +564,7 @@ export type Database = {
           compare_at_net?: number | null;
           created_at?: string;
           updated_at?: string;
+          country?: string | null;
         };
         Relationships: [
           {

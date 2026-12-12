@@ -166,3 +166,14 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     `telegram`, `contact_form`).
   - Google Search Console / Bing: znacznik weryfikacyjny z `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`
     (alternatywnie weryfikacja rekordem TXT w DNS w OVH).
+- 2026-12-12 – **Produkty w panelu: ceny dla krajów, szybka zmiana stanu** (wątek „Dodać zarządzanie produktami w panelu”):
+  - Cena podstawowa („Wszystkie kraje”) w PLN i EUR, jak dotąd. Dodatkowo opcjonalna cena dla wybranego kraju dostawy
+    (`product_prices.country`). Jeśli produkt ma cenę dla kraju, w koszyku i zamówieniu z dostawą do tego kraju
+    obowiązuje wyłącznie ona (wszystkie progi ilościowe tego kraju), w przeciwnym razie cena podstawowa.
+  - Waluta nadal wynika z kraju (Polska – PLN, reszta – EUR), więc cena kraju jest zawsze w tej walucie. Nowe waluty
+    (np. USD, UAH) wymagałyby zmian w Stripe, fakturach i stawkach wysyłki – na razie nie.
+  - Strona produktu i listy pokazują cenę podstawową (kraj klienta nie jest jeszcze znany); najniższa cena z 30 dni
+    (Omnibus) liczona tylko z ceny podstawowej. Przełącznik „Ceny na stronie” działa bez zmian.
+  - Nowy produkt: SKU, typ i nazwa po polsku (adres strony tworzony automatycznie), zapis jako szkic.
+  - Lista produktów: stan magazynu i „przedsprzedaż” do zmiany bezpośrednio w tabeli, kolumna „Na stronie” pokazuje,
+    co widzi klient (Na stanie / Przedsprzedaż / Chwilowo niedostępny).

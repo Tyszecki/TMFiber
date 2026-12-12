@@ -1,74 +1,146 @@
 "use client";
 
 import { useAdminT } from "./use-admin-t";
-import { Plus, Trash2 } from "lucide-react";
-import { useActionState, useState, useTransition } from "react";
+import { Check, Plus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useActionState, useMemo, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { locales } from "@/i18n/routing";
 import type { ActionState } from "@/lib/admin/actions/orders";
-import { addProductDocumentAction, addProductImageAction, savePricesAction, saveSpecsAndGpsrAction } from "@/lib/admin/actions/products";
+import { addProductDocumentAction, addProductImageAction, savePricesAction, saveSpecsAndGpsrAction, saveStockAction } from "@/lib/admin/actions/products";
+import { DEFAULT_ALLOWED_COUNTRIES } from "@/lib/countries";
+import { currencyForCountry } from "@/lib/pricing/money";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { inputCls, textareaCls } from "./action-form";
 
-type PriceRow = { key: number; currency: "PLN" | "EUR"; min_qty: string; unit_net: string; compare_at_net: string };
+type PriceRow = { key: number; currency: "PLN" | "EUR"; country: string; min_qty: string; unit_net: string; compare_at_net: string };
 
 function Result({ state }: { state: ActionState }) {
   const t = useAdminT("common");
+  const tErr = useTranslations("Admin.errors" as never) as unknown as { (k: string): string; has: (k: string) => boolean };
   if (state.status === "ok") return <span className="text-sm text-success-text">{t("saved")}</span>;
-  if (state.status === "error") return <span className="text-sm text-danger-text">{t("error")}: {state.message}</span>;
+  if (state.status === "error") {
+    const m = state.message;
+    return <span className="text-sm text-danger-text">{t("error")}: {m && tErr.has(m) ? tErr(m) : m}</span>;
+  }
   return null;
+}
+
+/** Countries a price can be set for (default shipping list), sorted by Polish name, Poland first. */
+function useCountryOptions() {
+  return useMemo(() => {
+    const names = new Intl.DisplayNames(["pl"], { type: "region" });
+    return [...DEFAULT_ALLOWED_COUNTRIES]
+      .map((code) => ({ code, name: names.of(code) ?? code }))
+      .sort((a, b) => (a.code === "PL" ? -1 : b.code === "PL" ? 1 : a.name.localeCompare(b.name, "pl")));
+  }, []);
 }
 
 export function PriceEditor({ productId, initial }: { productId: string; initial: Omit<PriceRow, "key">[] }) {
   const t = useAdminT("products");
+  const countries = useCountryOptions();
   const [rows, setRows] = useState<PriceRow[]>(initial.map((r, i) => ({ ...r, key: i })));
   const [state, action, pending] = useActionState(savePricesAction, { status: "idle" } as ActionState);
   const update = (key: number, patch: Partial<PriceRow>) => setRows(rows.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+  const setCountry = (key: number, country: string) =>
+    update(key, country ? { country, currency: currencyForCountry(country) } : { country });
+  const addRow = (country: string) =>
+    setRows([...rows, { key: Date.now(), country, currency: country ? currencyForCountry(country) : "PLN", min_qty: "1", unit_net: "", compare_at_net: "" }]);
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="product_id" value={productId} />
       {rows.map((r) => (
         <input key={`h${r.key}`} type="hidden" name="row" value={JSON.stringify(r)} />
       ))}
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-bone-300">
-            <th className="font-normal">{t("currency")}</th>
-            <th className="font-normal">{t("minQty")}</th>
-            <th className="font-normal">{t("unitNet")}</th>
-            <th className="font-normal">{t("compareAt")}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.key}>
-              <td className="pr-2 py-1">
-                <select aria-label={t("currency")} value={r.currency} onChange={(e) => update(r.key, { currency: e.target.value as "PLN" | "EUR" })} className={inputCls}>
-                  <option>PLN</option>
-                  <option>EUR</option>
-                </select>
-              </td>
-              <td className="pr-2 py-1"><input aria-label={t("minQty")} type="number" min={1} value={r.min_qty} onChange={(e) => update(r.key, { min_qty: e.target.value })} className={inputCls} /></td>
-              <td className="pr-2 py-1"><input aria-label={t("unitNet")} inputMode="decimal" value={r.unit_net} onChange={(e) => update(r.key, { unit_net: e.target.value })} className={inputCls} /></td>
-              <td className="pr-2 py-1"><input aria-label={t("compareAt")} inputMode="decimal" value={r.compare_at_net} onChange={(e) => update(r.key, { compare_at_net: e.target.value })} className={inputCls} /></td>
-              <td className="py-1">
-                <button type="button" aria-label={t("removeRow")} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} className="p-2 text-bone-300 hover:text-danger-text">
-                  <Trash2 className="size-4" strokeWidth={1.5} aria-hidden />
-                </button>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr className="text-left text-bone-300">
+              <th className="font-normal">{t("country")}</th>
+              <th className="w-24 font-normal">{t("currency")}</th>
+              <th className="w-24 font-normal">{t("minQty")}</th>
+              <th className="font-normal">{t("unitNet")}</th>
+              <th className="font-normal">{t("compareAt")}</th>
+              <th />
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key}>
+                <td className="py-1 pr-2">
+                  <select aria-label={t("country")} value={r.country} onChange={(e) => setCountry(r.key, e.target.value)} className={inputCls}>
+                    <option value="">{t("allCountries")}</option>
+                    {countries.map((c) => (
+                      <option key={c.code} value={c.code}>{c.name}</option>
+                    ))}
+                  </select>
+                </td>
+                <td className="py-1 pr-2">
+                  <select
+                    aria-label={t("currency")}
+                    value={r.currency}
+                    disabled={!!r.country}
+                    onChange={(e) => update(r.key, { currency: e.target.value as "PLN" | "EUR" })}
+                    className={`${inputCls} disabled:opacity-60`}
+                  >
+                    <option>PLN</option>
+                    <option>EUR</option>
+                  </select>
+                </td>
+                <td className="py-1 pr-2"><input aria-label={t("minQty")} type="number" min={1} value={r.min_qty} onChange={(e) => update(r.key, { min_qty: e.target.value })} className={inputCls} /></td>
+                <td className="py-1 pr-2"><input aria-label={t("unitNet")} inputMode="decimal" value={r.unit_net} onChange={(e) => update(r.key, { unit_net: e.target.value })} className={inputCls} /></td>
+                <td className="py-1 pr-2"><input aria-label={t("compareAt")} inputMode="decimal" value={r.compare_at_net} onChange={(e) => update(r.key, { compare_at_net: e.target.value })} className={inputCls} /></td>
+                <td className="py-1">
+                  <button type="button" aria-label={t("removeRow")} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} className="p-2 text-bone-300 hover:text-danger-text">
+                    <Trash2 className="size-4" strokeWidth={1.5} aria-hidden />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="text-xs text-bone-300">{t("pricesHint")}</p>
+      <p className="text-xs text-bone-300">{t("countryPricesHint")}</p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" variant="ghost" size="sm" onClick={() => setRows([...rows, { key: Date.now(), currency: "PLN", min_qty: "1", unit_net: "", compare_at_net: "" }])}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => addRow("")}>
           <Plus strokeWidth={1.5} aria-hidden /> {t("addTier")}
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => addRow("UA")}>
+          <Plus strokeWidth={1.5} aria-hidden /> {t("addCountryPrice")}
         </Button>
         <Button type="submit" variant="secondary" size="sm" disabled={pending}>{t("savePrices")}</Button>
         <Result state={state} />
       </div>
+    </form>
+  );
+}
+
+/** Stock quantity and "accept orders beyond stock" for one product, saved from the product list. */
+export function StockQuickForm({ id, stockQty, allowPreorder }: { id: string; stockQty: number; allowPreorder: boolean }) {
+  const t = useAdminT("products");
+  const [state, action, pending] = useActionState(saveStockAction, { status: "idle" } as ActionState);
+  return (
+    <form action={action} className="flex flex-wrap items-center justify-end gap-2">
+      <input type="hidden" name="id" value={id} />
+      <input
+        name="stock_qty"
+        type="number"
+        min={0}
+        step={1}
+        defaultValue={stockQty}
+        aria-label={t("stock")}
+        className="h-8 w-20 rounded border border-graphite-700 bg-graphite-950 px-2 text-right font-mono text-sm text-bone-100 focus-visible:border-sand-400"
+      />
+      <label className="flex items-center gap-1 text-xs text-bone-300">
+        <input type="checkbox" name="allow_preorder" defaultChecked={allowPreorder} className="accent-sand-400" />
+        {t("preorderShort")}
+      </label>
+      <Button type="submit" variant="ghost" size="sm" disabled={pending}>{t("saveStock")}</Button>
+      <span role="status" className="w-4">
+        {state.status === "ok" ? <Check className="size-4 text-success-text" strokeWidth={1.5} aria-label={t("savedShort")} /> : null}
+        {state.status === "error" ? <span className="text-xs text-danger-text">{t("stockError")}</span> : null}
+      </span>
     </form>
   );
 }

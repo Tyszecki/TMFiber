@@ -39,6 +39,7 @@ export async function quoteOrder(req: QuoteRequest, settings: PublicSettings): P
     req.lines.map((l) => l.productId),
     currency,
     req.locale,
+    req.country,
   );
   return calculateOrder({
     requested: req.lines,
