@@ -16,8 +16,8 @@ const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
 
 function niceMax(v: number) {
   if (v <= 5) return 5;
-  const pow = 10 ** Math.floor(Math.log10(v));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s * 4 >= v) ?? 10 * pow;
+  const pow = 10 ** Math.floor(Math.log10(v / 4));
+  const step = [1, 2, 2.5, 3, 5, 10].map((m) => m * pow).find((s) => s * 4 >= v) ?? 10 * pow;
   return step * 4;
 }
 
