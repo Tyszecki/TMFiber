@@ -129,5 +129,5 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 
 ## E-maile logowania (12.12.2026)
 - Nadawca e-maili Supabase Auth: `TMFiber <no-reply@tmfiber.pl>` przez SMTP Resend (ten sam dostawca co e-maile zamówień).
-- Szablony Auth w `supabase/templates/` (pl, uk, reszta en), język z `user_metadata.locale` zapisanego przy rejestracji.
+- Szablony Auth w `supabase/templates/` (ciemny motyw jak strona, duże logo, pasek ze zdjęciem Spool Case; pl, uk, reszta en), język z `user_metadata.locale` zapisanego przy rejestracji.
   Temat dwujęzyczny (pl/en), bo Supabase ma jeden temat na szablon.

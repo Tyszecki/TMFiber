@@ -19,7 +19,7 @@ Supabase domyślnie wysyła e-maile ze swojego serwera, ze swojego adresu i z an
 
 ## 2. Treść: szablony
 
-Gotowe szablony są w `supabase/templates/` (generator: `node scripts/generate-auth-emails.mjs`).
+Gotowe szablony są w `supabase/templates/` (obrazki: `public/email/`, ładowane z www.tmfiber.pl – działają po wdrożeniu na produkcję) (generator: `node scripts/generate-auth-emails.mjs`).
 Język wybierany jest automatycznie: polski, ukraiński, a dla pozostałych krajów angielski.
 
 Supabase → **Authentication → Emails → Templates**. Dla każdej zakładki wkleić temat (z `subjects.json`) i treść:
