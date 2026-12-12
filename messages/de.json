@@ -78,8 +78,77 @@
       "title": "Glasfaserspulen und Module zur Steuerung unbemannter Fahrzeuge",
       "subtitle": "Spulen mit 1 bis 90 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
       "ctaShop": "Spulen ansehen",
-      "ctaWholesale": "Großhandelsanfrage",
-      "imageAlt": "Spulengehäuse Spool Case by TMFiber in Olivgrün"
+      "ctaWholesale": "Großhandelsanfrage"
+    },
+    "journey": {
+      "subtitle": "Spulen von 1 bis 90 km sowie Bordmodule sky und Bodenmodule ground. In Polen montiert, verkauft von einem polnischen Unternehmen mit Rechnung inkl. MwSt.",
+      "ctaGuide": "Spulenlänge wählen",
+      "hintStart": "Nach unten scrollen",
+      "hintStartSub": "Die Drohne startet von der Station",
+      "hintNext": "Weiter scrollen",
+      "hintNextSub": "Schritt {n} von 5",
+      "skip": "Animation überspringen",
+      "sceneLabel": "Illustration: Eine Drohne startet von der Bodenstation, hinter ihr wickelt sich die Glasfaser ab",
+      "stepsLabel": "Schritte der Präsentation",
+      "hud": {
+        "example": "Beispiel: Spule 30 km",
+        "distance": "Distanz",
+        "spool": "Auf der Spule",
+        "link": "EM-Störungen",
+        "linkValue": "Kein Einfluss"
+      },
+      "steps": {
+        "ground": {
+          "track": "Station",
+          "kicker": "Bodenmodul ground",
+          "title": "Die Verbindung beginnt beim Bediener",
+          "text": "Das Bodenmodul ground im Metallgehäuse steht am Bedienplatz. Es empfängt das Signal aus der Glasfaser und gibt Video, Daten und Steuerung an die Geräte der Bodenstation weiter.",
+          "fact1": "Video BNC und IP HD",
+          "fact2": "RJ45 100 Mbit/s",
+          "fact3": "CRSF-PPM, SBUS-PPM",
+          "fact4": "DC 5–27 V, XT60"
+        },
+        "spool": {
+          "track": "Spule",
+          "kicker": "Glasfaserspule",
+          "title": "Die Faser wickelt sich im Flug ab",
+          "text": "Die Faser läuft während des Flugs von der Spule ab. Die G.657A2-Faser ist biegeunempfindlich, eine Ummantelung aus Kevlar, PVC und Harz schützt sie unter rauen Bedingungen.",
+          "fact1": "G.657A2, 0,25 mm",
+          "fact2": "typ. 0,185 dB/km bei 1550 nm",
+          "fact3": "80 g/km",
+          "fact4": "FC/FC-Stecker"
+        },
+        "sky": {
+          "track": "Bord",
+          "kicker": "Bordmodul sky",
+          "title": "35 Gramm an Bord",
+          "text": "Das Modul sky wandelt elektrische in optische Signale um: Ethernet-Daten, analoges Video und TTL-Steuersignale. Die Verbindung ist vollständig immun gegen elektromagnetische Störungen.",
+          "fact1": "35 g",
+          "fact2": "70 × 50 × 16 mm",
+          "fact3": "DC 5–27 V",
+          "fact4": "SBUS, CRSF"
+        },
+        "range": {
+          "track": "Reichweite",
+          "kicker": "Spulenlängen",
+          "title": "Von 1 bis 90 km",
+          "text": "Spulen von 1 bis 90 km in 15 Längen. Die Reichweite hängt von den Endgeräten und der Dämpfung der verwendeten Spule ab.",
+          "fact1": "15 Längen",
+          "fact2": "1–90 km",
+          "fact3": "ca. 800.000 km",
+          "fact4": "Beste Verfügbarkeit: 25, 30, 35 km"
+        },
+        "order": {
+          "track": "Bestellung",
+          "kicker": "Polnisches Produkt",
+          "title": "Polnisches Unternehmen, polnische Rechnung",
+          "text": "Spulen und Module werden in Polen montiert. Vertrag mit einem polnischen Unternehmen, Rechnung mit MwSt. zu jeder Bestellung und Versand in die Europäische Union, in die Ukraine und in NATO-Länder.",
+          "fact1": "In Polen montiert",
+          "fact2": "Rechnung mit MwSt.",
+          "fact3": "Lieferzeit {min}–{max} Tage",
+          "fact4": "Versand: EU, Ukraine, NATO"
+        }
+      }
     },
     "benefits": {
       "label": "Vorteile",

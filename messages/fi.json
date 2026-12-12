@@ -78,8 +78,77 @@
       "title": "Valokuitukelat ja moduulit miehittämättömien alusten ohjaukseen",
       "subtitle": "Kelat 1–90 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
       "ctaShop": "Katso kelat",
-      "ctaWholesale": "Tukkutarjouspyyntö",
-      "imageAlt": "Spool Case by TMFiber -kelakotelo oliivinvihreänä"
+      "ctaWholesale": "Tukkutarjouspyyntö"
+    },
+    "journey": {
+      "subtitle": "Kelat 1–90 km sekä ilmamoduulit sky ja maamoduulit ground. Koottu Puolassa, myyjänä puolalainen yritys ja ALV-lasku.",
+      "ctaGuide": "Valitse kelan pituus",
+      "hintStart": "Vieritä alas",
+      "hintStartSub": "Drooni nousee asemalta",
+      "hintNext": "Vieritä eteenpäin",
+      "hintNextSub": "Vaihe {n}/5",
+      "skip": "Ohita animaatio",
+      "sceneLabel": "Kuva: drooni nousee maa-asemalta ja valokuitu purkautuu sen perässä",
+      "stepsLabel": "Esittelyn vaiheet",
+      "hud": {
+        "example": "Esimerkki: 30 km:n kela",
+        "distance": "Matka",
+        "spool": "Kelalla",
+        "link": "EM-häiriöt",
+        "linkValue": "Ei vaikutusta"
+      },
+      "steps": {
+        "ground": {
+          "track": "Asema",
+          "kicker": "Maamoduuli ground",
+          "title": "Yhteys alkaa operaattorilta",
+          "text": "Metallikoteloinen maamoduuli ground on operaattorin työpisteellä. Se vastaanottaa signaalin valokuidusta ja välittää videon, datan ja ohjauksen maa-aseman laitteille.",
+          "fact1": "Video BNC ja IP HD",
+          "fact2": "RJ45 100 Mbit/s",
+          "fact3": "CRSF-PPM, SBUS-PPM",
+          "fact4": "DC 5–27 V, XT60"
+        },
+        "spool": {
+          "track": "Kela",
+          "kicker": "Valokuitukela",
+          "title": "Kuitu purkautuu lennon aikana",
+          "text": "Kuitu purkautuu kelalta lennon aikana. G.657A2-kuitu kestää taivutusta, ja kevlarista, PVC:stä ja hartsista tehty vaippa suojaa sitä vaativissa olosuhteissa.",
+          "fact1": "G.657A2, 0,25 mm",
+          "fact2": "tyyp. 0,185 dB/km 1550 nm:ssä",
+          "fact3": "80 g/km",
+          "fact4": "FC/FC-liittimet"
+        },
+        "sky": {
+          "track": "Ilmassa",
+          "kicker": "Ilmamoduuli sky",
+          "title": "35 grammaa ilmassa",
+          "text": "Moduuli sky muuntaa sähköiset signaalit optisiksi: Ethernet-datan, analogisen videon ja TTL-ohjaussignaalit. Yhteys on täysin immuuni sähkömagneettisille häiriöille.",
+          "fact1": "35 g",
+          "fact2": "70 × 50 × 16 mm",
+          "fact3": "DC 5–27 V",
+          "fact4": "SBUS, CRSF"
+        },
+        "range": {
+          "track": "Kantama",
+          "kicker": "Kelojen pituudet",
+          "title": "1–90 km",
+          "text": "Kelat 1–90 km, 15 eri pituutta. Kantama riippuu päätelaitteista ja käytetyn kelan vaimennuksesta.",
+          "fact1": "15 pituutta",
+          "fact2": "1–90 km",
+          "fact3": "n. 800 000 km",
+          "fact4": "Paras saatavuus: 25, 30, 35 km"
+        },
+        "order": {
+          "track": "Tilaus",
+          "kicker": "Puolalainen tuote",
+          "title": "Puolalainen yritys, puolalainen lasku",
+          "text": "Kelat ja moduulit kootaan Puolassa. Sopimus puolalaisen yrityksen kanssa, ALV-lasku jokaisesta tilauksesta ja toimitus EU:hun, Ukrainaan ja Nato-maihin.",
+          "fact1": "Koottu Puolassa",
+          "fact2": "ALV-lasku",
+          "fact3": "Toimitusaika {min}–{max} päivää",
+          "fact4": "Toimitus: EU, Ukraina, Nato"
+        }
+      }
     },
     "benefits": {
       "label": "Edut",

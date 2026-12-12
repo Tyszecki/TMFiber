@@ -78,8 +78,77 @@
       "title": "Fiberoptiska spolar och moduler för styrning av obemannade farkoster",
       "subtitle": "Spolar på 1 till 90 km samt luftburna moduler och markmoduler. Försäljning till tillverkare, företag, myndigheter och privatpersoner i Polen, Europeiska unionen, Ukraina och Natoländer.",
       "ctaShop": "Se spolar",
-      "ctaWholesale": "Grossistförfrågan",
-      "imageAlt": "Spolhölje Spool Case by TMFiber i olivgrönt"
+      "ctaWholesale": "Grossistförfrågan"
+    },
+    "journey": {
+      "subtitle": "Spolar från 1 till 90 km samt luftburna moduler sky och markmoduler ground. Monterade i Polen och sålda av ett polskt företag med momsfaktura.",
+      "ctaGuide": "Välj spollängd",
+      "hintStart": "Scrolla nedåt",
+      "hintStartSub": "Drönaren lyfter från stationen",
+      "hintNext": "Scrolla vidare",
+      "hintNextSub": "Steg {n} av 5",
+      "skip": "Hoppa över animationen",
+      "sceneLabel": "Illustration: en drönare lyfter från markstationen och fibern rullas ut bakom den",
+      "stepsLabel": "Presentationens steg",
+      "hud": {
+        "example": "Exempel: spole 30 km",
+        "distance": "Distans",
+        "spool": "På spolen",
+        "link": "EM-störningar",
+        "linkValue": "Ingen påverkan"
+      },
+      "steps": {
+        "ground": {
+          "track": "Station",
+          "kicker": "Markmodul ground",
+          "title": "Länken börjar hos operatören",
+          "text": "Markmodulen ground i metallhölje står vid operatörsplatsen. Den tar emot signalen från fibern och skickar video, data och styrning vidare till markstationens utrustning.",
+          "fact1": "Video BNC och IP HD",
+          "fact2": "RJ45 100 Mbit/s",
+          "fact3": "CRSF-PPM, SBUS-PPM",
+          "fact4": "DC 5–27 V, XT60"
+        },
+        "spool": {
+          "track": "Spole",
+          "kicker": "Fiberoptisk spole",
+          "title": "Fibern rullas ut under flygning",
+          "text": "Fibern matas ut från spolen under flygningen. G.657A2-fibern är böjtålig och en mantel av kevlar, PVC och harts skyddar den under svåra förhållanden.",
+          "fact1": "G.657A2, 0,25 mm",
+          "fact2": "typ. 0,185 dB/km vid 1550 nm",
+          "fact3": "80 g/km",
+          "fact4": "FC/FC-kontakter"
+        },
+        "sky": {
+          "track": "Ombord",
+          "kicker": "Luftburen modul sky",
+          "title": "35 gram ombord",
+          "text": "Modulen sky omvandlar elektriska signaler till optiska: Ethernetdata, analog video och TTL-styrsignaler. Länken är helt immun mot elektromagnetiska störningar.",
+          "fact1": "35 g",
+          "fact2": "70 × 50 × 16 mm",
+          "fact3": "DC 5–27 V",
+          "fact4": "SBUS, CRSF"
+        },
+        "range": {
+          "track": "Räckvidd",
+          "kicker": "Spollängder",
+          "title": "Från 1 till 90 km",
+          "text": "Spolar från 1 till 90 km i 15 längder. Räckvidden beror på slututrustningen och dämpningen i den använda spolen.",
+          "fact1": "15 längder",
+          "fact2": "1–90 km",
+          "fact3": "ca 800 000 km",
+          "fact4": "Bäst tillgänglighet: 25, 30, 35 km"
+        },
+        "order": {
+          "track": "Beställning",
+          "kicker": "Polsk produkt",
+          "title": "Polskt företag, polsk faktura",
+          "text": "Spolar och moduler monteras i Polen. Avtal med ett polskt företag, momsfaktura till varje beställning och leverans till EU, Ukraina och Nato-länder.",
+          "fact1": "Monterad i Polen",
+          "fact2": "Faktura med moms",
+          "fact3": "Leveranstid {min}–{max} dagar",
+          "fact4": "Leverans: EU, Ukraina, Nato"
+        }
+      }
     },
     "benefits": {
       "label": "Fördelar",

@@ -78,8 +78,77 @@
       "title": "Bobines de fibre optique et modules pour le pilotage de véhicules sans pilote",
       "subtitle": "Bobines de 1 à 90 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
       "ctaShop": "Voir les bobines",
-      "ctaWholesale": "Demande de devis",
-      "imageAlt": "Boîtier de bobine Spool Case by TMFiber vert olive"
+      "ctaWholesale": "Demande de devis"
+    },
+    "journey": {
+      "subtitle": "Bobines de 1 à 90 km, modules embarqués sky et modules au sol ground. Assemblés en Pologne, vendus par une entreprise polonaise avec facture TVA.",
+      "ctaGuide": "Choisir la longueur de bobine",
+      "hintStart": "Faire défiler vers le bas",
+      "hintStartSub": "Le drone décolle de la station",
+      "hintNext": "Continuer à défiler",
+      "hintNextSub": "Étape {n} sur 5",
+      "skip": "Passer l’animation",
+      "sceneLabel": "Illustration : un drone décolle de la station au sol et la fibre se déroule derrière lui",
+      "stepsLabel": "Étapes de la présentation",
+      "hud": {
+        "example": "Exemple : bobine de 30 km",
+        "distance": "Distance",
+        "spool": "Sur la bobine",
+        "link": "Perturbations EM",
+        "linkValue": "Sans effet"
+      },
+      "steps": {
+        "ground": {
+          "track": "Station",
+          "kicker": "Module au sol ground",
+          "title": "La liaison commence chez l’opérateur",
+          "text": "Le module ground, dans un boîtier métallique, se trouve au poste de l’opérateur. Il reçoit le signal de la fibre et transmet la vidéo, les données et la commande aux équipements de la station au sol.",
+          "fact1": "Vidéo BNC et IP HD",
+          "fact2": "RJ45 100 Mbit/s",
+          "fact3": "CRSF-PPM, SBUS-PPM",
+          "fact4": "DC 5–27 V, XT60"
+        },
+        "spool": {
+          "track": "Bobine",
+          "kicker": "Bobine de fibre optique",
+          "title": "La fibre se déroule en vol",
+          "text": "La fibre se dévide de la bobine pendant le vol. La fibre G.657A2 est insensible aux courbures et une gaine en Kevlar, PVC et résine la protège en conditions difficiles.",
+          "fact1": "G.657A2, 0,25 mm",
+          "fact2": "typ. 0,185 dB/km à 1550 nm",
+          "fact3": "80 g/km",
+          "fact4": "Connecteurs FC/FC"
+        },
+        "sky": {
+          "track": "Bord",
+          "kicker": "Module embarqué sky",
+          "title": "35 grammes à bord",
+          "text": "Le module sky convertit les signaux électriques en signaux optiques : données Ethernet, vidéo analogique et signaux de commande TTL. La liaison est totalement insensible aux perturbations électromagnétiques.",
+          "fact1": "35 g",
+          "fact2": "70 × 50 × 16 mm",
+          "fact3": "DC 5–27 V",
+          "fact4": "SBUS, CRSF"
+        },
+        "range": {
+          "track": "Portée",
+          "kicker": "Longueurs de bobine",
+          "title": "De 1 à 90 km",
+          "text": "Des bobines de 1 à 90 km en 15 longueurs. La portée dépend des équipements terminaux et de l’atténuation de la bobine utilisée.",
+          "fact1": "15 longueurs",
+          "fact2": "1–90 km",
+          "fact3": "env. 800 000 km",
+          "fact4": "Meilleure disponibilité : 25, 30, 35 km"
+        },
+        "order": {
+          "track": "Commande",
+          "kicker": "Produit polonais",
+          "title": "Entreprise polonaise, facture polonaise",
+          "text": "Les bobines et les modules sont assemblés en Pologne. Contrat avec une entreprise polonaise, facture avec TVA pour chaque commande et livraison dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
+          "fact1": "Assemblé en Pologne",
+          "fact2": "Facture avec TVA",
+          "fact3": "Délai {min}–{max} jours",
+          "fact4": "Livraison : UE, Ukraine, OTAN"
+        }
+      }
     },
     "benefits": {
       "label": "Avantages",

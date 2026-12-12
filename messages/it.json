@@ -78,8 +78,77 @@
       "title": "Bobine in fibra ottica e moduli per il controllo di veicoli senza pilota",
       "subtitle": "Bobine da 1 a 90 km di lunghezza, moduli di bordo e di terra. Vendita a produttori, aziende, enti e privati in Polonia, nell’Unione europea, in Ucraina e nei paesi NATO.",
       "ctaShop": "Vedi le bobine",
-      "ctaWholesale": "Richiesta all’ingrosso",
-      "imageAlt": "Custodia per bobina Spool Case by TMFiber verde oliva"
+      "ctaWholesale": "Richiesta all’ingrosso"
+    },
+    "journey": {
+      "subtitle": "Bobine da 1 a 90 km, moduli di bordo sky e moduli di terra ground. Assemblati in Polonia, venduti da un’azienda polacca con fattura IVA.",
+      "ctaGuide": "Scegli la lunghezza della bobina",
+      "hintStart": "Scorri verso il basso",
+      "hintStartSub": "Il drone decolla dalla stazione",
+      "hintNext": "Continua a scorrere",
+      "hintNextSub": "Passo {n} di 5",
+      "skip": "Salta l’animazione",
+      "sceneLabel": "Illustrazione: un drone decolla dalla stazione di terra e la fibra si srotola dietro di lui",
+      "stepsLabel": "Passi della presentazione",
+      "hud": {
+        "example": "Esempio: bobina da 30 km",
+        "distance": "Distanza",
+        "spool": "Sulla bobina",
+        "link": "Interferenze EM",
+        "linkValue": "Nessun effetto"
+      },
+      "steps": {
+        "ground": {
+          "track": "Stazione",
+          "kicker": "Modulo di terra ground",
+          "title": "Il collegamento parte dall’operatore",
+          "text": "Il modulo ground in custodia metallica si trova alla postazione dell’operatore. Riceve il segnale dalla fibra e trasmette video, dati e comandi alle apparecchiature della stazione di terra.",
+          "fact1": "Video BNC e IP HD",
+          "fact2": "RJ45 100 Mbit/s",
+          "fact3": "CRSF-PPM, SBUS-PPM",
+          "fact4": "DC 5–27 V, XT60"
+        },
+        "spool": {
+          "track": "Bobina",
+          "kicker": "Bobina in fibra ottica",
+          "title": "La fibra si srotola in volo",
+          "text": "La fibra si svolge dalla bobina durante il volo. La fibra G.657A2 è insensibile alle curvature e una guaina in Kevlar, PVC e resina la protegge in condizioni difficili.",
+          "fact1": "G.657A2, 0,25 mm",
+          "fact2": "tip. 0,185 dB/km a 1550 nm",
+          "fact3": "80 g/km",
+          "fact4": "Connettori FC/FC"
+        },
+        "sky": {
+          "track": "Bordo",
+          "kicker": "Modulo di bordo sky",
+          "title": "35 grammi a bordo",
+          "text": "Il modulo sky converte i segnali elettrici in ottici: dati Ethernet, video analogico e segnali di controllo TTL. Il collegamento è completamente immune alle interferenze elettromagnetiche.",
+          "fact1": "35 g",
+          "fact2": "70 × 50 × 16 mm",
+          "fact3": "DC 5–27 V",
+          "fact4": "SBUS, CRSF"
+        },
+        "range": {
+          "track": "Portata",
+          "kicker": "Lunghezze delle bobine",
+          "title": "Da 1 a 90 km",
+          "text": "Bobine da 1 a 90 km in 15 lunghezze. La portata dipende dalle apparecchiature terminali e dall’attenuazione della bobina utilizzata.",
+          "fact1": "15 lunghezze",
+          "fact2": "1–90 km",
+          "fact3": "circa 800.000 km",
+          "fact4": "Massima disponibilità: 25, 30, 35 km"
+        },
+        "order": {
+          "track": "Ordine",
+          "kicker": "Prodotto polacco",
+          "title": "Azienda polacca, fattura polacca",
+          "text": "Bobine e moduli sono assemblati in Polonia. Contratto con un’azienda polacca, fattura con IVA per ogni ordine e spedizione nell’Unione europea, in Ucraina e nei paesi NATO.",
+          "fact1": "Assemblato in Polonia",
+          "fact2": "Fattura con IVA",
+          "fact3": "Consegna {min}–{max} giorni",
+          "fact4": "Spedizione: UE, Ucraina, NATO"
+        }
+      }
     },
     "benefits": {
       "label": "Vantaggi",

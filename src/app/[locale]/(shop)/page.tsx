@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ArrowRight, Check, Clock, FileText, Globe, MessageSquare } from "lucide-react";
@@ -14,6 +14,10 @@ import { JsonLd, organizationLd } from "@/lib/seo/json-ld";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { WhyUs } from "@/components/home/why-us";
+import { FlightJourney, type JourneyCopy, type JourneyImage } from "@/components/home/flight-journey";
+import { RevealObserver } from "@/components/home/reveal-observer";
+import { getCatalog } from "@/lib/catalog/queries";
+import h from "@/components/home/home.module.css";
 
 function SectionHeading({ label, title, id }: { label: string; title: string; id: string }) {
   return (
@@ -31,10 +35,44 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const t = await getTranslations("Home");
-  const settings = await getPublicSettings();
-  const lead = settings.leadTimeDays;
   const locale = (await getLocale()) as AppLocale;
+  const [t, settings, catalog] = await Promise.all([getTranslations("Home"), getPublicSettings(), getCatalog(locale)]);
+  const lead = settings.leadTimeDays;
+
+  const photo = (sku: string): JourneyImage => {
+    const product = catalog.find((p) => p.sku === sku);
+    return product?.image ? { url: product.image.url, alt: product.name } : null;
+  };
+  const stepKeys = ["ground", "spool", "sky", "range", "order"] as const;
+  const journey: JourneyCopy = {
+    label: t("hero.label"),
+    title: t("hero.title"),
+    subtitle: t("journey.subtitle"),
+    ctaShop: t("hero.ctaShop"),
+    ctaWholesale: t("hero.ctaWholesale"),
+    ctaGuide: t("journey.ctaGuide"),
+    hintStart: t("journey.hintStart"),
+    hintStartSub: t("journey.hintStartSub"),
+    hintNext: t("journey.hintNext"),
+    hintNextSub: t.raw("journey.hintNextSub") as string,
+    skip: t("journey.skip"),
+    sceneLabel: t("journey.sceneLabel"),
+    stepsLabel: t("journey.stepsLabel"),
+    hud: {
+      example: t("journey.hud.example"),
+      distance: t("journey.hud.distance"),
+      spool: t("journey.hud.spool"),
+      link: t("journey.hud.link"),
+      linkValue: t("journey.hud.linkValue"),
+    },
+    steps: stepKeys.map((key) => ({
+      track: t(`journey.steps.${key}.track`),
+      kicker: t(`journey.steps.${key}.kicker`),
+      title: t(`journey.steps.${key}.title`),
+      text: t(`journey.steps.${key}.text`),
+      facts: (["fact1", "fact2", "fact3", "fact4"] as const).map((f) => t(`journey.steps.${key}.${f}`, lead)),
+    })),
+  };
 
   const benefits = [
     { icon: Clock, title: t("benefits.leadTimeTitle"), text: t("benefits.leadTimeText", lead) },
@@ -52,51 +90,31 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationLd(settings.company, locale)} />
-      {/* Hero */}
-      <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-graphite-700">
-        <div className="bg-tech-grid absolute inset-0 opacity-60" aria-hidden />
-        <Container className="relative grid items-center gap-12 py-20 lg:grid-cols-[1.4fr_1fr] lg:py-28">
-          <div>
-            <TechLabel>{t("hero.label")}</TechLabel>
-            <h1 id="hero-title" className="mt-4 max-w-[20ch]">
-              {t("hero.title")}
-            </h1>
-            <p className="mt-6 max-w-prose text-lg text-bone-300">{t("hero.subtitle")}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link href="/shop">
-                  {t("hero.ctaShop")}
-                  <ArrowRight strokeWidth={1.5} aria-hidden />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/wholesale">{t("hero.ctaWholesale")}</Link>
-              </Button>
-            </div>
-          </div>
-          <Link
-            href={{ pathname: "/product/[slug]", params: { slug: "spool-case-tmfiber" } }}
-            className="mx-auto block w-fit transition-transform duration-200 hover:-translate-y-1"
-          >
-            <Image
-              src="/home/spool-case-olive.png"
-              alt={t("hero.imageAlt")}
-              width={559}
-              height={1164}
-              priority
-              sizes="(min-width: 1024px) 14rem, 10rem"
-              className="h-80 w-auto lg:h-[30rem]"
-            />
-          </Link>
-        </Container>
-      </section>
+      <FlightJourney copy={journey} images={{ ground: photo("MOD-GND"), spool: photo("SP-30K"), sky: photo("MOD-SKY") }} />
+      <RevealObserver />
+
+      {/* Lengths band */}
+      <div className={h.band} aria-hidden>
+        <div className={h.bandTrack}>
+          {[0, 1].map((copyIndex) => (
+            <span key={copyIndex}>
+              {SPOOL_LENGTHS_KM.map((length) => (
+                <span key={length} className={h.bandItem}>
+                  {length}
+                  <small>km</small>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* Benefits bar */}
       <section aria-label={t("benefits.label")} className="border-b border-graphite-700 bg-graphite-950">
         <Container>
           <ul className="grid divide-graphite-700 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
-            {benefits.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4 py-6 lg:px-6 lg:first:pl-0">
+            {benefits.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} data-reveal style={{ "--reveal-delay": i } as CSSProperties} className="flex gap-4 py-6 lg:px-6 lg:first:pl-0">
                 <Icon className="mt-0.5 size-6 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
                 <div>
                   <h2 className="text-base">{title}</h2>
@@ -111,13 +129,16 @@ export default async function HomePage() {
       {/* Length picker */}
       <section aria-labelledby="lengths-title" className="py-20">
         <Container>
-          <SectionHeading id="lengths-title" label={t("lengths.label")} title={t("lengths.title")} />
-          <p className="-mt-6 mb-10 max-w-prose text-bone-300">{t("lengths.subtitle")}</p>
+          <div data-reveal>
+            <SectionHeading id="lengths-title" label={t("lengths.label")} title={t("lengths.title")} />
+            <p className="-mt-6 mb-10 max-w-prose text-bone-300">{t("lengths.subtitle")}</p>
+          </div>
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-            {SPOOL_LENGTHS_KM.map((length) => {
+            {SPOOL_LENGTHS_KM.map((length, i) => {
               const popular = POPULAR_SPOOL_LENGTHS_KM.includes(length);
+              const share = Math.max(0.03, length / SPOOL_LENGTHS_KM[SPOOL_LENGTHS_KM.length - 1]);
               return (
-                <li key={length}>
+                <li key={length} data-reveal style={{ "--reveal-delay": i % 5, "--share": share } as CSSProperties}>
                   <Link
                     href={{ pathname: "/shop", query: { length: String(length) } }}
                     className={cn(
@@ -135,6 +156,7 @@ export default async function HomePage() {
                     ) : (
                       <span className="mt-3 h-[1.1rem]" aria-hidden />
                     )}
+                    <span className={h.lengthBar} aria-hidden />
                   </Link>
                 </li>
               );
@@ -152,7 +174,7 @@ export default async function HomePage() {
 
       {/* Why TMFiber */}
       <section aria-labelledby="why-title" className="border-y border-graphite-700 bg-graphite-950 py-20">
-        <Container>
+        <Container data-reveal>
           <WhyUs />
         </Container>
       </section>
@@ -160,14 +182,14 @@ export default async function HomePage() {
       {/* Business */}
       <section aria-labelledby="business-title" className="py-20">
         <Container className="grid gap-10 lg:grid-cols-2">
-          <div>
+          <div data-reveal>
             <SectionHeading id="business-title" label={t("business.label")} title={t("business.title")} />
             <p className="-mt-4 max-w-prose text-bone-300">{t("business.text")}</p>
             <Button asChild variant="secondary" className="mt-8">
               <Link href="/wholesale">{t("business.cta")}</Link>
             </Button>
           </div>
-          <ul className="rounded border border-olive-600 bg-graphite-800 p-6">
+          <ul data-reveal style={{ "--reveal-delay": 1 } as CSSProperties} className="rounded border border-olive-600 bg-graphite-800 p-6">
             {(["point1", "point2", "point3", "point4"] as const).map((key) => (
               <li key={key} className="flex gap-3 border-b border-graphite-700 py-3 last:border-b-0">
                 <Check className="mt-1 size-4 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
@@ -180,7 +202,7 @@ export default async function HomePage() {
 
       {/* FAQ */}
       <section aria-labelledby="faq-title" className="border-t border-graphite-700 py-20">
-        <Container className="max-w-4xl">
+        <Container className="max-w-4xl" data-reveal>
           <SectionHeading id="faq-title" label={t("faq.label")} title={t("faq.title")} />
           <div className="divide-y divide-graphite-700 border-y border-graphite-700">
             {faq.map((item) => (
@@ -204,7 +226,7 @@ export default async function HomePage() {
       {/* Contact */}
       <section aria-labelledby="contact-title" className="pb-4">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded border border-graphite-700 bg-graphite-800 p-8 md:flex-row md:items-center">
+          <div data-reveal className="flex flex-col items-start justify-between gap-6 rounded border border-graphite-700 bg-graphite-800 p-8 md:flex-row md:items-center">
             <div>
               <TechLabel>{t("contact.label")}</TechLabel>
               <h2 id="contact-title" className="mt-2">

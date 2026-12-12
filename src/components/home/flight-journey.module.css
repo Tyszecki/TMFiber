@@ -1,0 +1,873 @@
+/*
+ * Home page scroll scene (flight-journey.tsx).
+ * Colors and fonts come from the design tokens in globals.css. The only exception to the
+ * "no gradients/shadows" rule is the blurred light along the fibre inside the scene (docs/decyzje.md).
+ */
+
+.journey {
+  --pad: 1rem;
+  /* Left/right edge aligned with the site container (max-w-7xl + padding). */
+  --edge: max(var(--pad), calc((100% - 80rem) / 2 + var(--pad)));
+  --head: 4rem;
+  position: relative;
+  height: 640svh;
+  border-bottom: 1px solid var(--color-graphite-700);
+  background: var(--color-graphite-900);
+}
+@media (min-width: 40rem) {
+  .journey {
+    --pad: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .journey {
+    --pad: 2rem;
+  }
+}
+
+.stage {
+  position: sticky;
+  top: var(--head);
+  height: calc(100svh - var(--head));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-graphite-800) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-graphite-800) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- SVG scene ---------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contours path {
+  stroke: var(--color-graphite-700);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ridgeFar {
+  fill: var(--color-graphite-950);
+  opacity: 0.55;
+}
+.ridge {
+  fill: var(--color-graphite-950);
+  stroke: var(--color-graphite-700);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ruler line {
+  stroke: var(--color-bone-300);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.ruler .rulerFill {
+  stroke: var(--color-sand-400);
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.ruler text {
+  fill: var(--color-bone-300);
+  font: 500 13px var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.station line,
+.station rect {
+  fill: var(--color-graphite-800);
+  stroke: var(--color-bone-300);
+  stroke-width: 1.5;
+}
+.station .screen {
+  fill: var(--color-olive-600);
+  stroke: var(--color-olive-300);
+}
+.station text {
+  fill: var(--color-bone-100);
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.route {
+  fill: none;
+  stroke: var(--color-bone-300);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+.fibre {
+  fill: none;
+  stroke: var(--color-sand-300);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.fibreGlow {
+  fill: none;
+  stroke: var(--color-sand-400);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+.pulse {
+  fill: var(--color-paper-50);
+}
+
+.target path {
+  fill: none;
+  stroke: var(--color-sand-400);
+  stroke-width: 1.5;
+}
+.target text {
+  fill: var(--color-sand-400);
+  font: 600 13px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.drone .arms {
+  fill: none;
+  stroke: var(--color-bone-300);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.drone .body {
+  fill: var(--color-graphite-800);
+  stroke: var(--color-bone-100);
+  stroke-width: 1.5;
+}
+.drone .lens {
+  fill: var(--color-sand-400);
+}
+.drone .canister {
+  fill: var(--color-graphite-950);
+  stroke: var(--color-olive-300);
+  stroke-width: 1.5;
+}
+.drone .spoolFill {
+  fill: var(--color-sand-400);
+  opacity: 0.85;
+}
+.rotors line {
+  stroke: var(--color-bone-300);
+  stroke-width: 2;
+}
+.rotors ellipse {
+  fill: none;
+  stroke: var(--color-bone-100);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fj-rotor 0.11s linear infinite;
+  animation-play-state: var(--spin, paused);
+}
+@keyframes fj-rotor {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.2);
+    opacity: 0.45;
+  }
+}
+
+/* Thicker lines and larger text where the scene is drawn smaller. */
+.journey[data-mode="stacked"] .fibre,
+.journey[data-mode="short"] .fibre {
+  stroke-width: 3.5;
+}
+.journey[data-mode="stacked"] .fibreGlow,
+.journey[data-mode="short"] .fibreGlow {
+  stroke-width: 12;
+}
+.journey[data-mode="stacked"] .ruler text,
+.journey[data-mode="short"] .ruler text,
+.journey[data-mode="stacked"] .target text,
+.journey[data-mode="short"] .target text {
+  font-size: 24px;
+}
+.journey[data-mode="stacked"] .station text,
+.journey[data-mode="short"] .station text {
+  font-size: 16px;
+}
+.journey[data-mode="stacked"] .target path,
+.journey[data-mode="short"] .target path,
+.journey[data-mode="stacked"] .ruler line,
+.journey[data-mode="short"] .ruler line {
+  stroke-width: 2.5;
+}
+.journey[data-mode="stacked"] .ruler .rulerFill,
+.journey[data-mode="short"] .ruler .rulerFill {
+  stroke-width: 5;
+}
+
+/* ---------- Overlays ---------- */
+
+/* Telemetry strip (example values for a 30 km spool). */
+.hud {
+  position: absolute;
+  z-index: 4;
+  top: 1.25rem;
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-graphite-700);
+  border-radius: 4px;
+  background: var(--color-graphite-950);
+  font: 400 0.75rem/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hudLabel {
+  padding: 0.5rem 0.875rem;
+  border-right: 1px solid var(--color-graphite-700);
+  color: var(--color-sand-400);
+  white-space: nowrap;
+}
+.hud dl {
+  display: flex;
+  margin: 0;
+}
+.hud dl > div {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.875rem;
+  border-right: 1px solid var(--color-graphite-700);
+  white-space: nowrap;
+}
+.hud dl > div:last-child {
+  border-right: 0;
+}
+.hud dt {
+  color: var(--color-bone-300);
+}
+.hud dd {
+  margin: 0;
+  color: var(--color-bone-100);
+  font-variant-numeric: tabular-nums;
+}
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-success);
+  vertical-align: 0.1em;
+  animation: fj-blink 1.8s ease-in-out infinite;
+}
+@keyframes fj-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.bignum {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--edge) - 0.5rem);
+  bottom: 3.25rem;
+  font: 600 clamp(8rem, 15vw, 17rem) / 0.8 var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-graphite-700);
+  pointer-events: none;
+  user-select: none;
+}
+
+.inset {
+  position: absolute;
+  z-index: 3;
+  right: var(--edge);
+  bottom: 17%;
+  width: clamp(10rem, min(16vw, 30svh), 16rem);
+  margin: 0;
+  border: 1px solid var(--color-graphite-700);
+  border-radius: 4px;
+  background: var(--color-graphite-950);
+  pointer-events: none;
+}
+.insetPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--color-graphite-700);
+  background: var(--color-graphite-800);
+}
+.inset figcaption {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--color-bone-300);
+}
+.inset figcaption b {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-sand-400);
+}
+
+/* ---------- Copy ---------- */
+
+.copy {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: var(--edge);
+  width: min(34%, 31rem);
+  transform: translateY(-50%);
+  display: grid;
+}
+/* Hero and step cards share one grid cell and cross-fade. */
+.copy > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-sand-400);
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 3.1vw, 3.375rem);
+  line-height: 1.04;
+}
+.lead {
+  margin: 0 0 2rem;
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  color: var(--color-bone-300);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.card {
+  will-change: opacity, transform;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone-300);
+}
+.step b {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--color-sand-400);
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--color-sand-400);
+}
+.cardTitle {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.05;
+}
+.text {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--color-bone-300);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--color-graphite-700);
+  border-radius: 4px;
+  background: var(--color-graphite-950);
+  font: 400 0.8125rem/1.3 var(--font-mono);
+  color: var(--color-bone-100);
+}
+.card .row {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Progress track ---------- */
+
+.track {
+  position: absolute;
+  z-index: 4;
+  left: var(--edge);
+  bottom: 1.5rem;
+  width: min(34%, 31rem);
+}
+.trackLine,
+.trackFill {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 1px;
+}
+.trackLine {
+  background: var(--color-graphite-700);
+}
+.trackFill {
+  background: var(--color-sand-400);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.track ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dot {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--color-bone-300);
+  border-radius: 50%;
+  background: var(--color-graphite-900);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.dotOn::before {
+  border-color: var(--color-sand-400);
+  background: var(--color-sand-400);
+}
+.dotActive::before {
+  transform: scale(1.4);
+}
+.dotLabel {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.2rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone-300);
+}
+.dotActive .dotLabel {
+  color: var(--color-sand-400);
+}
+.track li:first-child .dotLabel {
+  left: 0;
+  transform: none;
+}
+.track li:last-child .dotLabel {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* ---------- Scroll hint and skip ---------- */
+
+.hint {
+  position: absolute;
+  z-index: 6;
+  left: 58%;
+  top: 38%;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1.25rem 0.75rem 0.875rem;
+  border: 1px solid var(--color-sand-400);
+  border-radius: 999px;
+  background: var(--color-graphite-950);
+  color: var(--color-bone-100);
+  font: 600 0.9375rem/1.2 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% calc(-50% + 12px);
+  transition:
+    opacity 0.35s,
+    translate 0.35s;
+}
+.hintShow {
+  opacity: 1;
+  pointer-events: auto;
+  translate: -50% -50%;
+}
+.hintShow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-sand-400);
+  border-radius: inherit;
+  animation: fj-ring 2.2s ease-out infinite;
+}
+@keyframes fj-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.12, 1.45);
+    opacity: 0;
+  }
+}
+.hint small {
+  display: block;
+  margin-top: 0.25rem;
+  font: 400 0.6875rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone-300);
+}
+.mouse {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid var(--color-bone-100);
+  border-radius: 11px;
+}
+.mouse::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--color-sand-400);
+  animation: fj-wheel 1.4s ease-in-out infinite;
+}
+@keyframes fj-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.skip {
+  position: absolute;
+  z-index: 5;
+  top: 1.5rem;
+  left: var(--edge);
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone-300);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.skip:hover {
+  color: var(--color-sand-300);
+}
+
+/* ---------- Stacked layout: scene on top, text below (portrait, tablets) ---------- */
+
+@media (orientation: portrait), (max-width: 1099px) and (min-height: 561px) {
+  .journey {
+    height: 560svh;
+  }
+  .journey {
+    --scene-h: clamp(12rem, 40svh - 3rem, 30rem);
+  }
+  .scene {
+    top: 2.75rem;
+    bottom: auto;
+    height: var(--scene-h);
+  }
+  .hud {
+    top: 0.75rem;
+    left: var(--edge);
+    right: auto;
+    border: 0;
+    background: none;
+    font-size: 0.6875rem;
+  }
+  .hud .hudLabel,
+  .hud dl > .hudLink {
+    display: none;
+  }
+  .hud dl > div {
+    gap: 0.4rem;
+    padding: 0 1rem 0 0;
+    border: 0;
+  }
+  .skip {
+    top: 0.75rem;
+    left: auto;
+    right: var(--edge);
+    padding: 0;
+    font-size: 0.6875rem;
+  }
+  .bignum {
+    display: none;
+  }
+  .inset {
+    top: calc(2.75rem + var(--scene-h) * 0.42);
+    bottom: auto;
+    width: min(24vw, 9rem);
+  }
+  .inset figcaption {
+    padding: 0.25rem 0.5rem;
+  }
+  .inset figcaption span {
+    display: none;
+  }
+  .copy {
+    top: calc(2.75rem + var(--scene-h) + 0.75rem);
+    bottom: 3.5rem;
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+    transform: none;
+  }
+  .copy > * {
+    align-self: start;
+  }
+  .eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.6875rem;
+  }
+  .title {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.625rem, 6.4vw, 2.5rem);
+  }
+  .lead {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .step {
+    margin-bottom: 0.625rem;
+    font-size: 0.6875rem;
+  }
+  .cardTitle {
+    margin-bottom: 0.625rem;
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+  }
+  .text {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .facts {
+    gap: 0.375rem;
+    margin-top: 0.875rem;
+  }
+  .facts li {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.75rem;
+  }
+  .card .row {
+    margin-top: 1rem;
+  }
+  .row a {
+    height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+  .track {
+    left: var(--edge);
+    right: var(--edge);
+    bottom: 1rem;
+    width: auto;
+  }
+  .dotLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hint {
+    top: calc(2.75rem + var(--scene-h) * 0.3);
+    left: 50%;
+    font-size: 0.875rem;
+  }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .facts,
+  .eyebrow {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .bignum {
+    display: none;
+  }
+}
+@media (max-width: 26rem) {
+  .hudSpool {
+    display: none !important;
+  }
+}
+
+/* ---------- Short landscape screens (phones turned sideways) ---------- */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .journey {
+    height: 560svh;
+  }
+  .copy {
+    width: min(44%, 28rem);
+  }
+  .title {
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+  }
+  .row a {
+    height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+  .cardTitle {
+    font-size: 1.5rem;
+  }
+  .lead,
+  .text {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .lead {
+    margin-bottom: 1rem;
+  }
+  .card .row {
+    margin-top: 1rem;
+  }
+  .eyebrow,
+  .facts,
+  .bignum,
+  .inset,
+  .hud .hudLabel,
+  .hud dl > .hudLink {
+    display: none;
+  }
+  .hud {
+    top: 0.75rem;
+  }
+  .hud dl > div {
+    padding: 0.35rem 0.6rem;
+  }
+  .skip {
+    top: 0.75rem;
+  }
+  .track {
+    bottom: 0.75rem;
+  }
+  .dotLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---------- Reduced motion: a static picture followed by all steps ---------- */
+
+.journey.reduced {
+  height: auto;
+}
+.reduced .stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem var(--edge) 4rem;
+}
+.reduced .scene {
+  position: relative;
+  top: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.reduced .copy {
+  position: static;
+  width: auto;
+  transform: none;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+}
+.reduced .cardTitle {
+  font-size: 1.5rem;
+}
+.reduced .copy > * {
+  grid-area: auto;
+  align-self: start;
+}
+.reduced .hero {
+  grid-column: 1 / -1;
+}
+.reduced .card {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+.reduced .hud,
+.reduced .bignum,
+.reduced .inset,
+.reduced .track,
+.reduced .hint,
+.reduced .skip {
+  display: none;
+}
