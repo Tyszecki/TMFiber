@@ -133,3 +133,16 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   Temat dwujęzyczny (pl/en), bo Supabase ma jeden temat na szablon.
 - E-maile sklepu (zamówienia, powiadomienia, admin) w tym samym ciemnym stylu: baner `public/email/banner.jpg` w nagłówku,
   kolory graphite/bone/sand, suma zamówienia wyróżniona kolorem sand.
+
+## Panel admina – klienci, administratorzy, statystyki (12.12.2026)
+- **Lista klientów** łączy konta, zamówienia bez konta i zapytania hurtowe po adresie e-mail (bez nowej tabeli – liczone
+  na bieżąco z istniejących danych). „Wydali” = opłacone zamówienia brutto minus zwroty, osobno PLN i EUR.
+- **Nadawanie admina** tylko na serwerze (Server Action + klucz serwisowy po sprawdzeniu roli). Zakazane: zmiana własnej roli,
+  odebranie roli ostatniemu administratorowi (dodatkowo blokada w bazie – wyzwalacz `profiles_keep_one_admin`), nadanie roli
+  kontu bez potwierdzonego e-maila. Każda zmiana w `audit_log` (`admin_granted` / `admin_revoked`, kto i komu).
+- **Statystyki strony – własne, bez cookies** zamiast płatnych narzędzi (Plausible zostaje opcjonalnie). Tabela
+  `analytics_events`, zapis tylko przez serwer (`/api/t`); identyfikator odwiedzającego = skrót (IP, przeglądarka, dzień, sekret
+  serwera), zmienia się codziennie, IP nie jest zapisywane. Pomijane: boty, strony panelu, przeglądarki z Do Not Track / GPC.
+  Przechowywanie 13 miesięcy. Wykresy bez dodatkowych bibliotek (SVG), kolory sprawdzone pod kątem daltonizmu.
+- Eksport CSV (średnik, UTF-8 z BOM – otwiera się w Excelu); komórki zaczynające się od `=`, `+`, `-`, `@` są poprzedzane
+  apostrofem, żeby arkusz nie wykonał danych wpisanych przez klientów.

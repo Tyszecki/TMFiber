@@ -60,6 +60,62 @@ export type Database = {
 
         ];
       };
+      analytics_events: {
+        Row: {
+          id: number;
+          created_at: string;
+          kind: string;
+          name: string | null;
+          route: string;
+          path: string;
+          locale: string | null;
+          product_slug: string | null;
+          referrer_host: string | null;
+          utm_source: string | null;
+          utm_medium: string | null;
+          utm_campaign: string | null;
+          country: string | null;
+          device: string;
+          visitor: string;
+        };
+        Insert: {
+          id?: never;
+          created_at?: string;
+          kind: string;
+          name?: string | null;
+          route: string;
+          path: string;
+          locale?: string | null;
+          product_slug?: string | null;
+          referrer_host?: string | null;
+          utm_source?: string | null;
+          utm_medium?: string | null;
+          utm_campaign?: string | null;
+          country?: string | null;
+          device?: string;
+          visitor: string;
+        };
+        Update: {
+          id?: never;
+          created_at?: string;
+          kind?: string;
+          name?: string | null;
+          route?: string;
+          path?: string;
+          locale?: string | null;
+          product_slug?: string | null;
+          referrer_host?: string | null;
+          utm_source?: string | null;
+          utm_medium?: string | null;
+          utm_campaign?: string | null;
+          country?: string | null;
+          device?: string;
+          visitor?: string;
+        };
+        Relationships: [
+
+        ];
+      };
       audit_log: {
         Row: {
           id: number;
@@ -939,6 +995,18 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      analytics_prune: {
+        Args: never;
+        Returns: undefined;
+      };
+      analytics_summary: {
+        Args: {
+          p_from: string;
+          p_to: string;
+          p_tz?: string;
+        };
+        Returns: Json;
+      };
       claim_guest_orders: {
         Args: never;
         Returns: number;

@@ -116,3 +116,11 @@ section 0 (working rules) and section 17 (stages).
   `isCheckoutBlocked()` refuses orders server-side. On + production: go-live conditions still apply (`isCheckoutOpen`).
 - e2e: `POST /api/e2e/settings` (test mode only) toggles sales and expires the settings cache; purchase tests switch sales on.
 - Hosting: `output: "standalone"`, `vercel.json` regions fra1, no Vercel-only services; `npm run start:standalone` (also used by e2e).
+
+## Admin panel extensions (customers, admins, statistics)
+- Customers list (`src/lib/admin/customers.ts`, pure + tested) merges profiles, orders and RFQs by e-mail; filters live in
+  `searchParams`. Orders/RFQ lists: `src/lib/admin/{orders,rfq}-list(.server).ts` (server-side filters, pagination, CSV via
+  `/api/admin/{customers,orders,rfq}/csv`, `toCsv()` neutralises formulas).
+- Admin role changes: `src/lib/admin/actions/roles.ts` + rules in `roles.ts`; DB trigger `profiles_keep_one_admin`.
+- Statistics: cookie-less beacon `<Tracker>` (shop layout) → `POST /api/t` → `analytics_events`; `track(name)` for shop events
+  (names in `src/lib/analytics/event.ts`). Dashboard `/admin/analytics` reads `analytics_summary()` (service role only).

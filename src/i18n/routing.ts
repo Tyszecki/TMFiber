@@ -149,6 +149,8 @@ export const routing = defineRouting({
     "/admin/customers": "/admin/customers",
     "/admin/customers/[id]": "/admin/customers/[id]",
     "/admin/settings": "/admin/settings",
+    "/admin/admins": "/admin/admins",
+    "/admin/analytics": "/admin/analytics",
   },
 });
 

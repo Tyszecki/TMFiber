@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/analytics/tracker";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
@@ -59,6 +60,7 @@ export function RfqForm({ products, countries, turnstileSiteKey, initial = null 
       });
       if (res.status === "sent") {
         setStatus("sent");
+        track("rfq_submit");
       } else {
         setStatus("error");
         setReason(res.reason);
