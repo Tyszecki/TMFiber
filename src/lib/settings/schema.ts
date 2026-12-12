@@ -25,6 +25,8 @@ export const companySchema = z.object({
     .default(null),
   vat_id: z.string().nullable().default(null),
   email: z.string().nullable().default(null),
+  /** Separate address for complaints (returns page); falls back to `email`. */
+  complaints_email: z.string().nullable().default(null),
   phones: z.array(z.string()).default([]),
 });
 

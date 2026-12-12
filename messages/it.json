@@ -686,6 +686,7 @@
       "withdrawalCta": "Recedi dal contratto",
       "addressTitle": "Indirizzo per i resi",
       "complaintsTitle": "Reclami",
+      "complaintsEmail": "Indirizzo per i reclami:",
       "complaintsText": "Le regole per la presentazione e la gestione dei reclami saranno descritte nei termini e condizioni."
     },
     "about": {

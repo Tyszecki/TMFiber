@@ -70,6 +70,7 @@ export default async function AdminSettings() {
             <Field name="country" label={t("settings.country")} value={s.company.address?.country ?? "PL"} />
             <Field name="vat_id" label={t("settings.vatId")} value={s.company.vat_id} />
             <Field name="email" label={t("settings.email")} value={s.company.email} type="email" />
+            <Field name="complaints_email" label={t("settings.complaintsEmail")} value={s.company.complaints_email} type="email" />
             <label className="text-sm sm:col-span-2"><span className="mb-1 block text-bone-300">{t("settings.phones")}</span>
               <textarea name="phones" rows={2} defaultValue={s.company.phones.join("\n")} className={textareaCls} /></label>
           </>

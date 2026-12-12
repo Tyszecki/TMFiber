@@ -686,6 +686,7 @@
       "withdrawalCta": "Odstąp od umowy",
       "addressTitle": "Adres zwrotów",
       "complaintsTitle": "Reklamacje",
+      "complaintsEmail": "Adres do zgłaszania reklamacji:",
       "complaintsText": "Zasady składania i rozpatrywania reklamacji zostaną opisane w regulaminie."
     },
     "about": {

@@ -56,6 +56,7 @@ export function buildSettingValue(key: SettingsKey, get: Get, getAll: (name: str
         address: get("street") ? { street: get("street"), postal_code: get("postal_code"), city: get("city"), country: (get("country") || "PL").toUpperCase() } : null,
         vat_id: get("vat_id") || null,
         email: get("email") || null,
+        complaints_email: get("complaints_email") || null,
         phones: get("phones").split("\n").map((p) => p.trim()).filter(Boolean),
       });
     case "eu_responsible_person":

@@ -686,6 +686,7 @@
       "withdrawalCta": "Se rétracter du contrat",
       "addressTitle": "Adresse de retour",
       "complaintsTitle": "Réclamations",
+      "complaintsEmail": "Adresse pour les réclamations :",
       "complaintsText": "Les règles de dépôt et de traitement des réclamations seront décrites dans les conditions générales de vente."
     },
     "about": {

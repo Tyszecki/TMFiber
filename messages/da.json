@@ -686,6 +686,7 @@
       "withdrawalCta": "Fortryd købet",
       "addressTitle": "Returadresse",
       "complaintsTitle": "Reklamationer",
+      "complaintsEmail": "Adresse til reklamationer:",
       "complaintsText": "Reglerne for reklamationer vil blive beskrevet i handelsbetingelserne."
     },
     "about": {

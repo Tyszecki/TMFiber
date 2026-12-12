@@ -19,6 +19,7 @@ export default async function ReturnsPage() {
     getPublicSettings(),
   ]);
   const ret = settings.returnAddress;
+  const complaintsEmail = settings.company.complaints_email || settings.company.email;
   return (
     <InfoPage label="RMA // 01" title={tp("returns")}>
       <InfoSection id="withdrawal" title={t("withdrawalTitle")}>
@@ -42,7 +43,16 @@ export default async function ReturnsPage() {
       </InfoSection>
       <InfoSection id="complaints" title={t("complaintsTitle")}>
         <p>{t("complaintsText")}</p>
-        <p className="font-mono text-sm text-bone-300">TODO – {tc("todo")}</p>
+        {complaintsEmail ? (
+          <p>
+            {t("complaintsEmail")}{" "}
+            <a href={`mailto:${complaintsEmail}`} className="text-sand-400 underline underline-offset-4">
+              {complaintsEmail}
+            </a>
+          </p>
+        ) : (
+          <p className="font-mono text-sm text-bone-300">TODO – {tc("todo")}</p>
+        )}
       </InfoSection>
     </InfoPage>
   );

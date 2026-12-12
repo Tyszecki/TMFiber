@@ -686,6 +686,7 @@
       "withdrawalCta": "Ångra köpet",
       "addressTitle": "Returadress",
       "complaintsTitle": "Reklamationer",
+      "complaintsEmail": "Adress för reklamationer:",
       "complaintsText": "Reglerna för reklamationer kommer att beskrivas i köpvillkoren."
     },
     "about": {

@@ -686,6 +686,7 @@
       "withdrawalCta": "Vom Vertrag zurücktreten",
       "addressTitle": "Rücksendeadresse",
       "complaintsTitle": "Reklamationen",
+      "complaintsEmail": "Adresse für Reklamationen:",
       "complaintsText": "Die Regeln für Reklamationen werden in den AGB beschrieben."
     },
     "about": {

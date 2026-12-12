@@ -686,6 +686,7 @@
       "withdrawalCta": "Angre kjøpet",
       "addressTitle": "Returadresse",
       "complaintsTitle": "Reklamasjoner",
+      "complaintsEmail": "Adresse for reklamasjoner:",
       "complaintsText": "Reglene for reklamasjoner vil bli beskrevet i salgsvilkårene."
     },
     "about": {

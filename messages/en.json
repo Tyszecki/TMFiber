@@ -686,6 +686,7 @@
       "withdrawalCta": "Withdraw from contract",
       "addressTitle": "Return address",
       "complaintsTitle": "Complaints",
+      "complaintsEmail": "Address for complaints:",
       "complaintsText": "The rules for submitting and handling complaints will be set out in the terms and conditions."
     },
     "about": {
