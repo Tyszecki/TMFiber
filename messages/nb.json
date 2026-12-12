@@ -78,77 +78,8 @@
       "title": "Fiberoptiske spoler og moduler for styring av ubemannede fartøyer",
       "subtitle": "Spoler på 1 til 90 km samt luftbårne moduler og bakkemoduler. Salg til produsenter, bedrifter, offentlige virksomheter og privatkunder i Polen, Den europeiske union, Ukraina og NATO-land.",
       "ctaShop": "Se spoler",
-      "ctaWholesale": "Engrosforespørsel"
-    },
-    "journey": {
-      "subtitle": "Spoler fra 1 til 90 km samt luftbårne moduler sky og bakkemoduler ground. Montert i Polen og solgt av et polsk selskap med mva-faktura.",
-      "ctaGuide": "Velg spolelengde",
-      "hintStart": "Rull ned",
-      "hintStartSub": "Dronen letter fra stasjonen",
-      "hintNext": "Rull videre",
-      "hintNextSub": "Trinn {n} av 5",
-      "skip": "Hopp over animasjonen",
-      "sceneLabel": "Illustrasjon: en drone letter fra bakkestasjonen, og fiberen rulles ut bak den",
-      "stepsLabel": "Presentasjonens trinn",
-      "hud": {
-        "example": "Eksempel: spole 30 km",
-        "distance": "Distanse",
-        "spool": "På spolen",
-        "link": "EM-støy",
-        "linkValue": "Ingen påvirkning"
-      },
-      "steps": {
-        "ground": {
-          "track": "Stasjon",
-          "kicker": "Bakkemodul ground",
-          "title": "Forbindelsen starter hos operatøren",
-          "text": "Bakkemodulen ground i metallkabinett står ved operatørplassen. Den mottar signalet fra fiberen og sender video, data og styring videre til utstyret på bakkestasjonen.",
-          "fact1": "Video BNC og IP HD",
-          "fact2": "RJ45 100 Mbit/s",
-          "fact3": "CRSF-PPM, SBUS-PPM",
-          "fact4": "DC 5–27 V, XT60"
-        },
-        "spool": {
-          "track": "Spole",
-          "kicker": "Fiberoptisk spole",
-          "title": "Fiberen rulles ut under flyging",
-          "text": "Fiberen trekkes av spolen under flygingen. G.657A2-fiberen er bøyeufølsom, og en kappe av kevlar, PVC og harpiks beskytter den under krevende forhold.",
-          "fact1": "G.657A2, 0,25 mm",
-          "fact2": "typ. 0,185 dB/km ved 1550 nm",
-          "fact3": "80 g/km",
-          "fact4": "FC/FC-kontakter"
-        },
-        "sky": {
-          "track": "Om bord",
-          "kicker": "Luftbåren modul sky",
-          "title": "35 gram om bord",
-          "text": "Modulen sky gjør om elektriske signaler til optiske: Ethernet-data, analog video og TTL-styresignaler. Forbindelsen er fullstendig immun mot elektromagnetisk støy.",
-          "fact1": "35 g",
-          "fact2": "70 × 50 × 16 mm",
-          "fact3": "DC 5–27 V",
-          "fact4": "SBUS, CRSF"
-        },
-        "range": {
-          "track": "Rekkevidde",
-          "kicker": "Spolelengder",
-          "title": "Fra 1 til 90 km",
-          "text": "Spoler fra 1 til 90 km i 15 lengder. Rekkevidden avhenger av sluttutstyret og dempingen i spolen som brukes.",
-          "fact1": "15 lengder",
-          "fact2": "1–90 km",
-          "fact3": "ca. 800 000 km",
-          "fact4": "Best tilgjengelighet: 25, 30, 35 km"
-        },
-        "order": {
-          "track": "Bestilling",
-          "kicker": "Polsk produkt",
-          "title": "Polsk selskap, polsk faktura",
-          "text": "Spoler og moduler monteres i Polen. Avtale med et polsk selskap, mva-faktura til hver bestilling og levering til EU, Ukraina og NATO-land.",
-          "fact1": "Montert i Polen",
-          "fact2": "Faktura med mva.",
-          "fact3": "Leveringstid {min}–{max} dager",
-          "fact4": "Levering: EU, Ukraina, NATO"
-        }
-      }
+      "ctaWholesale": "Engrosforespørsel",
+      "imageAlt": "Spolehus Spool Case by TMFiber i olivengrønt"
     },
     "benefits": {
       "label": "Fordeler",

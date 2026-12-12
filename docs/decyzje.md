@@ -166,15 +166,3 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     `telegram`, `contact_form`).
   - Google Search Console / Bing: znacznik weryfikacyjny z `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`
     (alternatywnie weryfikacja rekordem TXT w DNS w OVH).
-- 2026-12-12 – **Strona główna z animacją przewijania** (wątek „Dodać nowe funkcje do strony”):
-  - Zamiast statycznego nagłówka: scena „przypięta” do ekranu, w której przewijanie steruje lotem drona ze stacji
-    naziemnej, a za nim rozwija się światłowód (5 kroków: moduł ground, szpula, moduł sky, długości, zamówienie).
-    Wzorowane na mechanice koncepcji strony przesłanej przez właściciela, grafika rysowana w SVG (bez zdjęć z zewnątrz).
-  - Pasek telemetrii pokazuje przykład dla szpuli 30 km (wyraźnie opisany jako „Przykład”). Fakty w krokach pochodzą
-    wyłącznie z danych produktów (G.657A2, 0,185 dB/km, 35 g, 70 × 50 × 16 mm, BNC/RJ45, CRSF/SBUS, XT60).
-  - Wyjątek od zasady „bez gradientów i cieni”: rozmyta poświata wzdłuż światłowodu w scenie (filtr SVG). Reszta strony
-    bez zmian w stylu (grafit, 1 px ramki, 4 px zaokrąglenia).
-  - Telefon: scena u góry, tekst pod nią. Osoby z włączonym ograniczeniem ruchu w systemie widzą statyczny rysunek
-    i wszystkie kroki naraz. Przycisk „Pomiń animację” przewija od razu do dalszej części strony.
-  - Dalsze sekcje pojawiają się płynnie przy przewijaniu (bez JavaScriptu i przy ograniczonym ruchu są widoczne od razu),
-    pod sceną przesuwa się pasek długości szpul, kafelki długości mają pasek proporcjonalny do długości (1–90 km).

@@ -78,77 +78,8 @@
       "title": "Fibre-optic spools and modules for unmanned vehicle control",
       "subtitle": "Spools from 1 to 90 km in length plus airborne and ground modules. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
       "ctaShop": "View spools",
-      "ctaWholesale": "Wholesale enquiry"
-    },
-    "journey": {
-      "subtitle": "Spools from 1 to 90 km plus sky airborne and ground modules. Assembled in Poland, sold by a Polish company with a VAT invoice.",
-      "ctaGuide": "Choose the spool length",
-      "hintStart": "Scroll down",
-      "hintStartSub": "The drone takes off from the station",
-      "hintNext": "Keep scrolling",
-      "hintNextSub": "Step {n} of 5",
-      "skip": "Skip animation",
-      "sceneLabel": "Illustration: a drone takes off from the ground station and the fibre unwinds behind it",
-      "stepsLabel": "Presentation steps",
-      "hud": {
-        "example": "Example: 30 km spool",
-        "distance": "Distance",
-        "spool": "On spool",
-        "link": "EM interference",
-        "linkValue": "No effect"
-      },
-      "steps": {
-        "ground": {
-          "track": "Station",
-          "kicker": "Ground module",
-          "title": "The link starts at the operator",
-          "text": "The ground module in a metal housing sits at the operator station. It receives the signal from the fibre and passes video, data and control to the ground station equipment.",
-          "fact1": "BNC and HD IP video",
-          "fact2": "RJ45 100 Mbit/s",
-          "fact3": "CRSF-PPM, SBUS-PPM",
-          "fact4": "DC 5–27 V, XT60"
-        },
-        "spool": {
-          "track": "Spool",
-          "kicker": "Fibre-optic spool",
-          "title": "The fibre unwinds in flight",
-          "text": "The fibre pays out from the spool during flight. G.657A2 fibre is bend-insensitive, and a Kevlar, PVC and resin sheath protects it in harsh conditions.",
-          "fact1": "G.657A2, 0.25 mm",
-          "fact2": "typ. 0.185 dB/km at 1550 nm",
-          "fact3": "80 g/km",
-          "fact4": "FC/FC connectors"
-        },
-        "sky": {
-          "track": "Airborne",
-          "kicker": "Sky airborne module",
-          "title": "35 grams on board",
-          "text": "The sky module converts electrical signals into optical ones: Ethernet data, analogue video and TTL control signals. The link is completely immune to electromagnetic interference.",
-          "fact1": "35 g",
-          "fact2": "70 × 50 × 16 mm",
-          "fact3": "DC 5–27 V",
-          "fact4": "SBUS, CRSF"
-        },
-        "range": {
-          "track": "Range",
-          "kicker": "Spool lengths",
-          "title": "From 1 to 90 km",
-          "text": "Spools from 1 to 90 km in 15 lengths. The range depends on the terminal equipment and the attenuation of the spool used.",
-          "fact1": "15 lengths",
-          "fact2": "1–90 km",
-          "fact3": "approx. 800,000 km",
-          "fact4": "Best availability: 25, 30, 35 km"
-        },
-        "order": {
-          "track": "Order",
-          "kicker": "Polish product",
-          "title": "Polish company, Polish invoice",
-          "text": "Spools and modules are assembled in Poland. A contract with a Polish company, a VAT invoice for every order and shipping to the European Union, Ukraine and NATO countries.",
-          "fact1": "Assembled in Poland",
-          "fact2": "VAT invoice",
-          "fact3": "Lead time {min}–{max} days",
-          "fact4": "Shipping: EU, Ukraine, NATO"
-        }
-      }
+      "ctaWholesale": "Wholesale enquiry",
+      "imageAlt": "Spool Case by TMFiber spool case in olive green"
     },
     "benefits": {
       "label": "Benefits",

@@ -78,77 +78,8 @@
       "title": "Szpule światłowodowe i moduły do sterowania bezzałogowcami",
       "subtitle": "Szpule o długości od 1 do 90 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
       "ctaShop": "Zobacz szpule",
-      "ctaWholesale": "Zapytanie hurtowe"
-    },
-    "journey": {
-      "subtitle": "Szpule od 1 do 90 km oraz moduły pokładowe sky i naziemne ground. Złożone w Polsce, sprzedawane przez polską firmę z fakturą VAT.",
-      "ctaGuide": "Dobierz długość szpuli",
-      "hintStart": "Przewiń w dół",
-      "hintStartSub": "Dron wystartuje ze stacji",
-      "hintNext": "Przewiń dalej",
-      "hintNextSub": "Krok {n} z 5",
-      "skip": "Pomiń animację",
-      "sceneLabel": "Ilustracja: dron startuje ze stacji naziemnej, a za nim rozwija się światłowód",
-      "stepsLabel": "Kroki prezentacji",
-      "hud": {
-        "example": "Przykład: szpula 30 km",
-        "distance": "Dystans",
-        "spool": "Na szpuli",
-        "link": "Zakłócenia EM",
-        "linkValue": "Bez wpływu"
-      },
-      "steps": {
-        "ground": {
-          "track": "Stacja",
-          "kicker": "Moduł naziemny ground",
-          "title": "Łącze zaczyna się przy operatorze",
-          "text": "Moduł ground w metalowej obudowie stoi przy stanowisku operatora. Odbiera sygnał ze światłowodu i przekazuje obraz, dane i sterowanie do urządzeń stacji naziemnej.",
-          "fact1": "Wideo BNC i IP HD",
-          "fact2": "RJ45 100 Mb/s",
-          "fact3": "CRSF-PPM, SBUS-PPM",
-          "fact4": "DC 5–27 V, XT60"
-        },
-        "spool": {
-          "track": "Szpula",
-          "kicker": "Szpula światłowodowa",
-          "title": "Światłowód rozwija się w locie",
-          "text": "Włókno schodzi ze szpuli w trakcie lotu. Światłowód G.657A2 jest odporny na zginanie, a osłona z kevlaru, PVC i żywicy chroni go w trudnych warunkach.",
-          "fact1": "G.657A2, 0,25 mm",
-          "fact2": "typowo 0,185 dB/km przy 1550 nm",
-          "fact3": "80 g/km",
-          "fact4": "Złącza FC/FC"
-        },
-        "sky": {
-          "track": "Pokład",
-          "kicker": "Moduł pokładowy sky",
-          "title": "35 gramów na pokładzie",
-          "text": "Moduł sky zamienia sygnały elektryczne na optyczne: dane Ethernet, wideo analogowe i sygnały sterujące TTL. Łącze jest całkowicie odporne na zakłócenia elektromagnetyczne.",
-          "fact1": "35 g",
-          "fact2": "70 × 50 × 16 mm",
-          "fact3": "DC 5–27 V",
-          "fact4": "SBUS, CRSF"
-        },
-        "range": {
-          "track": "Zasięg",
-          "kicker": "Długości szpul",
-          "title": "Od 1 do 90 km",
-          "text": "Szpule od 1 do 90 km w 15 długościach. Zasięg zależy od urządzeń końcowych i tłumienności użytej szpuli.",
-          "fact1": "15 długości",
-          "fact2": "1–90 km",
-          "fact3": "ok. 800 000 km",
-          "fact4": "Największa dostępność: 25, 30, 35 km"
-        },
-        "order": {
-          "track": "Zamówienie",
-          "kicker": "Polski produkt",
-          "title": "Polska firma, polska faktura",
-          "text": "Szpule i moduły są składane w Polsce. Umowa z polską firmą, faktura VAT do każdego zamówienia i wysyłka do Unii Europejskiej, na Ukrainę i do krajów NATO.",
-          "fact1": "Złożone w Polsce",
-          "fact2": "Faktura VAT",
-          "fact3": "Realizacja {min}–{max} dni",
-          "fact4": "Wysyłka: UE, Ukraina, NATO"
-        }
-      }
+      "ctaWholesale": "Zapytanie hurtowe",
+      "imageAlt": "Obudowa szpuli Spool Case by TMFiber w kolorze oliwkowym"
     },
     "benefits": {
       "label": "Zalety",
