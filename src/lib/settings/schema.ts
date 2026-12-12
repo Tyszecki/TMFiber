@@ -28,6 +28,9 @@ export const companySchema = z.object({
   /** Separate address for complaints (returns page); falls back to `email`. */
   complaints_email: z.string().nullable().default(null),
   phones: z.array(z.string()).default([]),
+  /** Phone numbers for WhatsApp and Telegram buttons (contact page, footer); empty = no button. */
+  whatsapp: z.string().nullable().default(null),
+  telegram: z.string().nullable().default(null),
 });
 
 export const leadTimeSchema = z

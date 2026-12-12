@@ -12,6 +12,8 @@ const ready: PublicSettings = {
     email: "biuro@example.com",
     complaints_email: null,
     phones: [],
+    whatsapp: null,
+    telegram: null,
   },
   shipping: {
     zones: { PL: ["PL"] },

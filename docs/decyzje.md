@@ -152,3 +152,17 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   Przechowywanie 13 miesięcy. Wykresy bez dodatkowych bibliotek (SVG), kolory sprawdzone pod kątem daltonizmu.
 - Eksport CSV (średnik, UTF-8 z BOM – otwiera się w Excelu); komórki zaczynające się od `=`, `+`, `-`, `@` są poprzedzane
   apostrofem, żeby arkusz nie wykonał danych wpisanych przez klientów.
+- 2026-12-12 – **Nowe elementy strony** (wątek „Dodać nowe funkcje do strony”):
+  - Sekcja „Dlaczego TMFiber” (strona główna i „O nas”) – akcent na polskość: złożone w Polsce, polska firma i umowa,
+    polska faktura, „sprawdzony i certyfikowany” (bez nazw certyfikatów, dopóki nie zostaną podane), jasne zasady.
+  - Strona „Dobór szpuli” (`/pl/dobor-szpuli`): tabela wszystkich szpul (długość, masa, wymiary, dostępność) i pole
+    „planowana odległość” → najkrótsza szpula nie krótsza niż podana odległość. Bez doliczania zapasu i bez twierdzeń
+    o zgodności modułów z długimi szpulami – zasięg modułów odsyła do ich specyfikacji.
+  - Karta katalogowa PDF generowana automatycznie z danych produktu (`/api/datasheet/<język>/<SKU>`), tylko gdy właściciel
+    nie wgrał własnej. Te PDF-y mogą być indeksowane przez Google (wyjątek w robots.txt).
+  - Formularz kontaktowy na stronie Kontakt – wiadomości trafiają do listy „Zapytania” w panelu z notatką
+    „Formularz kontaktowy” (bez zmian w bazie). Przyciski WhatsApp/Telegram – numery w Ustawieniach → Dane firmy.
+  - Kliknięcia w PDF, WhatsApp, Telegram i wysłanie formularza są liczone w statystykach (etykiety `datasheet`, `whatsapp`,
+    `telegram`, `contact_form`).
+  - Google Search Console / Bing: znacznik weryfikacyjny z `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`
+    (alternatywnie weryfikacja rekordem TXT w DNS w OVH).

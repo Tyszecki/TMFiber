@@ -41,7 +41,16 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: `${BRAND_NAME} – ${t("title")}`, template: `%s | ${BRAND_NAME}` },
     description: t("description"),
+    verification: siteVerification(),
   };
+}
+
+/** Search Console / Bing Webmaster ownership meta tags (codes from env; not secret). */
+function siteVerification(): Metadata["verification"] {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return { google: google || undefined, other: bing ? { "msvalidate.01": bing } : undefined };
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {

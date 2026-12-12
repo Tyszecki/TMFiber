@@ -14,7 +14,7 @@ export const CATALOG_CACHE_TAG = "catalog";
 
 const LIST_SELECT = `
   id, sku, type, length_km, weight_kg, stock_qty, allow_preorder,
-  lead_time_override_min_days, lead_time_override_max_days, sort_order,
+  lead_time_override_min_days, lead_time_override_max_days, sort_order, dimensions_mm,
   product_translations ( locale, name, slug, short_description ),
   product_images ( storage_path, alt, position ),
   product_prices ( currency, min_qty, unit_net, compare_at_net )
@@ -23,7 +23,7 @@ const LIST_SELECT = `
 const DETAIL_SELECT = `
   id, sku, type, length_km, weight_kg, stock_qty, allow_preorder,
   lead_time_override_min_days, lead_time_override_max_days, sort_order,
-  specs, gpsr, dimensions_mm, hs_code,
+  dimensions_mm, specs, gpsr, hs_code,
   product_translations ( locale, name, slug, short_description, description_md, in_the_box, seo_title, seo_description ),
   product_images ( storage_path, alt, position ),
   product_documents ( kind, locale, storage_path ),
@@ -71,10 +71,17 @@ type ListRow = {
   lead_time_override_min_days: number | null;
   lead_time_override_max_days: number | null;
   sort_order: number;
+  dimensions_mm: Json | null;
   product_translations: { locale: string; name: string; slug: string; short_description: string | null }[];
   product_images: ImageRow[];
   product_prices: PriceRow[];
 };
+
+function mapDimensions(value: Json | null): Record<string, number> | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const dims = Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "number")) as Record<string, number>;
+  return Object.keys(dims).length ? dims : null;
+}
 
 function mapListRow(row: ListRow, locale: AppLocale): CatalogProduct | null {
   const tr = pickTranslation(row.product_translations, locale);
@@ -86,6 +93,7 @@ function mapListRow(row: ListRow, locale: AppLocale): CatalogProduct | null {
     type: row.type,
     lengthKm: row.length_km,
     weightKg: row.weight_kg,
+    dimensionsMm: mapDimensions(row.dimensions_mm),
     stockQty: row.stock_qty,
     allowPreorder: row.allow_preorder,
     leadTimeOverride: leadOverride(row.lead_time_override_min_days, row.lead_time_override_max_days),
@@ -165,7 +173,6 @@ export async function getProductBySlug(locale: AppLocale, slug: string): Promise
   const row = data as unknown as ListRow & {
     specs: Json;
     gpsr: Json;
-    dimensions_mm: Json | null;
     hs_code: string | null;
     product_translations: (ListRow["product_translations"][number] & {
       description_md: string | null;
@@ -202,13 +209,6 @@ export async function getProductBySlug(locale: AppLocale, slug: string): Promise
       fileName: d.storage_path.split("/").pop() ?? d.storage_path,
     }));
 
-  const dimensions =
-    row.dimensions_mm && typeof row.dimensions_mm === "object" && !Array.isArray(row.dimensions_mm)
-      ? (Object.fromEntries(
-          Object.entries(row.dimensions_mm).filter(([, v]) => typeof v === "number"),
-        ) as Record<string, number>)
-      : null;
-
   return {
     status: "found",
     product: {
@@ -221,7 +221,6 @@ export async function getProductBySlug(locale: AppLocale, slug: string): Promise
       seoDescription: tr.seo_description,
       specs: asArray<SpecItem>(row.specs),
       gpsr: (row.gpsr && typeof row.gpsr === "object" && !Array.isArray(row.gpsr) ? row.gpsr : {}) as GpsrInfo,
-      dimensionsMm: dimensions && Object.keys(dimensions).length ? dimensions : null,
       hsCode: row.hs_code,
       images: mapImages(row.product_images, locale, tr.name),
       documents,

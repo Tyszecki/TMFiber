@@ -8,6 +8,7 @@ function product(p: Partial<CatalogProduct> & { sku: string }): CatalogProduct {
     type: "spool",
     lengthKm: null,
     weightKg: null,
+    dimensionsMm: null,
     stockQty: 0,
     allowPreorder: true,
     leadTimeOverride: null,

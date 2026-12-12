@@ -10,7 +10,8 @@ export function buildRobots(production: boolean): MetadataRoute.Robots {
     (["/account", "/cart", "/checkout"] as const).map((href) => getPathname({ locale, href })),
   );
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/*/admin", ...new Set(privatePaths)] }],
+    // Generated product datasheets (PDF) may be indexed; the rest of /api/ may not.
+    rules: [{ userAgent: "*", allow: ["/", "/api/datasheet/"], disallow: ["/api/", "/*/admin", ...new Set(privatePaths)] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

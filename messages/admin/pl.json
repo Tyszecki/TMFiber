@@ -44,6 +44,11 @@
       "items": "Produkty",
       "endUser": "Użytkownik końcowy",
       "intendedUse": "Zastosowanie"
+    },
+    "contact": {
+      "subject": "Wiadomość z formularza kontaktowego – {name}",
+      "intro": "Wpłynęła wiadomość z formularza na stronie Kontakt.",
+      "note": "Formularz kontaktowy"
     }
   },
   "Admin": {
@@ -435,6 +440,8 @@
       "email": "E-mail kontaktowy",
       "complaintsEmail": "E-mail do reklamacji (strona „Reklamacje i zwroty”; puste = e-mail kontaktowy)",
       "phones": "Telefony (każdy w nowej linii)",
+      "whatsapp": "Numer WhatsApp (przycisk na stronie Kontakt i w stopce; puste = bez przycisku)",
+      "telegram": "Numer Telegram (przycisk na stronie Kontakt i w stopce; puste = bez przycisku)",
       "bankAccounts": "Konta bankowe do faktur proforma",
       "holder": "Odbiorca",
       "bankName": "Bank",

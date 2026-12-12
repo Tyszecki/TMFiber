@@ -19,6 +19,8 @@ import { PurchasePanel } from "@/components/product/purchase-panel";
 import { CatalogCard } from "@/components/shop/catalog-card";
 import { RegisterAlternateSlugs } from "@/lib/alternate-slugs";
 import { localizedText } from "@/lib/catalog/localize";
+import { buildSpecRows } from "@/lib/catalog/spec-rows";
+import { datasheetPath } from "@/lib/pdf/datasheet-path";
 import { getCatalog, getProductBySlug, getProductSlugs } from "@/lib/catalog/queries";
 import { relatedProducts } from "@/lib/catalog/related";
 import type { ProductDetail } from "@/lib/catalog/types";
@@ -120,10 +122,9 @@ export default function ProductPage({ params }: PageProps<"/[locale]/product/[sl
 async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slug]">, "params">) {
   const { slug } = await params;
   const { locale, product } = await loadProduct(slug);
-  const [t, tPages, tCommon, settings, catalog, format] = await Promise.all([
+  const [t, tPages, settings, catalog, format] = await Promise.all([
     getTranslations("Product"),
     getTranslations("Pages"),
-    getTranslations("Common"),
     getPublicSettings(),
     getCatalog(locale),
     getFormatter(),
@@ -132,23 +133,19 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
   const vatRate = settings.vat.domestic_rate;
   const pricesShown = showPrices(settings);
 
-  const specRows: SpecRow[] = [];
-  if (product.lengthKm != null) specRows.push({ label: t("length"), value: tCommon("lengthKm", { length: format.number(product.lengthKm) }) });
-  for (const spec of product.specs) {
-    const label = localizedText(spec.label, locale);
-    const value = localizedText(spec.value, locale);
-    if (label && value) specRows.push({ label, value });
-  }
-  if (product.dimensionsMm) {
-    const parts = Object.entries(product.dimensionsMm).map(([key, value]) => {
-      const name = ["diameter", "height", "length", "width"].includes(key)
-        ? t(`dimension.${key as "diameter" | "height" | "length" | "width"}`)
-        : key;
-      return `${name} ${format.number(value)} mm`;
-    });
-    specRows.push({ label: t("dimensions"), value: parts.join(", ") });
-  }
-  if (product.weightKg != null) specRows.push({ label: t("weight"), value: `${format.number(product.weightKg)} kg` });
+  const specRows: SpecRow[] = buildSpecRows(
+    product,
+    locale,
+    {
+      length: t("length"),
+      dimensions: t("dimensions"),
+      weight: t("weight"),
+      dimension: { diameter: t("dimension.diameter"), height: t("dimension.height"), length: t("dimension.length"), width: t("dimension.width") },
+    },
+    (n) => format.number(n),
+  );
+  // Generated datasheet (from the catalog data) unless the owner uploaded their own.
+  const generatedDatasheet = !product.documents.some((d) => d.kind === "datasheet") && specRows.length > 0;
 
   const gpsr = product.gpsr;
   const euResponsible = gpsr.eu_responsible?.name ? gpsr.eu_responsible : settings.euResponsiblePerson;
@@ -261,13 +258,29 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
 
         <div className="grid gap-x-10 lg:grid-cols-2">
           <Section id="documents" title={t("documents")}>
-            {product.documents.length ? (
+            {product.documents.length || generatedDatasheet ? (
               <ul className="space-y-2">
+                {generatedDatasheet ? (
+                  <li>
+                    <a
+                      href={datasheetPath(locale, product.sku)}
+                      download
+                      data-track="datasheet"
+                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-olive-500"
+                    >
+                      <FileText className="size-5 text-olive-300" strokeWidth={1.5} aria-hidden />
+                      <span className="flex-1">{t("documentKind.datasheet")}</span>
+                      <span className="tech-label">PDF</span>
+                      <Download className="size-4 text-sand-400" strokeWidth={1.5} aria-hidden />
+                    </a>
+                  </li>
+                ) : null}
                 {product.documents.map((doc) => (
                   <li key={doc.url}>
                     <a
                       href={doc.url}
                       download
+                      data-track={doc.kind}
                       className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-olive-500"
                     >
                       <FileText className="size-5 text-olive-300" strokeWidth={1.5} aria-hidden />

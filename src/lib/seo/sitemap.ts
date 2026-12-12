@@ -4,7 +4,7 @@ import { absoluteUrl } from "./urls";
 
 /** Public, indexable pages (no account, cart, checkout or admin). */
 export const SITEMAP_PAGES = [
-  "/", "/shop", "/wholesale", "/shipping-and-payment", "/returns-and-complaints", "/faq",
+  "/", "/shop", "/spool-guide", "/wholesale", "/shipping-and-payment", "/returns-and-complaints", "/faq",
   "/about", "/contact", "/documents", "/terms", "/privacy", "/cookies", "/withdrawal",
 ] as const;
 

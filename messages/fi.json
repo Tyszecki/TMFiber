@@ -68,7 +68,8 @@
     "documents": "Ladattavat asiakirjat",
     "terms": "Toimitusehdot",
     "privacy": "Tietosuojaseloste",
-    "cookies": "Evästeet"
+    "cookies": "Evästeet",
+    "spoolGuide": "Kelan valinta"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Valitse pituus",
       "subtitle": "Pituudet 1–90 km. Saatavilla on noin 800 000 km valokuitua.",
       "popular": "Paras saatavuus",
-      "tileAction": "Kelat {length} km"
+      "tileAction": "Kelat {length} km",
+      "guideLink": "Kelojen vertailu ja pituuden valinta"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Seurantanumero",
       "trackingLink": "Seuraa pakettia",
       "accountHint": "Tilauksen tiedot löytyvät asiakastililtä."
+    },
+    "contact": {
+      "subject": "Olemme vastaanottaneet viestisi",
+      "preview": "Vahvistus yhteydenottolomakkeen viestin vastaanottamisesta",
+      "intro": "kiitos viestistäsi. Vahvistamme, että olemme vastaanottaneet sen.",
+      "next": "Vastaamme sähköpostitse mahdollisimman pian."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Luonnos – asiakirja on valmisteilla, eikä sisältö ole lopullinen.",
     "version": "Versio {version}"
+  },
+  "WhyUs": {
+    "label": "Miksi TMFiber",
+    "title": "Puolalainen tuote, puolalainen yritys",
+    "intro": "TMFiber-kelat ja -moduulit kootaan Puolassa. Myynnistä vastaa puolalainen yritys: puolalainen sopimus, puolalainen lasku ja selkeät ehdot.",
+    "madeInPoland": {
+      "title": "Koottu Puolassa",
+      "text": "Kelat ja moduulit kootaan Puolassa. Kotimainen tuote, josta vastaa tietty yritys."
+    },
+    "polishCompany": {
+      "title": "Puolalainen yritys, puolalainen sopimus",
+      "text": "Sopimus tehdään puolalaisen yrityksen kanssa kaupan käyttöehdoissa kuvatuin ehdoin."
+    },
+    "invoice": {
+      "title": "Puolalainen ALV-lasku",
+      "text": "Lasku jokaisesta tilauksesta. EU-yrityksille käännetty verovelvollisuus ALV-tunnisteen tarkistuksen jälkeen."
+    },
+    "tested": {
+      "title": "Testattu ja sertifioitu",
+      "text": "Hyväksi havaittu tuote, jonka kaikki tekniset tiedot ovat sivustolla ja PDF-tuoteselosteessa."
+    },
+    "clearTerms": {
+      "title": "Selkeät ehdot",
+      "text": "Toimitusaika ilmoitettu jokaisen tuotteen kohdalla, lähetyksen seurantanumero ja suora yhteys puhelimitse tai sähköpostitse."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Yhteydenottolomake",
+    "formIntro": "Kysymykset tuotteen valinnasta, toimitusajoista tai tilauksista. Vastaus lähetetään sähköpostitse.",
+    "name": "Etu- ja sukunimi",
+    "company": "Yritys (valinnainen)",
+    "privacy": "Annan suostumukseni tietojeni käsittelyyn viestiin vastaamista varten <privacy>tietosuojakäytännön</privacy> mukaisesti.",
+    "submit": "Lähetä viesti",
+    "sentTitle": "Viesti on lähetetty",
+    "sentText": "Kiitos. Vahvistus on lähetetty sähköpostitse, ja vastaamme mahdollisimman pian."
+  },
+  "Datasheet": {
+    "title": "Tuoteseloste",
+    "footer": "Luotu {date} kaupan tietojen perusteella. Ajantasainen versio: {url}"
+  },
+  "SpoolGuide": {
+    "title": "Kelan valinta",
+    "metaDescription": "TMFiber-valokuitukelojen vertailu 1–90 km: pituus, paino, mitat ja saatavuus. Kelan pituuden valinta suunnitellulle reitille.",
+    "intro": "Kaikki kelat vertailtuna yhdessä paikassa. Kun syötät suunnitellun etäisyyden, taulukko näyttää lyhimmän kelan, joka kattaa sen.",
+    "distanceLabel": "Suunniteltu etäisyys",
+    "hint": "Syötä etäisyys kilometreinä, esim. 25.",
+    "result": "Lyhin etäisyyden kattava kela: <link>{name}</link>.",
+    "resultWeight": "Paino: {weight}.",
+    "tooLong": "Luettelossa ei ole näin pitkää kelaa. Lähetä <link>tarjouspyyntö</link>.",
+    "tableCaption": "Valokuitukelojen vertailu",
+    "colLength": "Pituus",
+    "colProduct": "Tuote",
+    "colWeight": "Paino",
+    "colDimensions": "Mitat",
+    "colAvailability": "Saatavuus",
+    "recommended": "ehdotettu kela",
+    "notesTitle": "Huomioitavaa",
+    "note1": "Kelan pituus valitaan koko suunnitellun reitin mukaan, ei vain linnuntien etäisyyden mukaan. Varaus riippuu käyttötarkoituksesta.",
+    "note2": "Kunkin kelan kaikki tiedot (kuitutyyppi, vaimennus, liittimet) ovat tuotesivulla ja PDF-tuoteselosteessa.",
+    "note3": "Sky- ja ground-moduulien kantama on ilmoitettu niiden teknisissä tiedoissa. Ota yhteyttä moduulien valinnasta pidemmille reiteille.",
+    "helpTitle": "Apua valintaan",
+    "helpText": "Suuremmissa määrissä tai erityisissä käyttötarkoituksissa autamme valitsemaan kelan ja moduulit.",
+    "helpCtaQuote": "Tarjouspyyntö",
+    "helpCtaContact": "Yhteystiedot"
   }
 }

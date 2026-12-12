@@ -68,7 +68,8 @@
     "documents": "Downloads",
     "terms": "Terms and conditions",
     "privacy": "Privacy policy",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "spoolGuide": "Spool selection"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Choose a length",
       "subtitle": "Lengths from 1 to 90 km. Approximately 800,000 km of fibre is available.",
       "popular": "Best availability",
-      "tileAction": "{length} km spools"
+      "tileAction": "{length} km spools",
+      "guideLink": "Spool comparison and length selection"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Tracking number",
       "trackingLink": "Track parcel",
       "accountHint": "Order details are available in your customer account."
+    },
+    "contact": {
+      "subject": "We have received your message",
+      "preview": "Confirmation of your contact form message",
+      "intro": "thank you for your message. We confirm that we have received it.",
+      "next": "We will reply by e-mail as soon as possible."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Draft – this document is being prepared and its content is not final.",
     "version": "Version {version}"
+  },
+  "WhyUs": {
+    "label": "Why TMFiber",
+    "title": "A Polish product from a Polish company",
+    "intro": "TMFiber spools and modules are assembled in Poland. Sales are handled by a Polish company: a Polish contract, a Polish invoice and clear terms.",
+    "madeInPoland": {
+      "title": "Assembled in Poland",
+      "text": "Spools and modules are assembled in Poland. A domestic product with a specific company responsible for it."
+    },
+    "polishCompany": {
+      "title": "Polish company, Polish contract",
+      "text": "The contract is concluded with a Polish company, on the terms set out in the shop's terms and conditions."
+    },
+    "invoice": {
+      "title": "Polish VAT invoice",
+      "text": "A VAT invoice for every order. EU businesses get reverse charge after VAT number verification."
+    },
+    "tested": {
+      "title": "Tested and certified",
+      "text": "A proven product with full technical parameters on the website and in the PDF datasheet."
+    },
+    "clearTerms": {
+      "title": "Clear terms",
+      "text": "Lead time shown on each product, a tracking number for the shipment and direct contact by phone or e-mail."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Contact form",
+    "formIntro": "Questions about product selection, lead times or orders. The reply will be sent by e-mail.",
+    "name": "Full name",
+    "company": "Company (optional)",
+    "privacy": "I consent to the processing of my data in order to reply to this message in accordance with the <privacy>privacy policy</privacy>.",
+    "submit": "Send message",
+    "sentTitle": "Message sent",
+    "sentText": "Thank you. A confirmation has been sent by e-mail and we will reply as soon as possible."
+  },
+  "Datasheet": {
+    "title": "Datasheet",
+    "footer": "Generated on {date} from shop data. Current version: {url}"
+  },
+  "SpoolGuide": {
+    "title": "Spool selection",
+    "metaDescription": "Comparison of TMFiber fibre-optic spools from 1 to 90 km: length, weight, dimensions and availability. Choosing the spool length for the planned route.",
+    "intro": "All spools compared in one place. Enter the planned distance and the table will show the shortest spool that covers it.",
+    "distanceLabel": "Planned distance",
+    "hint": "Enter the distance in kilometres, e.g. 25.",
+    "result": "Shortest spool covering this distance: <link>{name}</link>.",
+    "resultWeight": "Weight: {weight}.",
+    "tooLong": "No spool in the catalogue is that long. Please send a <link>request for quotation</link>.",
+    "tableCaption": "Fibre-optic spool comparison",
+    "colLength": "Length",
+    "colProduct": "Product",
+    "colWeight": "Weight",
+    "colDimensions": "Dimensions",
+    "colAvailability": "Availability",
+    "recommended": "suggested spool",
+    "notesTitle": "Things to consider",
+    "note1": "Choose the spool length for the whole planned route, not just the straight-line distance. The reserve depends on the application.",
+    "note2": "Full parameters of each spool (fibre type, attenuation, connectors) are given on the product page and in the PDF datasheet.",
+    "note3": "The range of the sky and ground modules is given in their specifications. For module selection on longer routes, please contact us.",
+    "helpTitle": "Selection support",
+    "helpText": "For larger quantities or unusual applications we will help choose the spool and modules.",
+    "helpCtaQuote": "Request a quote",
+    "helpCtaContact": "Contact"
   }
 }

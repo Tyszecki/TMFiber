@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { getTranslations } from "next-intl/server";
 import { InfoPage, InfoSection } from "@/components/layout/info-page";
 import { Link } from "@/i18n/navigation";
+import { WhyUs } from "@/components/home/why-us";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
@@ -21,6 +22,9 @@ export default async function AboutPage() {
           </Link>
         </p>
       </InfoSection>
+      <section aria-labelledby="why-title" className="border-t border-graphite-700 pt-8">
+        <WhyUs />
+      </section>
       <InfoSection id="company" title={t("companyTitle")}>
         <p className="font-mono text-sm text-bone-300">TODO – {tc("todo")}</p>
       </InfoSection>

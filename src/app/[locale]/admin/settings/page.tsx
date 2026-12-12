@@ -73,6 +73,8 @@ export default async function AdminSettings() {
             <Field name="complaints_email" label={t("settings.complaintsEmail")} value={s.company.complaints_email} type="email" />
             <label className="text-sm sm:col-span-2"><span className="mb-1 block text-bone-300">{t("settings.phones")}</span>
               <textarea name="phones" rows={2} defaultValue={s.company.phones.join("\n")} className={textareaCls} /></label>
+            <Field name="whatsapp" label={t("settings.whatsapp")} value={s.company.whatsapp} type="tel" />
+            <Field name="telegram" label={t("settings.telegram")} value={s.company.telegram} type="tel" />
           </>
         ))}
         {form("bank_accounts", t("settings.bankAccounts"), <>{bankFields("PLN")}{bankFields("EUR")}</>)}
