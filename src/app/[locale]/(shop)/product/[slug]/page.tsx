@@ -24,7 +24,7 @@ import { relatedProducts } from "@/lib/catalog/related";
 import type { ProductDetail } from "@/lib/catalog/types";
 import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
-import type { ContactPerson } from "@/lib/settings/schema";
+import { showPrices, type ContactPerson } from "@/lib/settings/schema";
 
 const PLACEHOLDER_SLUG = "__placeholder__";
 
@@ -130,6 +130,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
   ]);
   const currency = defaultCurrencyForLocale(locale);
   const vatRate = settings.vat.domestic_rate;
+  const pricesShown = showPrices(settings);
 
   const specRows: SpecRow[] = [];
   if (product.lengthKm != null) specRows.push({ label: t("length"), value: tCommon("lengthKm", { length: format.number(product.lengthKm) }) });
@@ -159,7 +160,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
     <>
       <JsonLd
         data={[
-          productLd(product, { url: productUrl, currency, vatRate, brand: settings.company.brand_name || BRAND_NAME }),
+          productLd(product, { url: productUrl, currency, vatRate, brand: settings.company.brand_name || BRAND_NAME, showPrice: pricesShown }),
           breadcrumbLd([
             { name: t("home"), url: absoluteUrl(locale, "/") },
             { name: tPages("shop"), url: absoluteUrl(locale, "/shop") },
@@ -204,10 +205,10 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
                 productId={product.id}
                 sku={product.sku}
                 salesEnabled={settings.salesEnabled}
-                tiers={product.prices[currency]}
+                tiers={pricesShown ? product.prices[currency] : []}
                 currency={currency}
                 vatRate={vatRate}
-                lowest30d={product.lowestPrice30d[currency]}
+                lowest30d={pricesShown ? product.lowestPrice30d[currency] : null}
                 stockQty={product.stockQty}
                 allowPreorder={product.allowPreorder}
                 leadTimeOverride={product.leadTimeOverride}
@@ -318,7 +319,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((p) => (
                 <li key={p.id} className="flex">
-                  <CatalogCard product={p} currency={currency} vatRate={vatRate} />
+                  <CatalogCard product={p} currency={currency} vatRate={vatRate} showPrice={pricesShown} />
                 </li>
               ))}
             </ul>

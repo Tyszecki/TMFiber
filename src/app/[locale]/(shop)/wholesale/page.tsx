@@ -11,6 +11,7 @@ import { getCatalog } from "@/lib/catalog/queries";
 import { shippableCountries } from "@/lib/countries";
 import { turnstileSiteKey } from "@/lib/security/turnstile.server";
 import { getPublicSettings } from "@/lib/settings/public";
+import { showPrices } from "@/lib/settings/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
@@ -49,7 +50,7 @@ export default async function WholesalePage() {
           {(["point1", "point2", "point3", "point4"] as const).map((k) => (
             <li key={k} className="flex gap-2">
               <Check className="mt-0.5 size-4 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
-              {tHome(`business.${k}`)}
+              {tHome(k === "point1" && !showPrices(settings) ? "business.point1OnRequest" : `business.${k}`)}
             </li>
           ))}
         </ul>

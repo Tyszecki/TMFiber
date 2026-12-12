@@ -102,6 +102,7 @@
       "title": "Per aziende ed enti",
       "text": "Ordini all’ingrosso, gare d’appalto e acquisti ricorrenti per produttori di droni, integratori ed enti.",
       "point1": "Prezzi netti indicati su ogni prodotto",
+      "point1OnRequest": "Prezzi comunicati in un'offerta dopo la richiesta",
       "point2": "Verifica della partita IVA UE nel sistema VIES e inversione contabile",
       "point3": "Pagamento con bonifico su fattura proforma",
       "point4": "Offerte personalizzate per quantità maggiori",

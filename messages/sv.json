@@ -102,6 +102,7 @@
       "title": "För företag och myndigheter",
       "text": "Grossistbeställningar, upphandlingar och återkommande inköp för UAV-tillverkare, integratörer och myndigheter.",
       "point1": "Nettopriser vid varje produkt",
+      "point1OnRequest": "Priser lämnas i en offert efter förfrågan",
       "point2": "Kontroll av EU-momsnummer i VIES och omvänd skattskyldighet",
       "point3": "Betalning via banköverföring mot proformafaktura",
       "point4": "Individuella offerter för större volymer",

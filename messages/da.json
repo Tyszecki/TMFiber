@@ -102,6 +102,7 @@
       "title": "Til virksomheder og institutioner",
       "text": "Engrosordrer, udbud og tilbagevendende indkøb for droneproducenter, integratorer og institutioner.",
       "point1": "Nettopriser ved hvert produkt",
+      "point1OnRequest": "Priser oplyses i et tilbud efter forespørgsel",
       "point2": "Kontrol af EU-momsnummer i VIES og omvendt betalingspligt",
       "point3": "Betaling via bankoverførsel mod proformafaktura",
       "point4": "Individuelle tilbud på større mængder",

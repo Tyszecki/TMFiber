@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/container";
 import { TechLabel } from "@/components/ui/tech-label";
 import { POPULAR_SPOOL_LENGTHS_KM, SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
 import { getPublicSettings } from "@/lib/settings/public";
+import { showPrices } from "@/lib/settings/schema";
 import { JsonLd, organizationLd } from "@/lib/seo/json-ld";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -156,7 +157,7 @@ export default async function HomePage() {
             {(["point1", "point2", "point3", "point4"] as const).map((key) => (
               <li key={key} className="flex gap-3 border-b border-graphite-700 py-3 last:border-b-0">
                 <Check className="mt-1 size-4 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
-                <span>{t(`business.${key}`)}</span>
+                <span>{t(key === "point1" && !showPrices(settings) ? "business.point1OnRequest" : `business.${key}`)}</span>
               </li>
             ))}
           </ul>

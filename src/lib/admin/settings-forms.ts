@@ -14,6 +14,7 @@ export type SettingsKey =
   | "vat"
   | "oss_enabled"
   | "sales_enabled"
+  | "prices_visible"
   | "thresholds"
   | "legal"
   | "notification_emails";
@@ -97,6 +98,8 @@ export function buildSettingValue(key: SettingsKey, get: Get, getAll: (name: str
       return { ok: true, value: get("oss_enabled") === "on" };
     case "sales_enabled":
       return { ok: true, value: get("sales_enabled") === "on" };
+    case "prices_visible":
+      return { ok: true, value: get("prices_visible") === "on" };
     case "thresholds":
       return check(thresholdsSchema, {
         end_user_statement_net: { PLN: minorOrNull(get("end_user_PLN")), EUR: minorOrNull(get("end_user_EUR")) },

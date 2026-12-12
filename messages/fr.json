@@ -102,6 +102,7 @@
       "title": "Pour les entreprises et les institutions",
       "text": "Commandes en gros, appels d’offres et achats récurrents pour les fabricants de drones, les intégrateurs et les institutions.",
       "point1": "Prix HT affichés sur chaque produit",
+      "point1OnRequest": "Prix communiqués dans une offre après une demande",
       "point2": "Vérification du numéro de TVA intracommunautaire dans VIES et autoliquidation",
       "point3": "Paiement par virement sur facture proforma",
       "point4": "Devis personnalisé pour les grandes quantités",

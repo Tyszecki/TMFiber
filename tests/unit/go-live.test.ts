@@ -80,4 +80,12 @@ describe("sales switch", () => {
     expect(parsePublicSettings([]).salesEnabled).toBe(false);
     expect(parsePublicSettings([{ key: "sales_enabled", value: true }]).salesEnabled).toBe(true);
   });
+
+  it("hides prices by default and always shows them when sales are on", async () => {
+    const { parsePublicSettings, showPrices } = await import("@/lib/settings/schema");
+    expect(parsePublicSettings([]).pricesVisible).toBe(false);
+    expect(showPrices(parsePublicSettings([]))).toBe(false);
+    expect(showPrices(parsePublicSettings([{ key: "prices_visible", value: true }]))).toBe(true);
+    expect(showPrices(parsePublicSettings([{ key: "sales_enabled", value: true }]))).toBe(true);
+  });
 });

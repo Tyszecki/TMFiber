@@ -27,7 +27,18 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 const withChange = (filters: ShopFilters, change: Partial<ShopFilters>) => filtersToQuery({ ...filters, ...change });
 
 /** Product type tabs and sort links above the results. */
-export async function ShopToolbar({ filters, types, count }: { filters: ShopFilters; types: ProductType[]; count: number }) {
+export async function ShopToolbar({
+  filters,
+  types,
+  count,
+  priceSort,
+}: {
+  filters: ShopFilters;
+  types: ProductType[];
+  count: number;
+  /** False while prices are hidden: no "price ascending/descending" sort links. */
+  priceSort: boolean;
+}) {
   const t = await getTranslations("Shop");
   const typeLabel: Record<ProductType, string> = {
     spool: t("typeSpool"),
@@ -40,7 +51,7 @@ export async function ShopToolbar({ filters, types, count }: { filters: ShopFilt
     { value: "price_asc", label: t("sortPriceAsc") },
     { value: "price_desc", label: t("sortPriceDesc") },
     { value: "length", label: t("sortLength") },
-  ];
+  ].filter((s) => priceSort || !s.value.startsWith("price")) as { value: Sort; label: string }[];
   const tab = (active: boolean) =>
     cn(
       "-mb-px inline-flex h-11 items-center border-b-2 px-1 text-sm transition-colors duration-150",

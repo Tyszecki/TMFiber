@@ -102,6 +102,7 @@
       "title": "Yrityksille ja julkisille organisaatioille",
       "text": "Tukkutilaukset, tarjouskilpailut ja säännölliset hankinnat lennokkivalmistajille, integraattoreille ja julkisille organisaatioille.",
       "point1": "Verottomat hinnat tuotteen kohdalla",
+      "point1OnRequest": "Hinnat ilmoitetaan tarjouksessa tiedustelun jälkeen",
       "point2": "EU-ALV-tunnisteen tarkistus VIES-järjestelmässä ja käännetty verovelvollisuus",
       "point3": "Maksu tilisiirrolla proformalaskua vastaan",
       "point4": "Yksilöllinen tarjous suuremmille määrille",

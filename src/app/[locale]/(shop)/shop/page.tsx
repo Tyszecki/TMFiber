@@ -18,6 +18,7 @@ import {
 import { getCatalog } from "@/lib/catalog/queries";
 import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
+import { showPrices } from "@/lib/settings/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
@@ -41,7 +42,11 @@ async function ShopResults({
     getCatalog(locale),
     getPublicSettings(),
   ]);
-  const filters = parseShopFilters(params);
+  const pricesShown = showPrices(settings);
+  const parsed = parseShopFilters(params);
+  // Without visible prices, sorting by price would reveal the price order: fall back to the default order.
+  const filters =
+    !pricesShown && (parsed.sort === "price_asc" || parsed.sort === "price_desc") ? { ...parsed, sort: "default" as const } : parsed;
   const currency = defaultCurrencyForLocale(locale);
   const products = applyShopFilters([...catalog], filters, currency);
   const types = PRODUCT_TYPES.filter((type) =>
@@ -65,7 +70,7 @@ async function ShopResults({
         />
       </aside>
       <div className="min-w-0 space-y-6">
-        <ShopToolbar filters={filters} types={types} count={products.length} />
+        <ShopToolbar filters={filters} types={types} count={products.length} priceSort={pricesShown} />
         {products.length ? (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {products.map((product) => (
@@ -74,6 +79,7 @@ async function ShopResults({
                   product={product}
                   currency={currency}
                   vatRate={settings.vat.domestic_rate}
+                  showPrice={pricesShown}
                 />
               </li>
             ))}
@@ -115,7 +121,7 @@ export default async function ShopPage({
   searchParams,
 }: PageProps<"/[locale]/shop">) {
   const t = await getTranslations("Pages");
-  const tShop = await getTranslations("Shop");
+  const [tShop, settings] = await Promise.all([getTranslations("Shop"), getPublicSettings()]);
   return (
     <Container className="py-12">
       <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -124,7 +130,7 @@ export default async function ShopPage({
           <h1 className="mt-2">{t("shop")}</h1>
           <p className="mt-3 max-w-prose text-bone-300">{tShop("intro")}</p>
         </div>
-        <BuyerTypeToggle className="lg:max-w-sm" />
+        {showPrices(settings) ? <BuyerTypeToggle className="lg:max-w-sm" /> : null}
       </div>
       <Suspense fallback={<ResultsSkeleton label={tShop("loading")} />}>
         <ShopResults searchParams={searchParams} />
