@@ -57,6 +57,9 @@ export default async function AdminSettings() {
         {form("sales_enabled", t("settings.sales"), (
           <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="sales_enabled" defaultChecked={s.salesEnabled} className="accent-sand-400" /> {t("settings.salesLabel")}</label>
         ), t("settings.salesHint"))}
+        {form("prices_visible", t("settings.prices"), (
+          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="prices_visible" defaultChecked={s.pricesVisible} className="accent-sand-400" /> {t("settings.pricesLabel")}</label>
+        ), t("settings.pricesHint"))}
         {form("company", t("settings.company"), (
           <>
             <Field name="brand_name" label={t("settings.brandName")} value={s.company.brand_name} />

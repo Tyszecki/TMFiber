@@ -102,6 +102,7 @@
       "title": "For bedrifter og offentlige virksomheter",
       "text": "Engrosbestillinger, anbud og gjentakende innkjøp for droneprodusenter, integratorer og offentlige virksomheter.",
       "point1": "Nettopriser ved hvert produkt",
+      "point1OnRequest": "Priser oppgis i et tilbud etter forespørsel",
       "point2": "Kontroll av EU-MVA-nummer i VIES og omvendt avgiftsplikt",
       "point3": "Betaling med bankoverføring mot proformafaktura",
       "point4": "Individuelle tilbud på større mengder",

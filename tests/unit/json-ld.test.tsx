@@ -18,6 +18,10 @@ describe("JSON-LD", () => {
     expect(productLd(product, { url: "u", currency: "EUR", vatRate: 23, brand: "B" }).offers).toBeUndefined();
   });
 
+  it("omits the Offer while prices are hidden", () => {
+    expect(productLd(product, { url: "u", currency: "PLN", vatRate: 23, brand: "B", showPrice: false }).offers).toBeUndefined();
+  });
+
   it("escapes < so data cannot break out of the script tag", () => {
     const html = renderToStaticMarkup(<JsonLd data={{ name: product.name }} />);
     expect(html).not.toContain("</script> 25");

@@ -102,6 +102,7 @@
       "title": "For companies and institutions",
       "text": "Wholesale orders, tenders and recurring purchases for UAV manufacturers, integrators and institutions.",
       "point1": "Net prices shown on each product",
+      "point1OnRequest": "Prices are provided in an offer after an enquiry",
       "point2": "EU VAT number verification in VIES and reverse charge",
       "point3": "Payment by bank transfer against a proforma invoice",
       "point4": "Custom quotes for larger quantities",

@@ -51,8 +51,12 @@ export function faqLd(items: { q: string; a: string }[]) {
 }
 
 /** Product with an Offer: consumer gross price in the locale's currency, InStock / PreOrder / OutOfStock. */
-export function productLd(p: ProductDetail, opts: { url: string; currency: Currency; vatRate: number; brand: string }) {
-  const tier = baseTier(p.prices[opts.currency]);
+export function productLd(
+  p: ProductDetail,
+  opts: { url: string; currency: Currency; vatRate: number; brand: string; showPrice?: boolean },
+) {
+  // Hidden prices (settings) → no Offer at all, so no price reaches search engines.
+  const tier = opts.showPrice === false ? null : baseTier(p.prices[opts.currency]);
   const availability =
     p.stockQty > 0 ? "https://schema.org/InStock" : p.allowPreorder ? "https://schema.org/PreOrder" : "https://schema.org/OutOfStock";
   return {

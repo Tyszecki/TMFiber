@@ -63,7 +63,8 @@ export function PurchasePanel(props: Props) {
 
   return (
     <div className="space-y-6">
-      <BuyerTypeToggle />
+      {/* No prices (hidden in settings) → the gross/net switch has nothing to change. */}
+      {props.tiers.length ? <BuyerTypeToggle /> : null}
 
       <PriceDisplay
         tiers={props.tiers}

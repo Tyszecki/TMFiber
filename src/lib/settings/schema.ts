@@ -77,6 +77,8 @@ export type PublicSettings = {
   ossEnabled: boolean;
   /** Sales switch (settings.sales_enabled). Off = checkout closed, "request a quote" instead of the cart. */
   salesEnabled: boolean;
+  /** Price switch (settings.prices_visible). Off = no prices anywhere on the site, only "price on request". */
+  pricesVisible: boolean;
   thresholds: z.infer<typeof thresholdsSchema> | null;
   legal: z.infer<typeof legalSchema>;
 };
@@ -91,6 +93,7 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   vat: { domestic_rate: 23, standard_rates: { PL: 23 } },
   ossEnabled: false,
   salesEnabled: false,
+  pricesVisible: false,
   thresholds: null,
   legal: { docs_approved: false, terms_version: "draft-1" },
 };
@@ -119,7 +122,13 @@ export function parsePublicSettings(rows: { key: string; value: unknown }[]): Pu
     vat: pick(vatSchema, raw.vat, d.vat, "vat"),
     ossEnabled: pick(z.boolean(), raw.oss_enabled, false, "oss_enabled"),
     salesEnabled: pick(z.boolean(), raw.sales_enabled, false, "sales_enabled"),
+    pricesVisible: pick(z.boolean(), raw.prices_visible, false, "prices_visible"),
     thresholds: pick(thresholdsSchema.nullable(), raw.thresholds, null, "thresholds"),
     legal: pick(legalSchema, raw.legal, d.legal, "legal"),
   };
+}
+
+/** Prices are shown when the price switch is on; online sales always need visible prices. */
+export function showPrices(s: Pick<PublicSettings, "pricesVisible" | "salesEnabled">): boolean {
+  return s.pricesVisible || s.salesEnabled;
 }

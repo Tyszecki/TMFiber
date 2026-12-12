@@ -11,10 +11,13 @@ export async function CatalogCard({
   product,
   currency,
   vatRate,
+  showPrice,
 }: {
   product: CatalogProduct;
   currency: Currency;
   vatRate: number;
+  /** False while prices are hidden (settings): shows "price on request" and sends no price to the browser. */
+  showPrice: boolean;
 }) {
   const t = await getTranslations("Availability");
   const badge =
@@ -49,7 +52,7 @@ export async function CatalogCard({
           {name}
         </Link>
       )}
-      price={<PriceDisplay tiers={product.prices[currency]} currency={currency} vatRate={vatRate} />}
+      price={<PriceDisplay tiers={showPrice ? product.prices[currency] : []} currency={currency} vatRate={vatRate} />}
     >
       {product.shortDescription ? <p className="line-clamp-2 text-sm text-bone-300">{product.shortDescription}</p> : null}
     </ProductCard>

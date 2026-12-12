@@ -482,6 +482,9 @@
       "notificationsHint": "Adresy oddzielone przecinkami. Puste = adres z ADMIN_NOTIFICATION_EMAIL.",
       "sales": "Sprzedaż",
       "salesLabel": "Sprzedaż włączona (koszyk i zamówienia online)",
+      "prices": "Ceny na stronie",
+      "pricesLabel": "Pokazuj ceny produktów",
+      "pricesHint": "Wyłączone: na stronie nie ma żadnych cen (lista produktów, karta produktu, dane dla Google), klienci widzą „Cena na zapytanie” i wysyłają zapytanie o ofertę. Gdy sprzedaż jest włączona, ceny są zawsze widoczne.",
       "salesHint": "Wyłączona: zamiast „Dodaj do koszyka” klienci widzą „Zapytaj o ofertę” (formularz hurtowy), a zamówienia są zablokowane. W sklepie produkcyjnym zamówienia ruszą dopiero, gdy na pulpicie nie będzie brakujących warunków."
     },
     "admins": {

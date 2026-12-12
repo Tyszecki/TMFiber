@@ -102,6 +102,7 @@
       "title": "Dla firm i instytucji",
       "text": "Obsługa zamówień hurtowych, przetargów i zakupów cyklicznych dla producentów bezzałogowców, integratorów i instytucji.",
       "point1": "Ceny netto widoczne przy każdym produkcie",
+      "point1OnRequest": "Ceny podawane w ofercie po przesłaniu zapytania",
       "point2": "Weryfikacja numeru VAT-UE w systemie VIES i odwrotne obciążenie",
       "point3": "Płatność przelewem na podstawie faktury proforma",
       "point4": "Indywidualna wycena większych ilości",
