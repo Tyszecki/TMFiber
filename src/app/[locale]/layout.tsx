@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Oswald } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Inter_Tight, Oswald } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -31,6 +31,15 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Headings of the home page ("Jedna nić" scenario); loaded only where used.
+const interTight = Inter_Tight({
+  subsets: ["latin", "latin-ext"],
+  preload: false,
+  weight: ["500", "600"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -59,7 +68,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = await getTranslations("Common");
 
   return (
-    <html lang={locale} className={`${oswald.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang={locale} className={`${oswald.variable} ${plexSans.variable} ${plexMono.variable} ${interTight.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#content"

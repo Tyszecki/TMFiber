@@ -73,33 +73,6 @@
     "spoolGuide": "Spulenauswahl"
   },
   "Home": {
-    "hero": {
-      "label": "Glasfaserverbindung // 1–90 km",
-      "title": "Glasfaserspulen und Module zur Steuerung unbemannter Fahrzeuge",
-      "subtitle": "Spulen mit 1 bis 90 km Länge sowie Bord- und Bodenmodule. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
-      "ctaShop": "Spulen ansehen",
-      "ctaWholesale": "Großhandelsanfrage",
-      "imageAlt": "Spulengehäuse Spool Case by TMFiber in Olivgrün"
-    },
-    "benefits": {
-      "label": "Vorteile",
-      "leadTimeTitle": "Lieferzeit",
-      "leadTimeText": "Versand innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das genaue Datum steht beim jeweiligen Produkt.",
-      "invoiceTitle": "Rechnung mit MwSt.",
-      "invoiceText": "Rechnung zu jeder Bestellung. EU-Unternehmen erhalten nach Prüfung der USt-IdNr. eine Rechnung im Reverse-Charge-Verfahren.",
-      "shippingTitle": "Versand in EU, Ukraine und NATO",
-      "shippingText": "Lieferung in alle 27 Länder der Europäischen Union, in die Ukraine und in weitere NATO-Staaten, mit Sendungsverfolgung.",
-      "adviceTitle": "Beratung bei der Auswahl",
-      "adviceText": "Unterstützung bei der Wahl der Spulenlänge und der Module für die jeweilige Anwendung."
-    },
-    "lengths": {
-      "label": "Spulenlänge",
-      "title": "Länge wählen",
-      "subtitle": "Längen von 1 bis 90 km. Verfügbar sind rund 800.000 km Glasfaser.",
-      "popular": "Beste Verfügbarkeit",
-      "tileAction": "Spulen {length} km",
-      "guideLink": "Spulenvergleich und Längenauswahl"
-    },
     "business": {
       "label": "B2B",
       "title": "Für Unternehmen und Behörden",
@@ -127,11 +100,132 @@
       "q6": "Kann ich vom Vertrag zurücktreten?",
       "a6": "Ja, innerhalb von 14 Tagen nach Lieferung und vor der Lieferung jederzeit. Das Formular erreichen Sie über den Link „Vom Vertrag zurücktreten“ in der Fußzeile."
     },
-    "contact": {
-      "label": "Kontakt",
-      "title": "Fragen",
-      "text": "Zur Produktauswahl, zu Großbestellungen oder zum Bestellstatus erreichen Sie uns per E-Mail oder Telefon.",
-      "ctaContact": "Kontaktdaten"
+    "thread": {
+      "intro": {
+        "osd": "SIGNAL VERLOREN",
+        "line1": "Jedes Funksignal lässt sich stören.",
+        "line2": "Dieses nicht.",
+        "scroll": "Scrollen",
+        "titleLine1": "Ein Faden.",
+        "titleLine2": "Null Rauschen.",
+        "subtitle": "Glasfaser für Drohnen. Spulen von {min} bis {max} km.",
+        "ctaSpools": "Spulen ansehen",
+        "ctaHow": "So funktioniert es"
+      },
+      "hud": {
+        "shop": "Shop",
+        "skip": "Intro überspringen",
+        "radio": "FUNK"
+      },
+      "fibre": {
+        "label": "Im Inneren der Faser",
+        "ringsLabel": "Schichten der Glasfaser",
+        "coating": "Beschichtung",
+        "coatingSize": "250 µm",
+        "cladding": "Mantel",
+        "claddingSize": "125 µm",
+        "core": "Kern",
+        "coreSize": "ca. 9 µm",
+        "hair": "Haar",
+        "hairSize": "ca. 70 µm",
+        "text1": "Der Kern: um ein Vielfaches dünner als ein Haar.",
+        "text2": "Das Licht wird an den Wänden reflektiert und kann nicht entweichen.",
+        "text3": "Nichts von außen kann eindringen."
+      },
+      "jam": {
+        "radio": "Funk",
+        "fibre": "Glasfaser",
+        "level": "Störung",
+        "noSignal": "Kein Signal",
+        "title": "Versuchen Sie, es zu stören.",
+        "hint": "Der Mauszeiger oder Finger auf dem Bild wirkt als Störsender.",
+        "result": "Unmöglich. Dieses Signal läuft durch Glas, nicht durch die Luft."
+      },
+      "spool": {
+        "label": "Spule",
+        "length": "Länge",
+        "weight": "Gewicht",
+        "fibre": "Faser",
+        "connectors": "Stecker",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0,25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "ABS-Gehäuse",
+          "winding": "Faserwicklung",
+          "nozzle": "Auslassdüse",
+          "connector": "FC-Stecker"
+        },
+        "fallbackName": "Glasfaserspule {km} km",
+        "tagline": "{km} km Licht in der Hand.",
+        "pick": "Spulenlänge wählen"
+      },
+      "distance": {
+        "label": "Reichweite",
+        "title": "20 km Glasfaser",
+        "marker": "{km} km",
+        "m1": "Verzögerung im Glas: ca. 5 µs. Ein Wimpernschlag dauert zehntausende Male länger.",
+        "mWeight": "Die {km}-km-Spule wiegt {kg} kg.",
+        "mShort": "Die {km}-km-Spule.",
+        "m20": "Verzögerung im Glas: ca. 0,1 ms.",
+        "note": "Die angegebene Verzögerung gilt nur für die Faser (ca. 5 µs pro Kilometer). Elektronik, Kamera und Bildschirm sind nicht enthalten."
+      },
+      "range": {
+        "label": "Reichweite",
+        "title": "Reichweite wählen.",
+        "lead": "Wie viel Himmel brauchen Sie?",
+        "length": "Länge",
+        "kmValue": "{km} km",
+        "weight": "Gewicht",
+        "kgValue": "{kg} kg",
+        "price": "Preis",
+        "availability": "Verfügbarkeit",
+        "slider": "Spulenlänge",
+        "cardsLabel": "Gehäusegrößen",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Gehäuse {size}",
+        "addToCart": "{km}-km-Spule in den Warenkorb",
+        "askQuote": "Anfrage zur {km}-km-Spule",
+        "wholesale": "Großhandelsanfrage",
+        "details": "Details zur Spule",
+        "guide": "So wählen Sie die Länge",
+        "added": "In den Warenkorb gelegt.",
+        "toCart": "Zum Warenkorb"
+      },
+      "trials": {
+        "label": "Parameter",
+        "title": "Zahlen aus dem Datenblatt.",
+        "lead": "Werte aus dem Datenblatt der TMFiber-Spulen.",
+        "bendTitle": "Biegung",
+        "bendValue": "G.657A2",
+        "bendText": "Biegeunempfindliche Faserklasse nach ITU-T G.657.",
+        "tensionTitle": "Zugkraft",
+        "tensionValue": "60 N",
+        "tensionText": "Zugkraft der Faser laut Datenblatt.",
+        "temperatureTitle": "Temperatur",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Temperaturbereich laut Datenblatt.",
+        "attenuationTitle": "Dämpfung",
+        "attenuationValue": "0,185 dB/km",
+        "attenuationText": "Typisch bei 1550 nm, maximal 0,25 dB/km.",
+        "trustLabel": "Warum TMFiber",
+        "trust": {
+          "poland": "In Polen montiert",
+          "company": "Polnisches Unternehmen, polnischer Vertrag, Rechnung mit MwSt.",
+          "shipping": "Versand in die EU, die Ukraine und NATO-Länder",
+          "stock": "Ca. 800.000 km Glasfaser verfügbar"
+        }
+      },
+      "connect": {
+        "title": "20 km geschafft.",
+        "text": "Das Signal ist kein einziges Mal abgefallen.",
+        "order": "Spule bestellen",
+        "connected": "Verbunden",
+        "wholesale": "Großhandelsanfrage",
+        "contact": "Kontakt"
+      }
     }
   },
   "NotFound": {

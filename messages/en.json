@@ -73,33 +73,6 @@
     "spoolGuide": "Spool selection"
   },
   "Home": {
-    "hero": {
-      "label": "Fibre-optic link // 1–90 km",
-      "title": "Fibre-optic spools and modules for unmanned vehicle control",
-      "subtitle": "Spools from 1 to 90 km in length plus airborne and ground modules. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
-      "ctaShop": "View spools",
-      "ctaWholesale": "Wholesale enquiry",
-      "imageAlt": "Spool Case by TMFiber spool case in olive green"
-    },
-    "benefits": {
-      "label": "Benefits",
-      "leadTimeTitle": "Lead time",
-      "leadTimeText": "Dispatch within {min}–{max} days of payment being received. The exact date is shown on each product.",
-      "invoiceTitle": "VAT invoice",
-      "invoiceText": "An invoice with every order. EU businesses get reverse charge once their VAT number is verified.",
-      "shippingTitle": "Shipping to the EU, Ukraine and NATO",
-      "shippingText": "Delivery to all 27 European Union countries, Ukraine and other NATO countries, with a tracking number.",
-      "adviceTitle": "Selection support",
-      "adviceText": "Help choosing the right spool length and modules for your application."
-    },
-    "lengths": {
-      "label": "Spool length",
-      "title": "Choose a length",
-      "subtitle": "Lengths from 1 to 90 km. Approximately 800,000 km of fibre is available.",
-      "popular": "Best availability",
-      "tileAction": "{length} km spools",
-      "guideLink": "Spool comparison and length selection"
-    },
     "business": {
       "label": "B2B",
       "title": "For companies and institutions",
@@ -127,11 +100,132 @@
       "q6": "Can I withdraw from the contract?",
       "a6": "Yes, within 14 days of delivery, and at any time before delivery. The form is available via the “Withdraw from contract” link in the page footer."
     },
-    "contact": {
-      "label": "Contact",
-      "title": "Questions",
-      "text": "For product selection, wholesale orders or order status, please contact us by email or phone.",
-      "ctaContact": "Contact details"
+    "thread": {
+      "intro": {
+        "osd": "SIGNAL LOST",
+        "line1": "Every radio signal can be jammed.",
+        "line2": "This one cannot.",
+        "scroll": "Scroll",
+        "titleLine1": "One thread.",
+        "titleLine2": "Zero noise.",
+        "subtitle": "Optical fibre for drones. Spools from {min} to {max} km.",
+        "ctaSpools": "See the spools",
+        "ctaHow": "How it works"
+      },
+      "hud": {
+        "shop": "Shop",
+        "skip": "Skip intro",
+        "radio": "RADIO"
+      },
+      "fibre": {
+        "label": "Inside the fibre",
+        "ringsLabel": "Fibre layers",
+        "coating": "Coating",
+        "coatingSize": "250 µm",
+        "cladding": "Cladding",
+        "claddingSize": "125 µm",
+        "core": "Core",
+        "coreSize": "approx. 9 µm",
+        "hair": "Hair",
+        "hairSize": "approx. 70 µm",
+        "text1": "The core: several times thinner than a hair.",
+        "text2": "Light bounces off the walls and has no way out.",
+        "text3": "Nothing from outside has a way in."
+      },
+      "jam": {
+        "radio": "Radio",
+        "fibre": "Fibre",
+        "level": "Jamming",
+        "noSignal": "No signal",
+        "title": "Try to jam it.",
+        "hint": "Your cursor or finger on the picture acts as a jammer.",
+        "result": "Impossible. This signal travels through glass, not through the air."
+      },
+      "spool": {
+        "label": "Spool",
+        "length": "Length",
+        "weight": "Weight",
+        "fibre": "Fibre",
+        "connectors": "Connectors",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0.25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "ABS housing",
+          "winding": "Fibre winding",
+          "nozzle": "Outlet nozzle",
+          "connector": "FC connector"
+        },
+        "fallbackName": "Fibre-optic spool {km} km",
+        "tagline": "{km} km of light in your hand.",
+        "pick": "Choose the spool length"
+      },
+      "distance": {
+        "label": "Range",
+        "title": "20 km of fibre",
+        "marker": "{km} km",
+        "m1": "Delay in glass: approx. 5 µs. A blink of an eye lasts tens of thousands of times longer.",
+        "mWeight": "The {km} km spool weighs {kg} kg.",
+        "mShort": "The {km} km spool.",
+        "m20": "Delay in glass: approx. 0.1 ms.",
+        "note": "The delay shown applies to the fibre alone (approx. 5 µs per kilometre). It does not include electronics, camera or screen."
+      },
+      "range": {
+        "label": "Range",
+        "title": "Choose your range.",
+        "lead": "How much sky do you need?",
+        "length": "Length",
+        "kmValue": "{km} km",
+        "weight": "Weight",
+        "kgValue": "{kg} kg",
+        "price": "Price",
+        "availability": "Availability",
+        "slider": "Spool length",
+        "cardsLabel": "Housing sizes",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Housing {size}",
+        "addToCart": "Add the {km} km spool to cart",
+        "askQuote": "Ask about the {km} km spool",
+        "wholesale": "Wholesale enquiry",
+        "details": "Spool details",
+        "guide": "How to choose the length",
+        "added": "Added to cart.",
+        "toCart": "Go to cart"
+      },
+      "trials": {
+        "label": "Parameters",
+        "title": "Numbers from the datasheet.",
+        "lead": "Values stated in the TMFiber spool datasheet.",
+        "bendTitle": "Bending",
+        "bendValue": "G.657A2",
+        "bendText": "Bend-insensitive fibre class according to ITU-T G.657.",
+        "tensionTitle": "Tension",
+        "tensionValue": "60 N",
+        "tensionText": "Fibre tension according to the datasheet.",
+        "temperatureTitle": "Temperature",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Temperature range stated in the datasheet.",
+        "attenuationTitle": "Attenuation",
+        "attenuationValue": "0.185 dB/km",
+        "attenuationText": "Typical at 1550 nm, maximum 0.25 dB/km.",
+        "trustLabel": "Why TMFiber",
+        "trust": {
+          "poland": "Assembled in Poland",
+          "company": "Polish company, Polish contract, VAT invoice",
+          "shipping": "Shipping to the EU, Ukraine and NATO countries",
+          "stock": "Approx. 800,000 km of fibre available"
+        }
+      },
+      "connect": {
+        "title": "20 km behind us.",
+        "text": "The signal never dropped once.",
+        "order": "Order a spool",
+        "connected": "Connected",
+        "wholesale": "Wholesale enquiry",
+        "contact": "Contact"
+      }
     }
   },
   "NotFound": {

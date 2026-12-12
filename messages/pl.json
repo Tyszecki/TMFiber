@@ -73,33 +73,6 @@
     "spoolGuide": "Dobór szpuli"
   },
   "Home": {
-    "hero": {
-      "label": "Łączność światłowodowa // 1–90 km",
-      "title": "Szpule światłowodowe i moduły do sterowania bezzałogowcami",
-      "subtitle": "Szpule o długości od 1 do 90 km oraz moduły pokładowe i naziemne. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
-      "ctaShop": "Zobacz szpule",
-      "ctaWholesale": "Zapytanie hurtowe",
-      "imageAlt": "Obudowa szpuli Spool Case by TMFiber w kolorze oliwkowym"
-    },
-    "benefits": {
-      "label": "Zalety",
-      "leadTimeTitle": "Termin realizacji",
-      "leadTimeText": "Wysyłka w ciągu {min}–{max} dni od zaksięgowania płatności. Dokładna data jest widoczna przy produkcie.",
-      "invoiceTitle": "Faktura VAT",
-      "invoiceText": "Faktura do każdego zamówienia. Dla firm z UE odwrotne obciążenie po weryfikacji numeru VAT.",
-      "shippingTitle": "Wysyłka UE, Ukraina, NATO",
-      "shippingText": "Dostawa do 27 krajów Unii Europejskiej, na Ukrainę i do pozostałych krajów NATO, z numerem śledzenia przesyłki.",
-      "adviceTitle": "Pomoc w doborze",
-      "adviceText": "Pomoc w doborze długości szpuli i modułów do konkretnego zastosowania."
-    },
-    "lengths": {
-      "label": "Długość szpuli",
-      "title": "Wybierz długość",
-      "subtitle": "Długości od 1 do 90 km. Dostępne jest ok. 800 000 km światłowodu.",
-      "popular": "Największa dostępność",
-      "tileAction": "Szpule {length} km",
-      "guideLink": "Porównanie szpul i dobór długości"
-    },
     "business": {
       "label": "B2B",
       "title": "Dla firm i instytucji",
@@ -127,11 +100,132 @@
       "q6": "Czy można odstąpić od umowy?",
       "a6": "Tak, w ciągu 14 dni od dostawy, a przed dostawą w każdej chwili. Formularz jest dostępny pod linkiem „Odstąp od umowy” w stopce strony."
     },
-    "contact": {
-      "label": "Kontakt",
-      "title": "Pytania i kontakt",
-      "text": "W sprawie doboru produktów, zamówień hurtowych lub statusu zamówienia prosimy o kontakt e-mailowy lub telefoniczny.",
-      "ctaContact": "Dane kontaktowe"
+    "thread": {
+      "intro": {
+        "osd": "SYGNAŁ UTRACONY",
+        "line1": "Każdy sygnał radiowy da się zakłócić.",
+        "line2": "Ten – nie.",
+        "scroll": "Przewiń",
+        "titleLine1": "Jedna nić.",
+        "titleLine2": "Zero szumu.",
+        "subtitle": "Światłowody do dronów. Szpule od {min} do {max} km.",
+        "ctaSpools": "Zobacz szpule",
+        "ctaHow": "Jak to działa"
+      },
+      "hud": {
+        "shop": "Sklep",
+        "skip": "Pomiń intro",
+        "radio": "RADIO"
+      },
+      "fibre": {
+        "label": "Wnętrze włókna",
+        "ringsLabel": "Warstwy światłowodu",
+        "coating": "Powłoka",
+        "coatingSize": "250 µm",
+        "cladding": "Płaszcz",
+        "claddingSize": "125 µm",
+        "core": "Rdzeń",
+        "coreSize": "ok. 9 µm",
+        "hair": "Włos",
+        "hairSize": "ok. 70 µm",
+        "text1": "Rdzeń: kilka razy cieńszy niż włos.",
+        "text2": "Światło odbija się od ścianek i nie ma którędy uciec.",
+        "text3": "Nic z zewnątrz nie ma którędy wejść."
+      },
+      "jam": {
+        "radio": "Radio",
+        "fibre": "Światłowód",
+        "level": "Zakłócenia",
+        "noSignal": "Brak sygnału",
+        "title": "Spróbuj zakłócić.",
+        "hint": "Kursor albo palec na obrazie działa jak zakłócacz.",
+        "result": "Nie da się. Ten sygnał biegnie szkłem, nie powietrzem."
+      },
+      "spool": {
+        "label": "Szpula",
+        "length": "Długość",
+        "weight": "Masa",
+        "fibre": "Włókno",
+        "connectors": "Złącza",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0,25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "Obudowa ABS",
+          "winding": "Nawój światłowodu",
+          "nozzle": "Dysza wylotowa",
+          "connector": "Złącze FC"
+        },
+        "fallbackName": "Szpula światłowodowa {km} km",
+        "tagline": "{km} km światła w dłoni.",
+        "pick": "Wybierz długość szpuli"
+      },
+      "distance": {
+        "label": "Zasięg",
+        "title": "20 km światłowodu",
+        "marker": "{km} km",
+        "m1": "Opóźnienie w szkle: ok. 5 µs. Mrugnięcie oka trwa dziesiątki tysięcy razy dłużej.",
+        "mWeight": "Szpula {km} km waży {kg} kg.",
+        "mShort": "Szpula {km} km.",
+        "m20": "Opóźnienie w szkle: ok. 0,1 ms.",
+        "note": "Podane opóźnienie dotyczy samego światłowodu (ok. 5 µs na kilometr). Nie obejmuje elektroniki, kamery ani ekranu."
+      },
+      "range": {
+        "label": "Zasięg",
+        "title": "Wybierz zasięg.",
+        "lead": "Ile nieba potrzebujesz?",
+        "length": "Długość",
+        "kmValue": "{km} km",
+        "weight": "Masa",
+        "kgValue": "{kg} kg",
+        "price": "Cena",
+        "availability": "Dostępność",
+        "slider": "Długość szpuli",
+        "cardsLabel": "Rozmiary obudowy",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Obudowa {size}",
+        "addToCart": "Dodaj szpulę {km} km do koszyka",
+        "askQuote": "Zapytaj o szpulę {km} km",
+        "wholesale": "Zapytaj o hurt",
+        "details": "Szczegóły szpuli",
+        "guide": "Jak dobrać długość",
+        "added": "Dodano do koszyka.",
+        "toCart": "Przejdź do koszyka"
+      },
+      "trials": {
+        "label": "Parametry",
+        "title": "Liczby z karty katalogowej.",
+        "lead": "Wartości podane w karcie katalogowej szpul TMFiber.",
+        "bendTitle": "Gięcie",
+        "bendValue": "G.657A2",
+        "bendText": "Włókno klasy odpornej na zginanie według ITU-T G.657.",
+        "tensionTitle": "Naciąg",
+        "tensionValue": "60 N",
+        "tensionText": "Naciąg światłowodu według karty katalogowej.",
+        "temperatureTitle": "Temperatura",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Zakres temperatur podany w karcie katalogowej.",
+        "attenuationTitle": "Tłumienie",
+        "attenuationValue": "0,185 dB/km",
+        "attenuationText": "Typowo przy 1550 nm, maksymalnie 0,25 dB/km.",
+        "trustLabel": "Dlaczego TMFiber",
+        "trust": {
+          "poland": "Złożone w Polsce",
+          "company": "Polska firma, polska umowa, faktura VAT",
+          "shipping": "Wysyłka do UE, na Ukrainę i do krajów NATO",
+          "stock": "Dostępne ok. 800 000 km światłowodu"
+        }
+      },
+      "connect": {
+        "title": "20 km za nami.",
+        "text": "Sygnał ani razu nie spadł.",
+        "order": "Zamów szpulę",
+        "connected": "Połączono",
+        "wholesale": "Zapytaj o hurt",
+        "contact": "Kontakt"
+      }
     }
   },
   "NotFound": {

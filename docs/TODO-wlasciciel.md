@@ -99,3 +99,10 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
       w Vercel: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`), potem zgłosić `https://www.tmfiber.pl/sitemap.xml`.
 - [ ] Zdjęcia zestawów i film z rozwijania szpuli (po sesji u fotografa).
 - [ ] Strona „O nas”: krótka historia firmy / kim jesteśmy (2–4 zdania) i zdjęcia zespołu lub warsztatu – dopiszę je w nowym układzie strony.
+
+## Strona główna „Jedna nić” (12.12.2026)
+- [ ] Potwierdzić średnicę rdzenia włókna (na stronie „ok. 9 µm”).
+- [ ] Wyniki prób, jeśli są: promień gięcia, siła zerwania, prędkość rozwijania w locie – dodam je do sceny „Parametry”.
+- [ ] Certyfikaty, logotypy klientów i liczba wysłanych kilometrów („Wysłaliśmy już X km”) – do paska zaufania.
+- [ ] Krótkie nagranie z drona (las o świcie, 10–20 s) – zastąpi rysowany obraz w scenie „Spróbuj zakłócić”.
+- [ ] Model CAD szpuli (STEP/glTF) – wtedy można dodać obracanie w 3D.

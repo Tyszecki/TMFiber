@@ -73,33 +73,6 @@
     "spoolGuide": "Valg av spole"
   },
   "Home": {
-    "hero": {
-      "label": "Fiberoptisk forbindelse // 1–90 km",
-      "title": "Fiberoptiske spoler og moduler for styring av ubemannede fartøyer",
-      "subtitle": "Spoler på 1 til 90 km samt luftbårne moduler og bakkemoduler. Salg til produsenter, bedrifter, offentlige virksomheter og privatkunder i Polen, Den europeiske union, Ukraina og NATO-land.",
-      "ctaShop": "Se spoler",
-      "ctaWholesale": "Engrosforespørsel",
-      "imageAlt": "Spolehus Spool Case by TMFiber i olivengrønt"
-    },
-    "benefits": {
-      "label": "Fordeler",
-      "leadTimeTitle": "Leveringstid",
-      "leadTimeText": "Sending innen {min}–{max} dager etter mottatt betaling. Nøyaktig dato står ved hvert produkt.",
-      "invoiceTitle": "MVA-faktura",
-      "invoiceText": "Faktura til hver bestilling. EU-bedrifter får omvendt avgiftsplikt etter kontroll av MVA-nummeret.",
-      "shippingTitle": "Levering til EU, Ukraina og NATO",
-      "shippingText": "Levering til alle 27 EU-land, Ukraina og øvrige NATO-land, med sporingsnummer.",
-      "adviceTitle": "Hjelp med valg",
-      "adviceText": "Hjelp til å velge spolelengde og moduler for den aktuelle bruken."
-    },
-    "lengths": {
-      "label": "Spolelengde",
-      "title": "Velg lengde",
-      "subtitle": "Lengder fra 1 til 90 km. Omtrent 800 000 km fiber er tilgjengelig.",
-      "popular": "Best tilgjengelighet",
-      "tileAction": "Spoler {length} km",
-      "guideLink": "Sammenligning av spoler og valg av lengde"
-    },
     "business": {
       "label": "B2B",
       "title": "For bedrifter og offentlige virksomheter",
@@ -127,11 +100,132 @@
       "q6": "Kan man angre kjøpet?",
       "a6": "Ja, innen 14 dager etter levering og når som helst før levering. Skjemaet finnes via lenken «Angre kjøpet» nederst på siden."
     },
-    "contact": {
-      "label": "Kontakt",
-      "title": "Spørsmål",
-      "text": "Kontakt oss på e-post eller telefon om produktvalg, engrosbestillinger eller bestillingsstatus.",
-      "ctaContact": "Kontaktinformasjon"
+    "thread": {
+      "intro": {
+        "osd": "SIGNAL MISTET",
+        "line1": "Ethvert radiosignal kan forstyrres.",
+        "line2": "Dette kan ikke.",
+        "scroll": "Rull",
+        "titleLine1": "Én tråd.",
+        "titleLine2": "Null støy.",
+        "subtitle": "Optisk fiber for droner. Spoler fra {min} til {max} km.",
+        "ctaSpools": "Se spolene",
+        "ctaHow": "Slik fungerer det"
+      },
+      "hud": {
+        "shop": "Butikk",
+        "skip": "Hopp over intro",
+        "radio": "RADIO"
+      },
+      "fibre": {
+        "label": "Inne i fiberen",
+        "ringsLabel": "Fiberens lag",
+        "coating": "Belegg",
+        "coatingSize": "250 µm",
+        "cladding": "Kappe",
+        "claddingSize": "125 µm",
+        "core": "Kjerne",
+        "coreSize": "ca. 9 µm",
+        "hair": "Hårstrå",
+        "hairSize": "ca. 70 µm",
+        "text1": "Kjernen: flere ganger tynnere enn et hårstrå.",
+        "text2": "Lyset spretter mot veggene og har ingen vei ut.",
+        "text3": "Ingenting utenfra har noen vei inn."
+      },
+      "jam": {
+        "radio": "Radio",
+        "fibre": "Fiber",
+        "level": "Forstyrrelse",
+        "noSignal": "Intet signal",
+        "title": "Prøv å forstyrre det.",
+        "hint": "Markøren eller fingeren på bildet virker som en støysender.",
+        "result": "Umulig. Dette signalet går gjennom glass, ikke gjennom luften."
+      },
+      "spool": {
+        "label": "Spole",
+        "length": "Lengde",
+        "weight": "Vekt",
+        "fibre": "Fiber",
+        "connectors": "Kontakter",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0,25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "Hus i ABS",
+          "winding": "Fibervikling",
+          "nozzle": "Utløpsdyse",
+          "connector": "FC-kontakt"
+        },
+        "fallbackName": "Fiberoptisk spole {km} km",
+        "tagline": "{km} km lys i hånden.",
+        "pick": "Velg spolens lengde"
+      },
+      "distance": {
+        "label": "Rekkevidde",
+        "title": "20 km fiber",
+        "marker": "{km} km",
+        "m1": "Forsinkelse i glass: ca. 5 µs. Et øyeblink varer titusenvis av ganger lenger.",
+        "mWeight": "Spolen på {km} km veier {kg} kg.",
+        "mShort": "Spolen på {km} km.",
+        "m20": "Forsinkelse i glass: ca. 0,1 ms.",
+        "note": "Den oppgitte forsinkelsen gjelder bare fiberen (ca. 5 µs per kilometer). Elektronikk, kamera og skjerm er ikke medregnet."
+      },
+      "range": {
+        "label": "Rekkevidde",
+        "title": "Velg rekkevidde.",
+        "lead": "Hvor mye himmel trenger du?",
+        "length": "Lengde",
+        "kmValue": "{km} km",
+        "weight": "Vekt",
+        "kgValue": "{kg} kg",
+        "price": "Pris",
+        "availability": "Tilgjengelighet",
+        "slider": "Spolens lengde",
+        "cardsLabel": "Husstørrelser",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Hus {size}",
+        "addToCart": "Legg spolen på {km} km i handlekurven",
+        "askQuote": "Spør om spolen på {km} km",
+        "wholesale": "Grossistforespørsel",
+        "details": "Spolens detaljer",
+        "guide": "Slik velger du lengde",
+        "added": "Lagt i handlekurven.",
+        "toCart": "Gå til handlekurven"
+      },
+      "trials": {
+        "label": "Parametere",
+        "title": "Tall fra databladet.",
+        "lead": "Verdier oppgitt i databladet for TMFiber-spoler.",
+        "bendTitle": "Bøying",
+        "bendValue": "G.657A2",
+        "bendText": "Bøyeufølsom fiberklasse ifølge ITU-T G.657.",
+        "tensionTitle": "Strekkraft",
+        "tensionValue": "60 N",
+        "tensionText": "Fiberens strekkraft ifølge databladet.",
+        "temperatureTitle": "Temperatur",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Temperaturområde ifølge databladet.",
+        "attenuationTitle": "Demping",
+        "attenuationValue": "0,185 dB/km",
+        "attenuationText": "Typisk ved 1550 nm, maksimalt 0,25 dB/km.",
+        "trustLabel": "Hvorfor TMFiber",
+        "trust": {
+          "poland": "Montert i Polen",
+          "company": "Polsk selskap, polsk avtale, faktura med mva.",
+          "shipping": "Levering til EU, Ukraina og NATO-land",
+          "stock": "Ca. 800 000 km fiber tilgjengelig"
+        }
+      },
+      "connect": {
+        "title": "20 km bak oss.",
+        "text": "Signalet falt ikke en eneste gang.",
+        "order": "Bestill en spole",
+        "connected": "Tilkoblet",
+        "wholesale": "Grossistforespørsel",
+        "contact": "Kontakt"
+      }
     }
   },
   "NotFound": {

@@ -73,33 +73,6 @@
     "spoolGuide": "Choix de la bobine"
   },
   "Home": {
-    "hero": {
-      "label": "Liaison par fibre optique // 1–90 km",
-      "title": "Bobines de fibre optique et modules pour le pilotage de véhicules sans pilote",
-      "subtitle": "Bobines de 1 à 90 km, modules embarqués et modules au sol. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
-      "ctaShop": "Voir les bobines",
-      "ctaWholesale": "Demande de devis",
-      "imageAlt": "Boîtier de bobine Spool Case by TMFiber vert olive"
-    },
-    "benefits": {
-      "label": "Avantages",
-      "leadTimeTitle": "Délai d’exécution",
-      "leadTimeText": "Expédition sous {min} à {max} jours après réception du paiement. La date exacte est indiquée sur chaque produit.",
-      "invoiceTitle": "Facture avec TVA",
-      "invoiceText": "Une facture pour chaque commande. Autoliquidation pour les entreprises de l’UE après vérification du numéro de TVA.",
-      "shippingTitle": "Livraison UE, Ukraine et OTAN",
-      "shippingText": "Livraison dans les 27 pays de l’Union européenne, en Ukraine et dans les autres pays de l’OTAN, avec numéro de suivi.",
-      "adviceTitle": "Aide au choix",
-      "adviceText": "Conseil pour choisir la longueur de bobine et les modules adaptés à votre application."
-    },
-    "lengths": {
-      "label": "Longueur de bobine",
-      "title": "Choisir la longueur",
-      "subtitle": "Longueurs de 1 à 90 km. Environ 800 000 km de fibre sont disponibles.",
-      "popular": "Meilleure disponibilité",
-      "tileAction": "Bobines {length} km",
-      "guideLink": "Comparatif des bobines et choix de la longueur"
-    },
     "business": {
       "label": "B2B",
       "title": "Pour les entreprises et les institutions",
@@ -127,11 +100,132 @@
       "q6": "Puis-je me rétracter du contrat ?",
       "a6": "Oui, dans les 14 jours suivant la livraison, et à tout moment avant la livraison. Le formulaire est accessible via le lien « Se rétracter du contrat » en bas de page."
     },
-    "contact": {
-      "label": "Contact",
-      "title": "Une question",
-      "text": "Pour le choix des produits, les commandes en gros ou le suivi d’une commande, contactez-nous par e-mail ou par téléphone.",
-      "ctaContact": "Coordonnées"
+    "thread": {
+      "intro": {
+        "osd": "SIGNAL PERDU",
+        "line1": "Tout signal radio peut être brouillé.",
+        "line2": "Pas celui-ci.",
+        "scroll": "Faire défiler",
+        "titleLine1": "Un seul fil.",
+        "titleLine2": "Zéro bruit.",
+        "subtitle": "Fibre optique pour drones. Bobines de {min} à {max} km.",
+        "ctaSpools": "Voir les bobines",
+        "ctaHow": "Comment ça marche"
+      },
+      "hud": {
+        "shop": "Boutique",
+        "skip": "Passer l’intro",
+        "radio": "RADIO"
+      },
+      "fibre": {
+        "label": "À l’intérieur de la fibre",
+        "ringsLabel": "Couches de la fibre",
+        "coating": "Revêtement",
+        "coatingSize": "250 µm",
+        "cladding": "Gaine optique",
+        "claddingSize": "125 µm",
+        "core": "Cœur",
+        "coreSize": "env. 9 µm",
+        "hair": "Cheveu",
+        "hairSize": "env. 70 µm",
+        "text1": "Le cœur : plusieurs fois plus fin qu’un cheveu.",
+        "text2": "La lumière rebondit sur les parois et ne peut pas s’échapper.",
+        "text3": "Rien de l’extérieur ne peut entrer."
+      },
+      "jam": {
+        "radio": "Radio",
+        "fibre": "Fibre",
+        "level": "Brouillage",
+        "noSignal": "Pas de signal",
+        "title": "Essayez de le brouiller.",
+        "hint": "Le curseur ou le doigt sur l’image agit comme un brouilleur.",
+        "result": "Impossible. Ce signal passe par le verre, pas par l’air."
+      },
+      "spool": {
+        "label": "Bobine",
+        "length": "Longueur",
+        "weight": "Poids",
+        "fibre": "Fibre",
+        "connectors": "Connecteurs",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0,25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "Boîtier ABS",
+          "winding": "Enroulement de fibre",
+          "nozzle": "Buse de sortie",
+          "connector": "Connecteur FC"
+        },
+        "fallbackName": "Bobine de fibre optique {km} km",
+        "tagline": "{km} km de lumière dans la main.",
+        "pick": "Choisir la longueur de bobine"
+      },
+      "distance": {
+        "label": "Portée",
+        "title": "20 km de fibre",
+        "marker": "{km} km",
+        "m1": "Délai dans le verre : env. 5 µs. Un clignement d’œil dure des dizaines de milliers de fois plus longtemps.",
+        "mWeight": "La bobine de {km} km pèse {kg} kg.",
+        "mShort": "La bobine de {km} km.",
+        "m20": "Délai dans le verre : env. 0,1 ms.",
+        "note": "Le délai indiqué concerne uniquement la fibre (env. 5 µs par kilomètre). Il n’inclut ni l’électronique, ni la caméra, ni l’écran."
+      },
+      "range": {
+        "label": "Portée",
+        "title": "Choisissez la portée.",
+        "lead": "De combien de ciel avez-vous besoin ?",
+        "length": "Longueur",
+        "kmValue": "{km} km",
+        "weight": "Poids",
+        "kgValue": "{kg} kg",
+        "price": "Prix",
+        "availability": "Disponibilité",
+        "slider": "Longueur de la bobine",
+        "cardsLabel": "Tailles de boîtier",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Boîtier {size}",
+        "addToCart": "Ajouter la bobine de {km} km au panier",
+        "askQuote": "Demander un devis pour la bobine de {km} km",
+        "wholesale": "Demande en gros",
+        "details": "Détails de la bobine",
+        "guide": "Comment choisir la longueur",
+        "added": "Ajouté au panier.",
+        "toCart": "Aller au panier"
+      },
+      "trials": {
+        "label": "Paramètres",
+        "title": "Les chiffres de la fiche technique.",
+        "lead": "Valeurs indiquées dans la fiche technique des bobines TMFiber.",
+        "bendTitle": "Courbure",
+        "bendValue": "G.657A2",
+        "bendText": "Classe de fibre insensible à la courbure selon l’UIT-T G.657.",
+        "tensionTitle": "Tension",
+        "tensionValue": "60 N",
+        "tensionText": "Tension de la fibre selon la fiche technique.",
+        "temperatureTitle": "Température",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Plage de températures indiquée dans la fiche technique.",
+        "attenuationTitle": "Atténuation",
+        "attenuationValue": "0,185 dB/km",
+        "attenuationText": "Typique à 1550 nm, maximum 0,25 dB/km.",
+        "trustLabel": "Pourquoi TMFiber",
+        "trust": {
+          "poland": "Assemblé en Pologne",
+          "company": "Entreprise polonaise, contrat polonais, facture avec TVA",
+          "shipping": "Livraison dans l’UE, en Ukraine et dans les pays de l’OTAN",
+          "stock": "Env. 800 000 km de fibre disponibles"
+        }
+      },
+      "connect": {
+        "title": "20 km parcourus.",
+        "text": "Le signal n’a jamais faibli.",
+        "order": "Commander une bobine",
+        "connected": "Connecté",
+        "wholesale": "Demande en gros",
+        "contact": "Contact"
+      }
     }
   },
   "NotFound": {
