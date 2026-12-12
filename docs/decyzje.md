@@ -107,6 +107,7 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - 2026-12-07 – **Hosting przenośny**: `output: "standalone"`, region `fra1` w `vercel.json`, brak usług Vercel KV/Blob/Edge Config/Analytics;
   `npm run start:standalone` uruchamia sklep na dowolnym serwerze Node.js. Plan Hobby do czasu włączenia sprzedaży.
 - 2026-12-07 – **Termin realizacji** domyślnie 7–14 dni (decyzja właściciela); zmiana w panelu: Ustawienia → Termin realizacji.
+- 2026-12-12 – **Termin realizacji** domyślnie 7–21 dni (decyzja właściciela, zastępuje 7–14); zmiana w panelu: Ustawienia → Termin realizacji. Wysyłka do wszystkich krajów NATO potwierdzona.
 - 2026-12-07 – **Cennik szpul** (brutto, PLN): 10 km 1620 zł, 15 km 2200 zł, 30 km 4600 zł (od właściciela); pozostałe
   długości liniowo: 5 km 1040 zł (krok 10→15 km), 20 km 3000 zł, 25 km 3800 zł, 35 km 5400 zł, 40 km 6200 zł, 50 km 7800 zł
   (krok 15→30 km = 160 zł na 5 km). Ceny w EUR z kursu 4,26 zł/€, pełne euro. Bez rabatów ilościowych (wszystkie produkty).

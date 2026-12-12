@@ -46,7 +46,6 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 
 ## Konta klientów
 - [ ] Supabase → Authentication → URL Configuration: dodać adresy przekierowań (instrukcja w README, sekcja „Logowanie klientów”)
-- [ ] Wymienić klucz tajny Stripe („Roll key”) – był wklejony w czacie
 
 ## Dokumenty prawne
 - [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika. Szkielety z nagłówkami są w `content/legal/{język}/` (10 języków). Po wpisaniu treści zmienić `status: draft` na `status: final` i ustawić numer wersji

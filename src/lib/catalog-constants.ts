@@ -8,4 +8,4 @@ export const POPULAR_SPOOL_LENGTHS_KM: readonly number[] = [25, 30, 35];
  * Default lead time (days from payment to dispatch) used until the value from
  * the `settings` table is available. Owner can change it in the admin panel.
  */
-export const DEFAULT_LEAD_TIME_DAYS = { min: 7, max: 14 } as const;
+export const DEFAULT_LEAD_TIME_DAYS = { min: 7, max: 21 } as const;
