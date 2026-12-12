@@ -2,5 +2,7 @@
   "confirmation": "TMFiber – potwierdzenie konta / account confirmation",
   "recovery": "TMFiber – zmiana hasła / password reset",
   "magic_link": "TMFiber – link do logowania / sign-in link",
+  "invite": "TMFiber – zaproszenie / invitation",
+  "reauthentication": "TMFiber – kod potwierdzający / confirmation code",
   "email_change": "TMFiber – zmiana adresu e-mail / e-mail change"
 }

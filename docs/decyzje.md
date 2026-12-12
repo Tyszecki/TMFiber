@@ -131,3 +131,5 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - Nadawca e-maili Supabase Auth: `TMFiber <no-reply@tmfiber.pl>` przez SMTP Resend (ten sam dostawca co e-maile zamówień).
 - Szablony Auth w `supabase/templates/` (ciemny motyw jak strona, baner z logo, świecącym światłowodem i Spool Case, pasek atutów 1–90 km / 7–21 dni / UE·UA·NATO; pl, uk, reszta en), język z `user_metadata.locale` zapisanego przy rejestracji.
   Temat dwujęzyczny (pl/en), bo Supabase ma jeden temat na szablon.
+- E-maile sklepu (zamówienia, powiadomienia, admin) w tym samym ciemnym stylu: baner `public/email/banner.jpg` w nagłówku,
+  kolory graphite/bone/sand, suma zamówienia wyróżniona kolorem sand.
