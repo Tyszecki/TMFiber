@@ -4,8 +4,8 @@
 <body style="margin:0;padding:24px 0;background:#14171A;font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif" bgcolor="#14171A">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#14171A"><tr><td align="center" style="padding:0 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#1E2224" style="max-width:600px;width:100%;background:#1E2224;border:1px solid #3A4044;border-radius:4px">
-<tr><td align="center" bgcolor="#14171A" style="padding:28px 24px 24px;background:#14171A;border-bottom:1px solid #3A4044;border-radius:4px 4px 0 0">
-<a href="https://www.tmfiber.pl"><img src="https://www.tmfiber.pl/email/logo.jpg" alt="TMFiber – Precision Fiber Solutions" width="360" height="134" style="display:block;border:0;max-width:100%;height:auto"></a>
+<tr><td bgcolor="#14171A" style="padding:0;background:#14171A;border-bottom:1px solid #3A4044;border-radius:4px 4px 0 0;line-height:0">
+<a href="https://www.tmfiber.pl"><img src="https://www.tmfiber.pl/email/banner.jpg" alt="TMFiber – Precision Fiber Solutions" width="600" height="280" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:4px 4px 0 0"></a>
 </td></tr>
 {{ $lang := printf "%v" .Data.locale }}{{ if eq $lang "pl" }}
 <tr><td style="padding:32px 32px 8px">
@@ -21,12 +21,20 @@
 </td></tr>
 <tr><td style="padding:0 32px 28px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #3A4044;border-radius:4px"><tr>
-<td width="96" valign="middle" style="padding:12px 0 12px 16px"><a href="https://www.tmfiber.pl/pl/sklep"><img src="https://www.tmfiber.pl/email/spool-case.jpg" alt="Spool Case by TMFiber" width="80" height="167" style="display:block;border:0"></a></td>
-<td valign="middle" style="padding:16px 20px">
-<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:11px;letter-spacing:0.12em;color:#A3AD72;margin:0 0 8px">ŁĄCZNOŚĆ ŚWIATŁOWODOWA // 1–90 KM</p>
-<p style="font-size:14px;line-height:1.55;color:#E9E4D6;margin:0 0 12px">Szpule światłowodowe od 1 do 90 km, obudowy Spool Case oraz moduły pokładowe i naziemne do sterowania bezzałogowcami.</p>
-<a href="https://www.tmfiber.pl/pl/sklep" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">Zobacz szpule</a>
-</td></tr></table>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">1–90 km</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">długość szpul</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">7–21 dni</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">termin realizacji</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">UE · UA · NATO</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">wysyłka</p>
+</td>
+</tr></table>
+<p style="margin:16px 0 0;text-align:center"><a href="https://www.tmfiber.pl/pl/sklep" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">Zobacz sklep</a></p>
 </td></tr>
 {{ else if eq $lang "uk" }}
 <tr><td style="padding:32px 32px 8px">
@@ -42,12 +50,20 @@
 </td></tr>
 <tr><td style="padding:0 32px 28px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #3A4044;border-radius:4px"><tr>
-<td width="96" valign="middle" style="padding:12px 0 12px 16px"><a href="https://www.tmfiber.pl/uk/mahazyn"><img src="https://www.tmfiber.pl/email/spool-case.jpg" alt="Spool Case by TMFiber" width="80" height="167" style="display:block;border:0"></a></td>
-<td valign="middle" style="padding:16px 20px">
-<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:11px;letter-spacing:0.12em;color:#A3AD72;margin:0 0 8px">ОПТОВОЛОКОННИЙ ЗВ'ЯЗОК // 1–90 КМ</p>
-<p style="font-size:14px;line-height:1.55;color:#E9E4D6;margin:0 0 12px">Оптоволоконні котушки від 1 до 90 км, корпуси Spool Case, а також бортові та наземні модулі для керування безпілотниками.</p>
-<a href="https://www.tmfiber.pl/uk/mahazyn" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">Переглянути котушки</a>
-</td></tr></table>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">1–90 км</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">довжина котушок</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">7–21 днів</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">термін виконання</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">ЄС · UA · NATO</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">доставка</p>
+</td>
+</tr></table>
+<p style="margin:16px 0 0;text-align:center"><a href="https://www.tmfiber.pl/uk/mahazyn" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">Перейти до магазину</a></p>
 </td></tr>
 {{ else }}
 <tr><td style="padding:32px 32px 8px">
@@ -63,12 +79,20 @@
 </td></tr>
 <tr><td style="padding:0 32px 28px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #3A4044;border-radius:4px"><tr>
-<td width="96" valign="middle" style="padding:12px 0 12px 16px"><a href="https://www.tmfiber.pl/en/shop"><img src="https://www.tmfiber.pl/email/spool-case.jpg" alt="Spool Case by TMFiber" width="80" height="167" style="display:block;border:0"></a></td>
-<td valign="middle" style="padding:16px 20px">
-<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:11px;letter-spacing:0.12em;color:#A3AD72;margin:0 0 8px">FIBRE-OPTIC LINK // 1–90 KM</p>
-<p style="font-size:14px;line-height:1.55;color:#E9E4D6;margin:0 0 12px">Fibre-optic spools from 1 to 90 km, Spool Case housings, and air and ground modules for controlling unmanned vehicles.</p>
-<a href="https://www.tmfiber.pl/en/shop" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">See the spools</a>
-</td></tr></table>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">1–90 km</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">spool length</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">7–21 days</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">lead time</p>
+</td>
+<td width="33%" align="center" valign="top" style="padding:16px 6px;border-left:1px solid #3A4044;">
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:16px;font-weight:700;color:#C8B27A;margin:0 0 4px">EU · UA · NATO</p>
+<p style="font-family:'IBM Plex Mono',Consolas,'Courier New',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A3AD72;margin:0">shipping</p>
+</td>
+</tr></table>
+<p style="margin:16px 0 0;text-align:center"><a href="https://www.tmfiber.pl/en/shop" style="font-size:14px;font-weight:600;color:#D9C89D;text-decoration:underline">Visit the shop</a></p>
 </td></tr>
 {{ end }}
 <tr><td style="padding:18px 32px;border-top:1px solid #3A4044;font-size:12px;line-height:1.6;color:#B9B29C">
