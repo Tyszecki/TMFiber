@@ -23,17 +23,17 @@ export function money(locale: string, currency: string, minor: number) {
 
 export function OrderSummary({ order, labels }: { order: OrderEmailData; labels: SummaryLabels }) {
   const m = (v: number) => money(order.locale, order.currency, v);
-  const cell = { fontSize: 14, color: colors.ink, padding: "6px 0", margin: 0 } as const;
+  const cell = { fontSize: 14, color: colors.title, padding: "6px 0", margin: 0 } as const;
   return (
     <Section style={{ margin: "16px 0", border: `1px solid ${colors.border}`, borderRadius: 4, padding: "12px 16px" }}>
-      <Text style={{ fontFamily: mono, fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.muted, margin: "0 0 8px" }}>
+      <Text style={{ fontFamily: mono, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: colors.olive, margin: "0 0 8px" }}>
         {labels.title} · {labels.orderNumber} {order.number}
       </Text>
       {order.lines.map((line) => (
         <Row key={line.sku} style={{ borderBottom: `1px solid ${colors.border}` }}>
           <Column style={{ width: "70%" }}>
             <Text style={cell}>
-              {line.name} <span style={{ fontFamily: mono, color: colors.muted }}>× {line.qty}</span>
+              {line.name} <span style={{ fontFamily: mono, color: colors.text }}>× {line.qty}</span>
             </Text>
           </Column>
           <Column align="right">
@@ -48,22 +48,22 @@ export function OrderSummary({ order, labels }: { order: OrderEmailData; labels:
       ].map(([label, value]) => (
         <Row key={label as string}>
           <Column style={{ width: "70%" }}>
-            <Text style={{ ...cell, color: colors.muted }}>{label}</Text>
+            <Text style={{ ...cell, color: colors.text }}>{label}</Text>
           </Column>
           <Column align="right">
             <Text style={{ ...cell, fontFamily: mono }}>{m(value as number)}</Text>
           </Column>
         </Row>
       ))}
-      <Row style={{ borderTop: `1px solid ${colors.ink}` }}>
+      <Row style={{ borderTop: `1px solid ${colors.text}` }}>
         <Column style={{ width: "70%" }}>
           <Text style={{ ...cell, fontWeight: 600 }}>{labels.total}</Text>
         </Column>
         <Column align="right">
-          <Text style={{ ...cell, fontFamily: mono, fontWeight: 600 }}>{m(order.totalGross)}</Text>
+          <Text style={{ ...cell, fontFamily: mono, fontWeight: 700, color: colors.accent }}>{m(order.totalGross)}</Text>
         </Column>
       </Row>
-      {labels.note ? <Text style={{ ...cell, fontSize: 12, color: colors.muted }}>{labels.note}</Text> : null}
+      {labels.note ? <Text style={{ ...cell, fontSize: 12, color: colors.text }}>{labels.note}</Text> : null}
     </Section>
   );
 }
@@ -98,7 +98,7 @@ export function CustomerOrderEmail(props: CustomerEmailProps) {
       ))}
       {props.extra}
       {props.summary ? <OrderSummary order={props.order} labels={props.summary} /> : null}
-      <P style={{ color: colors.muted, fontSize: 13 }}>{props.closing.questions}</P>
+      <P style={{ color: colors.text, fontSize: 13 }}>{props.closing.questions}</P>
       <P>
         {props.closing.signature}
         <br />
@@ -111,14 +111,14 @@ export function CustomerOrderEmail(props: CustomerEmailProps) {
 /** Key/value block (bank details etc.). */
 export function DetailsTable({ rows }: { rows: [string, string][] }) {
   return (
-    <Section style={{ margin: "12px 0", backgroundColor: colors.paper, borderRadius: 4, padding: "8px 16px" }}>
+    <Section style={{ margin: "12px 0", backgroundColor: colors.raised, borderRadius: 4, padding: "8px 16px" }}>
       {rows.map(([label, value]) => (
         <Row key={label}>
           <Column style={{ width: "40%" }}>
-            <Text style={{ fontSize: 13, color: colors.muted, margin: "4px 0" }}>{label}</Text>
+            <Text style={{ fontSize: 13, color: colors.text, margin: "4px 0" }}>{label}</Text>
           </Column>
           <Column>
-            <Text style={{ fontSize: 14, color: colors.ink, margin: "4px 0", fontFamily: mono }}>{value}</Text>
+            <Text style={{ fontSize: 14, color: colors.title, margin: "4px 0", fontFamily: mono }}>{value}</Text>
           </Column>
         </Row>
       ))}

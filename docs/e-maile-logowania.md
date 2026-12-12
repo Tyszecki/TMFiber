@@ -30,3 +30,5 @@ Supabase → **Authentication → Emails → Templates**. Dla każdej zakładki 
 | Reset password | `recovery.html` |
 | Magic link | `magic_link.html` |
 | Change email address | `email_change.html` |
+| Invite user | `invite.html` |
+| Reauthentication | `reauthentication.html` |

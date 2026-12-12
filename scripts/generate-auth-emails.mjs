@@ -40,6 +40,19 @@ const texts = {
     uk: { title: "Вхід до магазину", body: "Це посилання дозволяє увійти до облікового запису в магазині TMFiber без пароля. Посилання одноразове та діє обмежений час.", button: "Увійти", ignore: "Якщо ви не запитували посилання, проігноруйте цей лист." },
     en: { title: "Sign in to the shop", body: "Use the link below to sign in to your TMFiber shop account without a password. The link can be used once and expires after a short time.", button: "Sign in", ignore: "If you did not request this link, please ignore this message." },
   },
+  invite: {
+    subject: "TMFiber – zaproszenie / invitation",
+    pl: { title: "Zaproszenie do sklepu", body: "Otrzymali Państwo zaproszenie do założenia konta w sklepie TMFiber. Aby je przyjąć, prosimy kliknąć poniższy przycisk i ustawić hasło.", button: "Przyjmuję zaproszenie", ignore: "Jeśli wiadomość trafiła do Państwa przez pomyłkę, prosimy ją zignorować." },
+    uk: { title: "Запрошення до магазину", body: "Вас запрошено створити обліковий запис у магазині TMFiber. Щоб прийняти запрошення, натисніть кнопку нижче та встановіть пароль.", button: "Прийняти запрошення", ignore: "Якщо лист потрапив до вас помилково, просто проігноруйте його." },
+    en: { title: "Invitation to the shop", body: "You have been invited to create an account in the TMFiber shop. To accept, click the button below and set your password.", button: "Accept the invitation", ignore: "If you received this message by mistake, please ignore it." },
+  },
+  reauthentication: {
+    subject: "TMFiber – kod potwierdzający / confirmation code",
+    code: true,
+    pl: { title: "Kod potwierdzający", body: "Aby potwierdzić tę operację na koncie w sklepie TMFiber, prosimy wpisać poniższy kod.", ignore: "Jeśli to nie Państwo wykonywali tę operację, prosimy zignorować wiadomość i zmienić hasło." },
+    uk: { title: "Код підтвердження", body: "Щоб підтвердити цю дію в обліковому записі магазину TMFiber, введіть код нижче.", ignore: "Якщо ви не виконували цю дію, проігноруйте лист і змініть пароль." },
+    en: { title: "Confirmation code", body: "To confirm this action on your TMFiber shop account, please enter the code below.", ignore: "If this was not you, please ignore this message and change your password." },
+  },
   email_change: {
     subject: "TMFiber – zmiana adresu e-mail / e-mail change",
     pl: { title: "Zmiana adresu e-mail", body: "Prosimy potwierdzić zmianę adresu e-mail konta w sklepie TMFiber z {{ .Email }} na {{ .NewEmail }}.", button: "Potwierdzam zmianę", ignore: "Jeśli to nie Państwo zmieniali adres, prosimy zignorować tę wiadomość." },
@@ -59,17 +72,21 @@ const stats = {
   en: { items: [["1–90 km", "spool length"], ["7–21 days", "lead time"], ["EU · UA · NATO", "shipping"]], link: "Visit the shop", path: "/en/shop" },
 };
 
-function block(lang, t) {
+function block(lang, t, code) {
   const p = stats[lang];
   return `<tr><td style="padding:32px 32px 8px">
 <p style="font-family:${mono};font-size:11px;letter-spacing:0.12em;color:${c.olive};margin:0 0 10px">TMFIBER // ${t.title.toUpperCase()}</p>
 <h1 style="font-size:24px;line-height:1.3;font-weight:600;margin:0 0 14px;color:${c.title}">${t.title}</h1>
 <p style="font-size:15px;line-height:1.6;margin:0 0 26px;color:${c.text}">${t.body}</p>
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${c.accent};border-radius:4px">
+${code ? `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${c.page};border:1px solid ${c.accent};border-radius:4px;padding:14px 28px">
+<span style="font-family:${mono};font-size:28px;font-weight:700;letter-spacing:0.3em;color:${c.accent}">{{ .Token }}</span>
+</td></tr></table>
+<p style="margin:0 0 26px"></p>` : `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${c.accent};border-radius:4px">
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${c.ink};text-decoration:none">${t.button}</a>
 </td></tr></table>
 <p style="font-size:13px;line-height:1.5;margin:26px 0 4px;color:${c.text}">${fallback[lang]}</p>
 <p style="font-size:12px;line-height:1.5;margin:0 0 18px;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:${c.link}">{{ .ConfirmationURL }}</a></p>
+`}
 <p style="font-size:13px;line-height:1.5;margin:0 0 24px;color:${c.text}">${t.ignore}</p>
 </td></tr>
 <tr><td style="padding:0 32px 28px">
@@ -85,11 +102,11 @@ ${p.items.map(([v, l], i) => `<td width="33%" align="center" valign="top" style=
 
 function page(t) {
   const content = `{{ $lang := printf "%v" .Data.locale }}{{ if eq $lang "pl" }}
-${block("pl", t.pl)}
+${block("pl", t.pl, t.code)}
 {{ else if eq $lang "uk" }}
-${block("uk", t.uk)}
+${block("uk", t.uk, t.code)}
 {{ else }}
-${block("en", t.en)}
+${block("en", t.en, t.code)}
 {{ end }}`;
   const foot = `{{ $lang := printf "%v" .Data.locale }}{{ if eq $lang "pl" }}${footer.pl}{{ else if eq $lang "uk" }}${footer.uk}{{ else }}${footer.en}{{ end }}`;
   return `<!DOCTYPE html>
