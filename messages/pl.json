@@ -703,7 +703,52 @@
       "offerTitle": "Oferta",
       "offerText": "Szpule światłowodowe o długości od 1 do 90 km, moduły pokładowe sky i naziemne ground oraz zestawy. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
       "shopLink": "Zobacz produkty",
-      "companyTitle": "O firmie"
+      "lead": "TMFiber dostarcza szpule światłowodowe i moduły do łączności światłowodowej z bezzałogowcami. Produkty są składane w Polsce.",
+      "ctaContact": "Kontakt",
+      "heroImageAlt": "Obudowa szpuli Spool Case by TMFiber w kolorze oliwkowym",
+      "stats": {
+        "label": "W liczbach",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "długości szpul",
+        "fibreValue": "ok. 800 000 km",
+        "fibreLabel": "światłowodu dostępnego do zamówienia",
+        "leadLabel": "termin wysyłki produktów w przedsprzedaży",
+        "shippingValue": "UE · UA · NATO",
+        "shippingLabel": "kraje wysyłki"
+      },
+      "offerLabel": "Produkty",
+      "offerCards": {
+        "spoolsTitle": "Szpule światłowodowe",
+        "spoolsText": "15 długości od 1 do 90 km. Światłowód G.657A2 odporny na zginanie, złącza FC/FC.",
+        "skyTitle": "Moduł pokładowy sky",
+        "skyText": "Optyczny nadajnik-odbiornik na pokład: Ethernet, wideo analogowe i sygnały TTL przez światłowód. Masa 35 g.",
+        "groundTitle": "Moduł naziemny ground",
+        "groundText": "Optyczny nadajnik-odbiornik stacji naziemnej: wideo BNC i IP, Ethernet, sterowanie CRSF/SBUS, zasilanie XT60.",
+        "more": "Szczegóły",
+        "kits": "W ofercie są też kompletne zestawy 25, 30 i 35 km: szpula, moduł sky i moduł ground."
+      },
+      "process": {
+        "label": "Krok po kroku",
+        "title": "Jak przebiega zamówienie",
+        "step1Title": "Zamówienie lub zapytanie",
+        "step1Text": "Zakup w sklepie albo zapytanie ofertowe przy większych ilościach i zamówieniach dla instytucji.",
+        "step2Title": "Płatność",
+        "step2Text": "Płatność online lub przelewem na podstawie faktury proforma.",
+        "step3Title": "Realizacja",
+        "step3Text": "Produkty na stanie są wysyłane w 1–3 dni robocze, produkty w przedsprzedaży w ciągu {min}–{max} dni od zaksięgowania płatności.",
+        "step4Title": "Wysyłka i faktura",
+        "step4Text": "Przesyłka z numerem śledzenia do UE, na Ukrainę i do krajów NATO. Faktura VAT do każdego zamówienia."
+      },
+      "companyLabel": "Sprzedawca",
+      "companyDataTitle": "Dane firmy",
+      "companyName": "Nazwa",
+      "companyAddress": "Adres",
+      "companyEmail": "E-mail",
+      "companyPhone": "Telefon",
+      "helpLabel": "Kontakt",
+      "helpTitle": "Pomoc w doborze",
+      "helpText": "Pomożemy dobrać długość szpuli i moduły do konkretnego zastosowania, także przy zamówieniach hurtowych i przetargach.",
+      "helpCtaQuote": "Zapytanie ofertowe"
     },
     "contact": {
       "intro": "W sprawie doboru produktów, zamówień hurtowych lub statusu zamówienia prosimy o kontakt e-mailowy lub telefoniczny.",

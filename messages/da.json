@@ -703,7 +703,52 @@
       "offerTitle": "Sortiment",
       "offerText": "Fiberoptiske spoler på 1 til 90 km, luftbårne moduler sky, jordmoduler ground og sæt. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
       "shopLink": "Se produkterne",
-      "companyTitle": "Om virksomheden"
+      "lead": "TMFiber leverer fiberoptiske spoler og moduler til fiberoptisk kommunikation med ubemandede fartøjer. Produkterne samles i Polen.",
+      "ctaContact": "Kontakt",
+      "heroImageAlt": "Spolehus Spool Case by TMFiber i oliven",
+      "stats": {
+        "label": "I tal",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "spolelængder",
+        "fibreValue": "ca. 800.000 km",
+        "fibreLabel": "fiber, der kan bestilles",
+        "leadLabel": "leveringstid for forudbestillingsprodukter",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "leveringslande"
+      },
+      "offerLabel": "Produkter",
+      "offerCards": {
+        "spoolsTitle": "Fiberoptiske spoler",
+        "spoolsText": "15 længder fra 1 til 90 km. Bøjningsresistent fiber G.657A2, stik FC/FC.",
+        "skyTitle": "Ombordmodul sky",
+        "skyText": "Optisk transceiver om bord: Ethernet, analog video og TTL-signaler via fiber. Vægt 35 g.",
+        "groundTitle": "Jordmodul ground",
+        "groundText": "Optisk transceiver til jordstationen: BNC- og IP-video, Ethernet, styring CRSF/SBUS, strømforsyning XT60.",
+        "more": "Detaljer",
+        "kits": "Der findes også komplette sæt på 25, 30 og 35 km: spole, modul sky og modul ground."
+      },
+      "process": {
+        "label": "Trin for trin",
+        "title": "Sådan foregår en ordre",
+        "step1Title": "Ordre eller forespørgsel",
+        "step1Text": "Køb i butikken eller tilbudsforespørgsel ved større mængder og ordrer fra institutioner.",
+        "step2Title": "Betaling",
+        "step2Text": "Betaling online eller bankoverførsel på grundlag af en proformafaktura.",
+        "step3Title": "Ekspedition",
+        "step3Text": "Varer på lager afsendes inden for 1–3 hverdage, forudbestillingsprodukter inden for {min}–{max} dage efter modtaget betaling.",
+        "step4Title": "Forsendelse og faktura",
+        "step4Text": "Forsendelse med sporing til EU, Ukraine og NATO-lande. Faktura til hver ordre."
+      },
+      "companyLabel": "Sælger",
+      "companyDataTitle": "Virksomhedsoplysninger",
+      "companyName": "Navn",
+      "companyAddress": "Adresse",
+      "companyEmail": "E-mail",
+      "companyPhone": "Telefon",
+      "helpLabel": "Kontakt",
+      "helpTitle": "Hjælp til valget",
+      "helpText": "Vi hjælper med at vælge spolelængde og moduler til en konkret anvendelse, også ved engrosordrer og udbud.",
+      "helpCtaQuote": "Tilbudsforespørgsel"
     },
     "contact": {
       "intro": "Kontakt os pr. e-mail eller telefon om produktvalg, engrosordrer eller ordrestatus.",

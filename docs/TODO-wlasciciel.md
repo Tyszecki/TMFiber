@@ -98,3 +98,4 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Google Search Console i Bing Webmaster Tools – założyć konto i zweryfikować stronę (rekord TXT w OVH albo kod
       w Vercel: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`), potem zgłosić `https://www.tmfiber.pl/sitemap.xml`.
 - [ ] Zdjęcia zestawów i film z rozwijania szpuli (po sesji u fotografa).
+- [ ] Strona „O nas”: krótka historia firmy / kim jesteśmy (2–4 zdania) i zdjęcia zespołu lub warsztatu – dopiszę je w nowym układzie strony.

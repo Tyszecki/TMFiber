@@ -703,7 +703,52 @@
       "offerTitle": "Products",
       "offerText": "Fibre-optic spools from 1 to 90 km, sky airborne and ground station modules, and kits. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
       "shopLink": "View products",
-      "companyTitle": "About the company"
+      "lead": "TMFiber supplies fibre-optic spools and modules for fibre-optic communication with unmanned vehicles. The products are assembled in Poland.",
+      "ctaContact": "Contact",
+      "heroImageAlt": "Spool Case by TMFiber in olive",
+      "stats": {
+        "label": "Key figures",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "spool lengths",
+        "fibreValue": "approx. 800,000 km",
+        "fibreLabel": "of fibre available to order",
+        "leadLabel": "shipping time for pre-order products",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "shipping countries"
+      },
+      "offerLabel": "Products",
+      "offerCards": {
+        "spoolsTitle": "Fibre-optic spools",
+        "spoolsText": "15 lengths from 1 to 90 km. Bend-insensitive G.657A2 fibre, FC/FC connectors.",
+        "skyTitle": "Sky onboard module",
+        "skyText": "Optical transceiver for the aircraft: Ethernet, analogue video and TTL signals over fibre. Weight 35 g.",
+        "groundTitle": "Ground station module",
+        "groundText": "Optical transceiver for the ground station: BNC and IP video, Ethernet, CRSF/SBUS control, XT60 power.",
+        "more": "Details",
+        "kits": "Complete 25, 30 and 35 km kits are also available: spool, sky module and ground module."
+      },
+      "process": {
+        "label": "Step by step",
+        "title": "How an order works",
+        "step1Title": "Order or enquiry",
+        "step1Text": "Buy in the shop, or send a request for quotation for larger quantities and orders for institutions.",
+        "step2Title": "Payment",
+        "step2Text": "Online payment or bank transfer based on a proforma invoice.",
+        "step3Title": "Fulfilment",
+        "step3Text": "In-stock products ship within 1–3 working days, pre-order products within {min}–{max} days of payment being received.",
+        "step4Title": "Shipping and invoice",
+        "step4Text": "Tracked shipping to the EU, Ukraine and NATO countries. A VAT invoice for every order."
+      },
+      "companyLabel": "Seller",
+      "companyDataTitle": "Company details",
+      "companyName": "Name",
+      "companyAddress": "Address",
+      "companyEmail": "E-mail",
+      "companyPhone": "Phone",
+      "helpLabel": "Contact",
+      "helpTitle": "Selection support",
+      "helpText": "We will help choose the spool length and modules for a specific application, including wholesale orders and tenders.",
+      "helpCtaQuote": "Request a quote"
     },
     "contact": {
       "intro": "For product selection, wholesale orders or order status, please contact us by email or phone.",

@@ -703,7 +703,52 @@
       "offerTitle": "Sortiment",
       "offerText": "Fiberoptiska spolar på 1 till 90 km, luftburna moduler sky, markmoduler ground och paket. Försäljning till tillverkare, företag, myndigheter och privatpersoner i Polen, Europeiska unionen, Ukraina och Natoländer.",
       "shopLink": "Se produkterna",
-      "companyTitle": "Om företaget"
+      "lead": "TMFiber levererar fiberoptiska spolar och moduler för fiberoptisk kommunikation med obemannade farkoster. Produkterna monteras i Polen.",
+      "ctaContact": "Kontakt",
+      "heroImageAlt": "Spolhölje Spool Case by TMFiber i olivgrönt",
+      "stats": {
+        "label": "I siffror",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "spollängder",
+        "fibreValue": "ca 800 000 km",
+        "fibreLabel": "fiber tillgänglig att beställa",
+        "leadLabel": "leveranstid för förbeställningsprodukter",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "leveransländer"
+      },
+      "offerLabel": "Produkter",
+      "offerCards": {
+        "spoolsTitle": "Fiberoptiska spolar",
+        "spoolsText": "15 längder från 1 till 90 km. Böjtålig fiber G.657A2, kontakter FC/FC.",
+        "skyTitle": "Ombordmodul sky",
+        "skyText": "Optisk sändtagare ombord: Ethernet, analog video och TTL-signaler via fiber. Vikt 35 g.",
+        "groundTitle": "Markmodul ground",
+        "groundText": "Optisk sändtagare för markstationen: BNC- och IP-video, Ethernet, styrning CRSF/SBUS, strömförsörjning XT60.",
+        "more": "Detaljer",
+        "kits": "Det finns även kompletta set på 25, 30 och 35 km: spole, modul sky och modul ground."
+      },
+      "process": {
+        "label": "Steg för steg",
+        "title": "Så går en beställning till",
+        "step1Title": "Beställning eller förfrågan",
+        "step1Text": "Köp i butiken eller offertförfrågan vid större mängder och beställningar från myndigheter.",
+        "step2Title": "Betalning",
+        "step2Text": "Betalning online eller via banköverföring mot proformafaktura.",
+        "step3Title": "Leverans",
+        "step3Text": "Produkter i lager skickas inom 1–3 arbetsdagar, förbeställningsprodukter inom {min}–{max} dagar efter att betalningen mottagits.",
+        "step4Title": "Frakt och faktura",
+        "step4Text": "Spårbar frakt till EU, Ukraina och NATO-länder. Faktura till varje beställning."
+      },
+      "companyLabel": "Säljare",
+      "companyDataTitle": "Företagsuppgifter",
+      "companyName": "Namn",
+      "companyAddress": "Adress",
+      "companyEmail": "E-post",
+      "companyPhone": "Telefon",
+      "helpLabel": "Kontakt",
+      "helpTitle": "Hjälp med valet",
+      "helpText": "Vi hjälper till att välja spollängd och moduler för en specifik användning, även vid grossistbeställningar och upphandlingar.",
+      "helpCtaQuote": "Offertförfrågan"
     },
     "contact": {
       "intro": "Kontakta oss via e-post eller telefon om produktval, grossistbeställningar eller orderstatus.",

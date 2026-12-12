@@ -703,7 +703,52 @@
       "offerTitle": "Angebot",
       "offerText": "Glasfaserspulen von 1 bis 90 km, Bordmodule sky, Bodenmodule ground und Sets. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
       "shopLink": "Produkte ansehen",
-      "companyTitle": "Über das Unternehmen"
+      "lead": "TMFiber liefert Glasfaserspulen und Module für die Glasfaserkommunikation mit unbemannten Fahrzeugen. Die Produkte werden in Polen montiert.",
+      "ctaContact": "Kontakt",
+      "heroImageAlt": "Spulengehäuse Spool Case by TMFiber in Oliv",
+      "stats": {
+        "label": "In Zahlen",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "Spulenlängen",
+        "fibreValue": "ca. 800.000 km",
+        "fibreLabel": "Glasfaser bestellbar",
+        "leadLabel": "Versandzeit für Vorbestellprodukte",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "Versandländer"
+      },
+      "offerLabel": "Produkte",
+      "offerCards": {
+        "spoolsTitle": "Glasfaserspulen",
+        "spoolsText": "15 Längen von 1 bis 90 km. Biegeunempfindliche Faser G.657A2, Steckverbinder FC/FC.",
+        "skyTitle": "Bordmodul sky",
+        "skyText": "Optischer Transceiver für das Fluggerät: Ethernet, analoges Video und TTL-Signale über Glasfaser. Masse 35 g.",
+        "groundTitle": "Bodenmodul ground",
+        "groundText": "Optischer Transceiver für die Bodenstation: Video über BNC und IP, Ethernet, Steuerung CRSF/SBUS, Stromversorgung XT60.",
+        "more": "Details",
+        "kits": "Außerdem gibt es komplette Sets mit 25, 30 und 35 km: Spule, Modul sky und Modul ground."
+      },
+      "process": {
+        "label": "Schritt für Schritt",
+        "title": "So läuft eine Bestellung ab",
+        "step1Title": "Bestellung oder Anfrage",
+        "step1Text": "Kauf im Shop oder Angebotsanfrage bei größeren Mengen und Bestellungen von Institutionen.",
+        "step2Title": "Zahlung",
+        "step2Text": "Online-Zahlung oder Überweisung auf Grundlage einer Proforma-Rechnung.",
+        "step3Title": "Abwicklung",
+        "step3Text": "Lagerware wird in 1–3 Werktagen versandt, Vorbestellprodukte innerhalb von {min}–{max} Tagen nach Zahlungseingang.",
+        "step4Title": "Versand und Rechnung",
+        "step4Text": "Versand mit Sendungsverfolgung in die EU, die Ukraine und NATO-Länder. Rechnung zu jeder Bestellung."
+      },
+      "companyLabel": "Verkäufer",
+      "companyDataTitle": "Firmendaten",
+      "companyName": "Name",
+      "companyAddress": "Adresse",
+      "companyEmail": "E-Mail",
+      "companyPhone": "Telefon",
+      "helpLabel": "Kontakt",
+      "helpTitle": "Hilfe bei der Auswahl",
+      "helpText": "Wir helfen bei der Auswahl von Spulenlänge und Modulen für die konkrete Anwendung, auch bei Großbestellungen und Ausschreibungen.",
+      "helpCtaQuote": "Angebotsanfrage"
     },
     "contact": {
       "intro": "Zur Produktauswahl, zu Großbestellungen oder zum Bestellstatus erreichen Sie uns per E-Mail oder Telefon.",

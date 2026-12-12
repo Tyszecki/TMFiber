@@ -703,7 +703,52 @@
       "offerTitle": "Sortiment",
       "offerText": "Fiberoptiske spoler på 1 til 90 km, luftbårne moduler sky, bakkemoduler ground og sett. Salg til produsenter, bedrifter, offentlige virksomheter og privatkunder i Polen, Den europeiske union, Ukraina og NATO-land.",
       "shopLink": "Se produktene",
-      "companyTitle": "Om bedriften"
+      "lead": "TMFiber leverer fiberoptiske spoler og moduler for fiberoptisk kommunikasjon med ubemannede fartøy. Produktene monteres i Polen.",
+      "ctaContact": "Kontakt",
+      "heroImageAlt": "Spolehus Spool Case by TMFiber i olivengrønn",
+      "stats": {
+        "label": "I tall",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "spolelengder",
+        "fibreValue": "ca. 800 000 km",
+        "fibreLabel": "fiber tilgjengelig for bestilling",
+        "leadLabel": "leveringstid for forhåndsbestilte produkter",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "leveringsland"
+      },
+      "offerLabel": "Produkter",
+      "offerCards": {
+        "spoolsTitle": "Fiberoptiske spoler",
+        "spoolsText": "15 lengder fra 1 til 90 km. Bøyetolerant fiber G.657A2, kontakter FC/FC.",
+        "skyTitle": "Ombordmodul sky",
+        "skyText": "Optisk sender-mottaker om bord: Ethernet, analog video og TTL-signaler via fiber. Vekt 35 g.",
+        "groundTitle": "Bakkemodul ground",
+        "groundText": "Optisk sender-mottaker for bakkestasjonen: BNC- og IP-video, Ethernet, styring CRSF/SBUS, strømforsyning XT60.",
+        "more": "Detaljer",
+        "kits": "Det finnes også komplette sett på 25, 30 og 35 km: spole, modul sky og modul ground."
+      },
+      "process": {
+        "label": "Steg for steg",
+        "title": "Slik foregår en bestilling",
+        "step1Title": "Bestilling eller forespørsel",
+        "step1Text": "Kjøp i butikken eller tilbudsforespørsel ved større mengder og bestillinger fra institusjoner.",
+        "step2Title": "Betaling",
+        "step2Text": "Betaling på nett eller bankoverføring basert på proformafaktura.",
+        "step3Title": "Gjennomføring",
+        "step3Text": "Produkter på lager sendes innen 1–3 virkedager, forhåndsbestilte produkter innen {min}–{max} dager etter mottatt betaling.",
+        "step4Title": "Frakt og faktura",
+        "step4Text": "Sending med sporing til EU, Ukraina og NATO-land. Faktura til hver bestilling."
+      },
+      "companyLabel": "Selger",
+      "companyDataTitle": "Firmaopplysninger",
+      "companyName": "Navn",
+      "companyAddress": "Adresse",
+      "companyEmail": "E-post",
+      "companyPhone": "Telefon",
+      "helpLabel": "Kontakt",
+      "helpTitle": "Hjelp med valget",
+      "helpText": "Vi hjelper med å velge spolelengde og moduler for en konkret bruk, også ved engrosbestillinger og anbud.",
+      "helpCtaQuote": "Tilbudsforespørsel"
     },
     "contact": {
       "intro": "Kontakt oss på e-post eller telefon om produktvalg, engrosbestillinger eller bestillingsstatus.",

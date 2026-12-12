@@ -703,7 +703,52 @@
       "offerTitle": "Offre",
       "offerText": "Bobines de fibre optique de 1 à 90 km, modules embarqués sky, modules sol ground et kits. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
       "shopLink": "Voir les produits",
-      "companyTitle": "L’entreprise"
+      "lead": "TMFiber fournit des bobines de fibre optique et des modules pour la communication par fibre avec des véhicules sans pilote. Les produits sont assemblés en Pologne.",
+      "ctaContact": "Contact",
+      "heroImageAlt": "Boîtier de bobine Spool Case by TMFiber, couleur olive",
+      "stats": {
+        "label": "En chiffres",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "longueurs de bobine",
+        "fibreValue": "env. 800 000 km",
+        "fibreLabel": "de fibre disponible à la commande",
+        "leadLabel": "délai d’expédition des produits en précommande",
+        "shippingValue": "UE · UA · OTAN",
+        "shippingLabel": "pays de livraison"
+      },
+      "offerLabel": "Produits",
+      "offerCards": {
+        "spoolsTitle": "Bobines de fibre optique",
+        "spoolsText": "15 longueurs de 1 à 90 km. Fibre G.657A2 insensible à la courbure, connecteurs FC/FC.",
+        "skyTitle": "Module embarqué sky",
+        "skyText": "Émetteur-récepteur optique embarqué : Ethernet, vidéo analogique et signaux TTL par fibre. Masse 35 g.",
+        "groundTitle": "Module sol ground",
+        "groundText": "Émetteur-récepteur optique de la station sol : vidéo BNC et IP, Ethernet, commande CRSF/SBUS, alimentation XT60.",
+        "more": "Détails",
+        "kits": "Des kits complets de 25, 30 et 35 km sont également proposés : bobine, module sky et module ground."
+      },
+      "process": {
+        "label": "Étape par étape",
+        "title": "Déroulement d’une commande",
+        "step1Title": "Commande ou demande",
+        "step1Text": "Achat dans la boutique ou demande de devis pour de grandes quantités et les commandes d’institutions.",
+        "step2Title": "Paiement",
+        "step2Text": "Paiement en ligne ou par virement sur la base d’une facture proforma.",
+        "step3Title": "Traitement",
+        "step3Text": "Les produits en stock sont expédiés sous 1–3 jours ouvrés, les produits en précommande sous {min}–{max} jours après réception du paiement.",
+        "step4Title": "Livraison et facture",
+        "step4Text": "Envoi avec numéro de suivi vers l’UE, l’Ukraine et les pays de l’OTAN. Une facture pour chaque commande."
+      },
+      "companyLabel": "Vendeur",
+      "companyDataTitle": "Coordonnées de l’entreprise",
+      "companyName": "Nom",
+      "companyAddress": "Adresse",
+      "companyEmail": "E-mail",
+      "companyPhone": "Téléphone",
+      "helpLabel": "Contact",
+      "helpTitle": "Aide au choix",
+      "helpText": "Nous aidons à choisir la longueur de bobine et les modules pour une application précise, y compris pour les commandes en gros et les appels d’offres.",
+      "helpCtaQuote": "Demande de devis"
     },
     "contact": {
       "intro": "Pour le choix des produits, les commandes en gros ou le suivi d’une commande, contactez-nous par e-mail ou par téléphone.",
