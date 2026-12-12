@@ -17,7 +17,9 @@ Panel widzą tylko konta z rolą administratora – inni widzą stronę „nie z
 - **Do zamówienia u dostawcy** – suma sztuk z opłaconych zamówień, których jeszcze nie zamówiłeś.
 
 ## Codzienna obsługa zamówień
-1. **Zamówienia** – filtruj po statusie, kraju, typie klienta lub wpisz numer/e-mail.
+1. **Zamówienia** – filtruj po statusie, płatności, produkcie, kwocie, dacie, kraju, typie klienta lub wpisz numer, e-mail,
+   firmę, telefon albo NIP. Kliknij nagłówek kolumny, aby posortować. Przycisk **Eksport CSV** pobiera przefiltrowaną listę
+   (otwiera się w Excelu).
 2. W szczegółach zamówienia:
    - **Zmiana statusu** – wybierz status, opcjonalnie notatkę; zaznaczone „Wyślij e-mail do klienta” wysyła wiadomość w języku klienta.
    - **Przesyłka** – najpierw wpisz przewoźnika, numer i link do śledzenia, potem ustaw status „Wysłane” (e-mail zawiera dane przesyłki).
@@ -45,6 +47,27 @@ Panel widzą tylko konta z rolą administratora – inni widzą stronę „nie z
 - **Zapytania hurtowe**: odpowiedz bezpośrednio z panelu (e-mail w szacie sklepu), zmieniaj status.
 - **Odstąpienia**: sprawdź pozycje, po otrzymaniu towaru ustaw „towar odebrany”, zrób zwrot pieniędzy w zamówieniu,
   potem „zwrócono pieniądze” (zamówienie dostanie status „Odstąpiono od umowy”).
+
+## Klienci
+Jedna lista wszystkich klientów: konta, zamówienia bez konta i osoby, które wysłały zapytanie hurtowe (łączone po e-mailu).
+- Szukaj po e-mailu, imieniu, firmie, telefonie lub NIP.
+- Filtry: produkt (kupił / pytał w zapytaniu), wydana kwota od–do (PLN lub EUR), rodzaj klienta, typ, kraj, data
+  (założenia konta, zamówienia, zapytania lub ostatniej aktywności), tylko administratorzy.
+- Sortowanie po kwocie, liczbie zamówień, zapytaniach, dacie. **Eksport CSV** pobiera przefiltrowaną listę.
+- Kliknięcie e-maila otwiera kartę klienta: dane, zamówienia, zapytania, kupione produkty i uprawnienia.
+
+## Administratorzy
+- Lista obecnych administratorów, nadawanie uprawnień po e-mailu (osoba musi mieć konto z potwierdzonym e-mailem)
+  i odbieranie uprawnień. To samo można zrobić na karcie klienta.
+- Nie można zmienić własnych uprawnień ani odebrać ich ostatniemu administratorowi.
+- Historia: kto komu i kiedy nadał lub odebrał uprawnienia, oraz ostatnie działania w panelu.
+
+## Statystyki
+Odwiedzający, odsłony, wyświetlenia produktów, kliknięcia „Zapytaj o ofertę”, wysłane zapytania, ruch dzień po dniu,
+najczęściej oglądane produkty i zakładki, co klienci klikają, skąd przychodzą (Google, Facebook, kampanie UTM), kraje,
+urządzenia i języki. Okres: 7, 30, 90 lub 365 dni, z porównaniem do poprzedniego okresu.
+Statystyki działają bez plików cookie (bez zgody i banera): nie zapisujemy adresów IP; odwiedzający jest liczony
+jako unikalny w ramach jednego dnia. Dane starsze niż 13 miesięcy są usuwane automatycznie.
 
 ## Ustawienia
 Dane firmy, konta bankowe, podmiot odpowiedzialny w UE, adres zwrotów, termin realizacji, kraje wysyłki, strefy i stawki

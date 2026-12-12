@@ -8,12 +8,14 @@ import { getMessagesFor } from "@/lib/email/translator";
 
 const NAV = [
   { href: "/admin", key: "nav.dashboard" },
+  { href: "/admin/analytics", key: "nav.analytics" },
   { href: "/admin/orders", key: "nav.orders" },
   { href: "/admin/batches", key: "nav.batches" },
   { href: "/admin/products", key: "nav.products" },
   { href: "/admin/rfq", key: "nav.rfq" },
   { href: "/admin/withdrawals", key: "nav.withdrawals" },
   { href: "/admin/customers", key: "nav.customers" },
+  { href: "/admin/admins", key: "nav.admins" },
   { href: "/admin/settings", key: "nav.settings" },
 ] as const satisfies ReadonlyArray<{ href: AppPathname; key: string }>;
 

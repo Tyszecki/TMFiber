@@ -85,3 +85,9 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] GPSR: producent (nazwa, adres, kontakt) i ostrzeżenia bezpieczeństwa – nadal puste przy wszystkich produktach. Jeśli to Ty składasz produkty w Polsce, możesz figurować jako producent – do potwierdzenia z prawnikiem.
 - [ ] Spool Case: materiał wydruku i wymiary dla poszczególnych długości szpul (masa 150 g – ustawiona).
 - [ ] Moduły: zawartość opakowania (w PDF brak).
+
+## Panel admina – statystyki (12.12.2026)
+- [ ] Zgoda na uruchomienie zmiany w bazie produkcyjnej `20261212180000_admin_analytics.sql` (tabela statystyk + blokada
+      usunięcia ostatniego administratora). Bez niej panel działa, tylko zakładka „Statystyki” nie zbiera danych.
+- [ ] Prawnik: dopisać do polityki prywatności krótką informację o statystykach bez cookies (co zbieramy: odwiedzone strony,
+      kliknięcia, kraj, typ urządzenia, źródło wejścia; bez IP i bez cookies; przechowywanie 13 miesięcy).

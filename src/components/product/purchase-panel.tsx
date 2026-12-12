@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useBuyerType } from "@/lib/buyer-type";
+import { track } from "@/components/analytics/tracker";
 import { addToCart } from "@/lib/cart/cart-store";
 import { getAvailability, type LeadTimeDays } from "@/lib/lead-time";
 import { grossFromNet, toMajor, type Currency } from "@/lib/pricing/money";
@@ -138,6 +139,7 @@ export function PurchasePanel(props: Props) {
                 pathname: "/wholesale",
                 query: { product: props.sku, qty: String(qty) },
               }}
+              onClick={() => track("quote_click")}
             >
               {t("askForQuote")}
             </Link>
@@ -153,6 +155,7 @@ export function PurchasePanel(props: Props) {
               onClick={() => {
                 addToCart(props.productId, qty);
                 setAdded(true);
+                track("add_to_cart");
               }}
             >
               {t("addToCart")}
@@ -161,12 +164,13 @@ export function PurchasePanel(props: Props) {
               size="lg"
               variant="secondary"
               disabled={!canBuy}
-              onClick={() =>
+              onClick={() => {
+                track("buy_now");
                 router.push({
                   pathname: "/checkout",
                   query: { product: props.productId, qty: String(qty) },
-                })
-              }
+                });
+              }}
             >
               {t("buyNow")}
             </Button>
