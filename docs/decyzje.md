@@ -108,6 +108,8 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   `npm run start:standalone` uruchamia sklep na dowolnym serwerze Node.js. Plan Hobby do czasu włączenia sprzedaży.
 - 2026-12-07 – **Termin realizacji** domyślnie 7–14 dni (decyzja właściciela); zmiana w panelu: Ustawienia → Termin realizacji.
 - 2026-12-12 – **Termin realizacji** domyślnie 7–21 dni (decyzja właściciela, zastępuje 7–14); zmiana w panelu: Ustawienia → Termin realizacji. Wysyłka do wszystkich krajów NATO potwierdzona.
+- 2026-12-12 – **E-maile firmowe**: kontakt@tmfiber.pl – publiczny e-mail kontaktowy (*Ustawienia → Dane firmy → E-mail kontaktowy*);
+  reklamacje@tmfiber.pl – nowe pole *E-mail do reklamacji*, pokazywane na stronie „Reklamacje i zwroty” (puste = e-mail kontaktowy).
 - 2026-12-12 – **Ceny ukryte** (decyzja właściciela): nowy przełącznik `settings.prices_visible` (domyślnie wyłączony) w panelu
   *Ustawienia → Ceny na stronie*. Wyłączony: lista produktów, karta produktu i dane dla Google (JSON-LD) nie zawierają cen,
   klient widzi „Cena na zapytanie”, znika sortowanie po cenie i przełącznik netto/brutto. Ceny w bazie zostają bez zmian.

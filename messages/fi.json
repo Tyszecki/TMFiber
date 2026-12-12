@@ -686,6 +686,7 @@
       "withdrawalCta": "Peru sopimus",
       "addressTitle": "Palautusosoite",
       "complaintsTitle": "Reklamaatiot",
+      "complaintsEmail": "Osoite reklamaatioille:",
       "complaintsText": "Reklamaatioiden tekemisen ja käsittelyn säännöt kuvataan toimitusehdoissa."
     },
     "about": {

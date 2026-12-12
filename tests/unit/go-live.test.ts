@@ -10,6 +10,7 @@ const ready: PublicSettings = {
     address: { street: "Prosta 1", postal_code: "00-001", city: "Warszawa", country: "PL" },
     vat_id: "PL1234567890",
     email: "biuro@example.com",
+    complaints_email: null,
     phones: [],
   },
   shipping: {

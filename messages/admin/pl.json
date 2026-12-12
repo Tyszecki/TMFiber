@@ -433,6 +433,7 @@
       "country": "Kraj (kod, np. PL)",
       "vatId": "NIP / numer VAT",
       "email": "E-mail kontaktowy",
+      "complaintsEmail": "E-mail do reklamacji (strona „Reklamacje i zwroty”; puste = e-mail kontaktowy)",
       "phones": "Telefony (każdy w nowej linii)",
       "bankAccounts": "Konta bankowe do faktur proforma",
       "holder": "Odbiorca",
