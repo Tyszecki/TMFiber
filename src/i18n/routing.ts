@@ -120,6 +120,10 @@ export const routing = defineRouting({
       pl: "/kontakt", en: "/contact", uk: "/kontakty", de: "/kontakt", fr: "/contact",
       it: "/contatti", sv: "/kontakt", da: "/kontakt", nb: "/kontakt", fi: "/yhteystiedot",
     },
+    "/spool-guide": {
+      pl: "/dobor-szpuli", en: "/spool-guide", uk: "/pidbir-kotushky", de: "/spulenauswahl", fr: "/choix-bobine",
+      it: "/scelta-bobina", sv: "/val-av-spole", da: "/valg-af-spole", nb: "/valg-av-spole", fi: "/kelan-valinta",
+    },
     "/documents": {
       pl: "/dokumenty", en: "/documents", uk: "/dokumenty", de: "/dokumente", fr: "/documents",
       it: "/documenti", sv: "/dokument", da: "/dokumenter", nb: "/dokumenter", fi: "/asiakirjat",

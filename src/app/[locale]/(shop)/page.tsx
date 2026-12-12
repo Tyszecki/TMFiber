@@ -13,6 +13,7 @@ import { showPrices } from "@/lib/settings/schema";
 import { JsonLd, organizationLd } from "@/lib/seo/json-ld";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { WhyUs } from "@/components/home/why-us";
 
 function SectionHeading({ label, title, id }: { label: string; title: string; id: string }) {
   return (
@@ -139,9 +140,22 @@ export default async function HomePage() {
               );
             })}
           </ul>
+          <p className="mt-6">
+            <Link href="/spool-guide" className="inline-flex items-center gap-2 text-sand-400 underline underline-offset-4">
+              {t("lengths.guideLink")}
+              <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+            </Link>
+          </p>
         </Container>
       </section>
 
+
+      {/* Why TMFiber */}
+      <section aria-labelledby="why-title" className="border-y border-graphite-700 bg-graphite-950 py-20">
+        <Container>
+          <WhyUs />
+        </Container>
+      </section>
 
       {/* Business */}
       <section aria-labelledby="business-title" className="py-20">

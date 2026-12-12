@@ -58,6 +58,8 @@ export function buildSettingValue(key: SettingsKey, get: Get, getAll: (name: str
         email: get("email") || null,
         complaints_email: get("complaints_email") || null,
         phones: get("phones").split("\n").map((p) => p.trim()).filter(Boolean),
+        whatsapp: get("whatsapp") || null,
+        telegram: get("telegram") || null,
       });
     case "eu_responsible_person":
     case "return_address":

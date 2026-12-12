@@ -6,6 +6,7 @@ import type { AppPathname } from "@/i18n/routing";
 import { BRAND_NAME } from "@/lib/brand";
 import { getPublicSettings } from "@/lib/settings/public";
 import { Container } from "@/components/ui/container";
+import { MessengerLinks } from "@/components/contact/messenger-links";
 
 async function getCurrentYear() {
   "use cache";
@@ -14,6 +15,7 @@ async function getCurrentYear() {
 }
 
 const INFO_LINKS = [
+  { href: "/spool-guide", key: "spoolGuide" },
   { href: "/shipping-and-payment", key: "shipping" },
   { href: "/returns-and-complaints", key: "returns" },
   { href: "/faq", key: "faq" },
@@ -79,6 +81,7 @@ export async function Footer() {
               )}
             </div>
           </dl>
+          <MessengerLinks company={company} compact className="mt-3" />
         </section>
 
         <nav aria-labelledby="footer-info">

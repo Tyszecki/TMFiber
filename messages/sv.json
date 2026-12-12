@@ -68,7 +68,8 @@
     "documents": "Dokument att ladda ner",
     "terms": "Köpvillkor",
     "privacy": "Integritetspolicy",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "spoolGuide": "Val av spole"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Välj längd",
       "subtitle": "Längder från 1 till 90 km. Cirka 800 000 km fiber finns tillgänglig.",
       "popular": "Bäst tillgänglighet",
-      "tileAction": "Spolar {length} km"
+      "tileAction": "Spolar {length} km",
+      "guideLink": "Jämförelse av spolar och val av längd"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Spårningsnummer",
       "trackingLink": "Spåra paketet",
       "accountHint": "Orderdetaljerna finns på ditt kundkonto."
+    },
+    "contact": {
+      "subject": "Vi har tagit emot ditt meddelande",
+      "preview": "Bekräftelse på mottaget meddelande från kontaktformuläret",
+      "intro": "tack för ditt meddelande. Vi bekräftar att vi har tagit emot det.",
+      "next": "Vi svarar per e-post så snart som möjligt."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Utkast – dokumentet förbereds och innehållet är inte slutgiltigt.",
     "version": "Version {version}"
+  },
+  "WhyUs": {
+    "label": "Varför TMFiber",
+    "title": "Polsk produkt, polskt företag",
+    "intro": "TMFibers spolar och moduler monteras i Polen. Försäljningen sköts av ett polskt företag: polskt avtal, polsk faktura och tydliga villkor.",
+    "madeInPoland": {
+      "title": "Monterad i Polen",
+      "text": "Spolar och moduler monteras i Polen. En inhemsk produkt som ett bestämt företag ansvarar för."
+    },
+    "polishCompany": {
+      "title": "Polskt företag, polskt avtal",
+      "text": "Avtalet ingås med ett polskt företag, på de villkor som beskrivs i butikens köpvillkor."
+    },
+    "invoice": {
+      "title": "Polsk faktura med moms",
+      "text": "Faktura till varje beställning. För företag inom EU omvänd skattskyldighet efter kontroll av momsnumret."
+    },
+    "tested": {
+      "title": "Testad och certifierad",
+      "text": "En beprövad produkt med alla tekniska parametrar på webbplatsen och i PDF-databladet."
+    },
+    "clearTerms": {
+      "title": "Tydliga villkor",
+      "text": "Leveranstid angiven vid varje produkt, spårningsnummer för försändelsen och direktkontakt per telefon eller e-post."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Kontaktformulär",
+    "formIntro": "Frågor om produktval, leveranstider eller beställningar. Svaret skickas per e-post.",
+    "name": "För- och efternamn",
+    "company": "Företag (valfritt)",
+    "privacy": "Jag samtycker till behandling av mina uppgifter för att besvara meddelandet enligt <privacy>integritetspolicyn</privacy>.",
+    "submit": "Skicka meddelande",
+    "sentTitle": "Meddelandet har skickats",
+    "sentText": "Tack. En bekräftelse har skickats per e-post och vi svarar så snart som möjligt."
+  },
+  "Datasheet": {
+    "title": "Datablad",
+    "footer": "Skapat {date} utifrån butikens data. Aktuell version: {url}"
+  },
+  "SpoolGuide": {
+    "title": "Val av spole",
+    "metaDescription": "Jämförelse av TMFibers fiberoptiska spolar från 1 till 90 km: längd, vikt, mått och tillgänglighet. Val av spollängd för den planerade sträckan.",
+    "intro": "Alla spolar jämförda på ett ställe. Ange det planerade avståndet så visar tabellen den kortaste spolen som täcker det.",
+    "distanceLabel": "Planerat avstånd",
+    "hint": "Ange avståndet i kilometer, t.ex. 25.",
+    "result": "Kortaste spolen som täcker avståndet: <link>{name}</link>.",
+    "resultWeight": "Vikt: {weight}.",
+    "tooLong": "Ingen spole i katalogen är så lång. Skicka gärna en <link>offertförfrågan</link>.",
+    "tableCaption": "Jämförelse av fiberoptiska spolar",
+    "colLength": "Längd",
+    "colProduct": "Produkt",
+    "colWeight": "Vikt",
+    "colDimensions": "Mått",
+    "colAvailability": "Tillgänglighet",
+    "recommended": "föreslagen spole",
+    "notesTitle": "Att tänka på",
+    "note1": "Spollängden väljs efter hela den planerade sträckan, inte bara fågelvägen. Marginalen beror på användningen.",
+    "note2": "Alla parametrar för varje spole (fibertyp, dämpning, kontakter) finns på produktsidan och i PDF-databladet.",
+    "note3": "Räckvidden för modulerna sky och ground anges i deras specifikation. Kontakta oss om val av moduler för längre sträckor.",
+    "helpTitle": "Hjälp med valet",
+    "helpText": "Vid större mängder eller ovanliga användningar hjälper vi till att välja spole och moduler.",
+    "helpCtaQuote": "Offertförfrågan",
+    "helpCtaContact": "Kontakt"
   }
 }

@@ -5,6 +5,10 @@ import { InfoPage, InfoSection } from "@/components/layout/info-page";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getPublicSettings } from "@/lib/settings/public";
+import { MessengerLinks } from "@/components/contact/messenger-links";
+import { ContactForm } from "@/components/forms/contact-form";
+import { shippableCountries } from "@/lib/countries";
+import { turnstileSiteKey } from "@/lib/security/turnstile.server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages");
@@ -12,8 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const [t, tp, tf, tc, settings] = await Promise.all([
+  const [t, tContact, tp, tf, tc, settings] = await Promise.all([
     getTranslations("Info.contact"),
+    getTranslations("Contact"),
     getTranslations("Pages"),
     getTranslations("Footer"),
     getTranslations("Common"),
@@ -48,6 +53,11 @@ export default async function ContactPage() {
             </div>
           ))}
         </dl>
+        <MessengerLinks company={c} />
+      </InfoSection>
+      <InfoSection id="message" title={tContact("formTitle")}>
+        <p>{tContact("formIntro")}</p>
+        <ContactForm countries={shippableCountries(settings.allowedCountries)} turnstileSiteKey={turnstileSiteKey()} />
       </InfoSection>
       <InfoSection id="business" title={t("businessTitle")}>
         <p>{t("businessText")}</p>

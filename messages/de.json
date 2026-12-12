@@ -68,7 +68,8 @@
     "documents": "Downloads",
     "terms": "AGB",
     "privacy": "Datenschutzerklärung",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "spoolGuide": "Spulenauswahl"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Länge wählen",
       "subtitle": "Längen von 1 bis 90 km. Verfügbar sind rund 800.000 km Glasfaser.",
       "popular": "Beste Verfügbarkeit",
-      "tileAction": "Spulen {length} km"
+      "tileAction": "Spulen {length} km",
+      "guideLink": "Spulenvergleich und Längenauswahl"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Sendungsnummer",
       "trackingLink": "Sendungsverfolgung",
       "accountHint": "Die Bestelldetails finden Sie in Ihrem Kundenkonto."
+    },
+    "contact": {
+      "subject": "Wir haben Ihre Nachricht erhalten",
+      "preview": "Bestätigung des Eingangs Ihrer Nachricht aus dem Kontaktformular",
+      "intro": "vielen Dank für Ihre Nachricht. Wir bestätigen den Eingang.",
+      "next": "Wir antworten so schnell wie möglich per E-Mail."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Entwurf – das Dokument wird vorbereitet, der Inhalt ist nicht endgültig.",
     "version": "Version {version}"
+  },
+  "WhyUs": {
+    "label": "Warum TMFiber",
+    "title": "Polnisches Produkt, polnisches Unternehmen",
+    "intro": "TMFiber-Spulen und -Module werden in Polen montiert. Der Verkauf erfolgt durch ein polnisches Unternehmen: polnischer Vertrag, polnische Rechnung und klare Bedingungen.",
+    "madeInPoland": {
+      "title": "In Polen montiert",
+      "text": "Spulen und Module werden in Polen montiert. Ein heimisches Produkt, für das ein konkretes Unternehmen verantwortlich ist."
+    },
+    "polishCompany": {
+      "title": "Polnisches Unternehmen, polnischer Vertrag",
+      "text": "Der Vertrag wird mit einem polnischen Unternehmen zu den in den AGB des Shops beschriebenen Bedingungen geschlossen."
+    },
+    "invoice": {
+      "title": "Polnische Rechnung mit MwSt.",
+      "text": "Eine Rechnung zu jeder Bestellung. Für Unternehmen aus der EU Reverse-Charge nach Prüfung der USt-IdNr."
+    },
+    "tested": {
+      "title": "Geprüft und zertifiziert",
+      "text": "Ein bewährtes Produkt mit vollständigen technischen Daten auf der Website und im PDF-Datenblatt."
+    },
+    "clearTerms": {
+      "title": "Klare Bedingungen",
+      "text": "Lieferzeit bei jedem Produkt angegeben, Sendungsverfolgungsnummer und direkter Kontakt per Telefon oder E-Mail."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Kontaktformular",
+    "formIntro": "Fragen zur Produktauswahl, zu Lieferzeiten oder Bestellungen. Die Antwort wird per E-Mail gesendet.",
+    "name": "Vor- und Nachname",
+    "company": "Unternehmen (optional)",
+    "privacy": "Ich willige in die Verarbeitung meiner Daten zur Beantwortung der Nachricht gemäß der <privacy>Datenschutzerklärung</privacy> ein.",
+    "submit": "Nachricht senden",
+    "sentTitle": "Nachricht gesendet",
+    "sentText": "Vielen Dank. Eine Bestätigung wurde per E-Mail gesendet, die Antwort folgt so schnell wie möglich."
+  },
+  "Datasheet": {
+    "title": "Datenblatt",
+    "footer": "Erstellt am {date} aus den Shopdaten. Aktuelle Version: {url}"
+  },
+  "SpoolGuide": {
+    "title": "Spulenauswahl",
+    "metaDescription": "Vergleich der TMFiber-Glasfaserspulen von 1 bis 90 km: Länge, Masse, Abmessungen und Verfügbarkeit. Auswahl der Spulenlänge für die geplante Strecke.",
+    "intro": "Alle Spulen im Vergleich. Nach Eingabe der geplanten Entfernung zeigt die Tabelle die kürzeste Spule, die sie abdeckt.",
+    "distanceLabel": "Geplante Entfernung",
+    "hint": "Entfernung in Kilometern eingeben, z. B. 25.",
+    "result": "Kürzeste Spule für diese Entfernung: <link>{name}</link>.",
+    "resultWeight": "Masse: {weight}.",
+    "tooLong": "Keine Spule im Katalog ist so lang. Bitte senden Sie eine <link>Angebotsanfrage</link>.",
+    "tableCaption": "Vergleich der Glasfaserspulen",
+    "colLength": "Länge",
+    "colProduct": "Produkt",
+    "colWeight": "Masse",
+    "colDimensions": "Abmessungen",
+    "colAvailability": "Verfügbarkeit",
+    "recommended": "vorgeschlagene Spule",
+    "notesTitle": "Worauf zu achten ist",
+    "note1": "Die Spulenlänge richtet sich nach der gesamten geplanten Strecke, nicht nur nach der Luftlinie. Die Reserve hängt von der Anwendung ab.",
+    "note2": "Die vollständigen Daten jeder Spule (Fasertyp, Dämpfung, Steckverbinder) stehen auf der Produktseite und im PDF-Datenblatt.",
+    "note3": "Die Reichweite der Module sky und ground ist in ihrer Spezifikation angegeben. Zur Modulauswahl für längere Strecken bitten wir um Kontakt.",
+    "helpTitle": "Hilfe bei der Auswahl",
+    "helpText": "Bei größeren Mengen oder besonderen Anwendungen helfen wir bei der Auswahl von Spule und Modulen.",
+    "helpCtaQuote": "Angebotsanfrage",
+    "helpCtaContact": "Kontakt"
   }
 }

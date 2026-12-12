@@ -68,7 +68,8 @@
     "documents": "Documents à télécharger",
     "terms": "Conditions générales de vente",
     "privacy": "Politique de confidentialité",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "spoolGuide": "Choix de la bobine"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Choisir la longueur",
       "subtitle": "Longueurs de 1 à 90 km. Environ 800 000 km de fibre sont disponibles.",
       "popular": "Meilleure disponibilité",
-      "tileAction": "Bobines {length} km"
+      "tileAction": "Bobines {length} km",
+      "guideLink": "Comparatif des bobines et choix de la longueur"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Numéro de suivi",
       "trackingLink": "Suivre le colis",
       "accountHint": "Les détails de la commande sont disponibles dans votre compte client."
+    },
+    "contact": {
+      "subject": "Nous avons bien reçu votre message",
+      "preview": "Confirmation de réception de votre message",
+      "intro": "merci pour votre message. Nous en confirmons la réception.",
+      "next": "Nous vous répondrons par e-mail dans les meilleurs délais."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Version provisoire – document en préparation, le contenu n’est pas définitif.",
     "version": "Version {version}"
+  },
+  "WhyUs": {
+    "label": "Pourquoi TMFiber",
+    "title": "Un produit polonais, une entreprise polonaise",
+    "intro": "Les bobines et modules TMFiber sont assemblés en Pologne. La vente est assurée par une entreprise polonaise : contrat polonais, facture polonaise et conditions claires.",
+    "madeInPoland": {
+      "title": "Assemblé en Pologne",
+      "text": "Les bobines et modules sont assemblés en Pologne. Un produit national dont une entreprise précise est responsable."
+    },
+    "polishCompany": {
+      "title": "Entreprise polonaise, contrat polonais",
+      "text": "Le contrat est conclu avec une entreprise polonaise, aux conditions décrites dans les conditions générales de la boutique."
+    },
+    "invoice": {
+      "title": "Facture polonaise avec TVA",
+      "text": "Une facture pour chaque commande. Pour les entreprises de l’UE, autoliquidation après vérification du numéro de TVA."
+    },
+    "tested": {
+      "title": "Testé et certifié",
+      "text": "Un produit éprouvé, avec l’ensemble des paramètres techniques sur le site et dans la fiche technique PDF."
+    },
+    "clearTerms": {
+      "title": "Conditions claires",
+      "text": "Délai indiqué pour chaque produit, numéro de suivi de l’envoi et contact direct par téléphone ou e-mail."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Formulaire de contact",
+    "formIntro": "Questions sur le choix d’un produit, les délais ou une commande. La réponse sera envoyée par e-mail.",
+    "name": "Nom et prénom",
+    "company": "Entreprise (facultatif)",
+    "privacy": "J’accepte le traitement de mes données pour répondre au message conformément à la <privacy>politique de confidentialité</privacy>.",
+    "submit": "Envoyer le message",
+    "sentTitle": "Message envoyé",
+    "sentText": "Merci. Une confirmation a été envoyée par e-mail et la réponse suivra dans les meilleurs délais."
+  },
+  "Datasheet": {
+    "title": "Fiche technique",
+    "footer": "Générée le {date} à partir des données de la boutique. Version actuelle : {url}"
+  },
+  "SpoolGuide": {
+    "title": "Choix de la bobine",
+    "metaDescription": "Comparatif des bobines de fibre optique TMFiber de 1 à 90 km : longueur, masse, dimensions et disponibilité. Choix de la longueur selon le trajet prévu.",
+    "intro": "Toutes les bobines comparées au même endroit. Saisissez la distance prévue : le tableau indique la bobine la plus courte qui la couvre.",
+    "distanceLabel": "Distance prévue",
+    "hint": "Saisissez la distance en kilomètres, par ex. 25.",
+    "result": "Bobine la plus courte couvrant cette distance : <link>{name}</link>.",
+    "resultWeight": "Masse : {weight}.",
+    "tooLong": "Aucune bobine du catalogue n’est aussi longue. Merci d’envoyer une <link>demande de devis</link>.",
+    "tableCaption": "Comparatif des bobines de fibre optique",
+    "colLength": "Longueur",
+    "colProduct": "Produit",
+    "colWeight": "Masse",
+    "colDimensions": "Dimensions",
+    "colAvailability": "Disponibilité",
+    "recommended": "bobine proposée",
+    "notesTitle": "Points à prendre en compte",
+    "note1": "La longueur de la bobine se choisit pour l’ensemble du trajet prévu, pas seulement pour la distance à vol d’oiseau. La réserve dépend de l’application.",
+    "note2": "Les paramètres complets de chaque bobine (type de fibre, atténuation, connecteurs) figurent sur la page produit et dans la fiche technique PDF.",
+    "note3": "La portée des modules sky et ground est indiquée dans leur spécification. Pour le choix des modules sur des trajets plus longs, merci de nous contacter.",
+    "helpTitle": "Aide au choix",
+    "helpText": "Pour des quantités importantes ou une application particulière, nous aidons à choisir la bobine et les modules.",
+    "helpCtaQuote": "Demande de devis",
+    "helpCtaContact": "Contact"
   }
 }

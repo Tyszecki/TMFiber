@@ -68,7 +68,8 @@
     "documents": "Dokumenty do pobrania",
     "terms": "Regulamin",
     "privacy": "Polityka prywatności",
-    "cookies": "Pliki cookies"
+    "cookies": "Pliki cookies",
+    "spoolGuide": "Dobór szpuli"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "title": "Wybierz długość",
       "subtitle": "Długości od 1 do 90 km. Dostępne jest ok. 800 000 km światłowodu.",
       "popular": "Największa dostępność",
-      "tileAction": "Szpule {length} km"
+      "tileAction": "Szpule {length} km",
+      "guideLink": "Porównanie szpul i dobór długości"
     },
     "business": {
       "label": "B2B",
@@ -335,6 +337,12 @@
       "trackingNumber": "Numer przesyłki",
       "trackingLink": "Śledzenie przesyłki",
       "accountHint": "Szczegóły zamówienia są dostępne na koncie klienta."
+    },
+    "contact": {
+      "subject": "Otrzymaliśmy wiadomość",
+      "preview": "Potwierdzenie otrzymania wiadomości z formularza kontaktowego",
+      "intro": "dziękujemy za wiadomość. Potwierdzamy jej otrzymanie.",
+      "next": "Odpowiedź prześlemy e-mailem najszybciej, jak to możliwe."
     }
   },
   "Proforma": {
@@ -712,5 +720,71 @@
   "Legal": {
     "draftBanner": "Wersja robocza – dokument w przygotowaniu, treść nie jest ostateczna.",
     "version": "Wersja {version}"
+  },
+  "WhyUs": {
+    "label": "Dlaczego TMFiber",
+    "title": "Polski produkt, polska firma",
+    "intro": "Szpule i moduły TMFiber są składane w Polsce. Sprzedaż prowadzi polska firma: polska umowa, polska faktura i jasne zasady.",
+    "madeInPoland": {
+      "title": "Złożone w Polsce",
+      "text": "Szpule i moduły są składane w Polsce. To krajowy produkt, za który odpowiada konkretna firma."
+    },
+    "polishCompany": {
+      "title": "Polska firma, polska umowa",
+      "text": "Umowa jest zawierana z polską firmą, na warunkach opisanych w regulaminie sklepu."
+    },
+    "invoice": {
+      "title": "Polska faktura VAT",
+      "text": "Faktura VAT do każdego zamówienia. Dla firm z UE odwrotne obciążenie po weryfikacji numeru VAT."
+    },
+    "tested": {
+      "title": "Sprawdzony i certyfikowany",
+      "text": "Sprawdzony produkt z kompletem parametrów technicznych na stronie i w karcie katalogowej PDF."
+    },
+    "clearTerms": {
+      "title": "Jasne zasady",
+      "text": "Termin realizacji podany przy produkcie, numer śledzenia przesyłki i bezpośredni kontakt telefoniczny lub e-mailowy."
+    }
+  },
+  "Contact": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "formTitle": "Formularz kontaktowy",
+    "formIntro": "Pytanie o dobór produktu, termin lub zamówienie. Odpowiedź zostanie wysłana e-mailem.",
+    "name": "Imię i nazwisko",
+    "company": "Firma (opcjonalnie)",
+    "privacy": "Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na wiadomość zgodnie z <privacy>polityką prywatności</privacy>.",
+    "submit": "Wyślij wiadomość",
+    "sentTitle": "Wiadomość została wysłana",
+    "sentText": "Dziękujemy. Potwierdzenie wysłaliśmy e-mailem, a odpowiedź prześlemy najszybciej, jak to możliwe."
+  },
+  "Datasheet": {
+    "title": "Karta katalogowa",
+    "footer": "Wygenerowano {date} na podstawie danych sklepu. Aktualna wersja: {url}"
+  },
+  "SpoolGuide": {
+    "title": "Dobór szpuli",
+    "metaDescription": "Porównanie szpul światłowodowych TMFiber od 1 do 90 km: długość, masa, wymiary i dostępność. Dobór długości szpuli do planowanej trasy.",
+    "intro": "Porównanie wszystkich szpul w jednym miejscu. Po wpisaniu planowanej odległości tabela wskaże najkrótszą szpulę, która ją pokrywa.",
+    "distanceLabel": "Planowana odległość",
+    "hint": "Wpisz odległość w kilometrach, np. 25.",
+    "result": "Najkrótsza szpula pokrywająca tę odległość: <link>{name}</link>.",
+    "resultWeight": "Masa: {weight}.",
+    "tooLong": "Żadna szpula z katalogu nie jest tak długa. Prosimy o <link>zapytanie ofertowe</link>.",
+    "tableCaption": "Porównanie szpul światłowodowych",
+    "colLength": "Długość",
+    "colProduct": "Produkt",
+    "colWeight": "Masa",
+    "colDimensions": "Wymiary",
+    "colAvailability": "Dostępność",
+    "recommended": "proponowana szpula",
+    "notesTitle": "Na co zwrócić uwagę",
+    "note1": "Długość szpuli dobiera się do całej planowanej trasy, a nie tylko do odległości w linii prostej. Zapas zależy od zastosowania.",
+    "note2": "Pełne parametry każdej szpuli (typ światłowodu, tłumienność, złącza) są podane na stronie produktu i w karcie katalogowej PDF.",
+    "note3": "Zasięg modułów sky i ground jest podany w ich specyfikacji. W sprawie doboru modułów do dłuższych tras prosimy o kontakt.",
+    "helpTitle": "Pomoc w doborze",
+    "helpText": "Przy większych ilościach lub nietypowym zastosowaniu pomożemy dobrać szpulę i moduły.",
+    "helpCtaQuote": "Zapytanie ofertowe",
+    "helpCtaContact": "Kontakt"
   }
 }

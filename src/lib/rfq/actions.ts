@@ -11,24 +11,31 @@ import { allowAttempt } from "@/lib/security/rate-limit.server";
 import { verifyTurnstile } from "@/lib/security/turnstile.server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-const rfqSchema = z.object({
-  locale: z.enum(locales),
-  companyName: z.string().trim().min(1).max(160),
-  contactName: z.string().trim().min(1).max(120),
-  email: z.string().trim().toLowerCase().pipe(z.email()),
-  phone: z.string().trim().max(32).optional().default(""),
-  country: countryCodeSchema,
-  vatId: z.string().trim().max(32).optional().default(""),
-  items: z
-    .array(z.object({ sku: z.string().trim().max(32), qty: z.number().int().min(1).max(1_000_000) }))
-    .max(20)
-    .default([]),
-  endUser: z.string().trim().max(300).optional().default(""),
-  intendedUse: z.string().trim().max(1000).optional().default(""),
-  message: z.string().trim().max(5000).optional().default(""),
-  privacy: z.literal(true),
-  turnstileToken: z.string().optional(),
-});
+const rfqSchema = z
+  .object({
+    /** "contact" = short form on the contact page (no company or products); stored with the enquiries. */
+    kind: z.enum(["rfq", "contact"]).default("rfq"),
+    locale: z.enum(locales),
+    companyName: z.string().trim().max(160).optional().default(""),
+    contactName: z.string().trim().min(1).max(120),
+    email: z.string().trim().toLowerCase().pipe(z.email()),
+    phone: z.string().trim().max(32).optional().default(""),
+    country: countryCodeSchema,
+    vatId: z.string().trim().max(32).optional().default(""),
+    items: z
+      .array(z.object({ sku: z.string().trim().max(32), qty: z.number().int().min(1).max(1_000_000) }))
+      .max(20)
+      .default([]),
+    endUser: z.string().trim().max(300).optional().default(""),
+    intendedUse: z.string().trim().max(1000).optional().default(""),
+    message: z.string().trim().max(5000).optional().default(""),
+    privacy: z.literal(true),
+    turnstileToken: z.string().optional(),
+  })
+  .superRefine((d, ctx) => {
+    if (d.kind === "rfq" && !d.companyName) ctx.addIssue({ code: "custom", path: ["companyName"], message: "required" });
+    if (d.kind === "contact" && !d.message) ctx.addIssue({ code: "custom", path: ["message"], message: "required" });
+  });
 
 export type RfqResult = { status: "sent" } | { status: "error"; reason: "invalid" | "captcha" | "rate_limited" | "server"; fields?: string[] };
 
@@ -42,11 +49,13 @@ export async function submitRfqAction(input: z.input<typeof rfqSchema>): Promise
   if (!(await allowAttempt("rfq", 5, 60 * 60))) return { status: "error", reason: "rate_limited" };
 
   const d = parsed.data;
+  const contact = d.kind === "contact";
+  const ta = await adminEmailTranslator();
   const supabase = createAdminClient();
   const { data: row, error } = await supabase
     .from("rfq_requests")
     .insert({
-      company_name: d.companyName,
+      company_name: d.companyName || d.contactName,
       contact_name: d.contactName,
       email: d.email,
       phone: d.phone || null,
@@ -57,6 +66,8 @@ export async function submitRfqAction(input: z.input<typeof rfqSchema>): Promise
       intended_use: d.intendedUse || null,
       message: d.message || null,
       locale: d.locale,
+      // Marks contact-page messages in the admin enquiry list.
+      admin_notes: contact ? ta("contact.note") : null,
     })
     .select("id")
     .single();
@@ -68,25 +79,25 @@ export async function submitRfqAction(input: z.input<typeof rfqSchema>): Promise
   const mail = await composeSimpleEmail({
     locale: d.locale as AppLocale,
     company: settings.company,
-    subject: t("rfq.subject"),
-    preview: t("rfq.preview"),
-    paragraphs: [t("rfq.intro"), t("rfq.next")],
+    subject: t(contact ? "contact.subject" : "rfq.subject"),
+    preview: t(contact ? "contact.preview" : "rfq.preview"),
+    paragraphs: contact ? [t("contact.intro"), t("contact.next")] : [t("rfq.intro"), t("rfq.next")],
     rows: itemsText ? [[t("rfq.items"), itemsText]] : [],
   });
   await sendEmail({ to: d.email, ...mail, idempotencyKey: `rfq/${row.id}` });
 
   const to = adminRecipients(privateSettings.notificationEmails.rfq);
   if (to.length) {
-    const ta = await adminEmailTranslator();
+    const subject = contact ? ta("contact.subject", { name: d.contactName }) : ta("rfq.subject", { company: d.companyName });
     const adminMail = await composeSimpleEmail({
       locale: "pl",
       company: settings.company,
       greeting: false,
-      subject: ta("rfq.subject", { company: d.companyName }),
-      preview: ta("rfq.subject", { company: d.companyName }),
-      paragraphs: [ta("rfq.intro"), d.message].filter(Boolean),
+      subject,
+      preview: subject,
+      paragraphs: [ta(contact ? "contact.intro" : "rfq.intro"), d.message].filter(Boolean),
       rows: [
-        [ta("customer"), `${d.companyName}, ${d.contactName}, ${d.email} ${d.phone}`.trim()],
+        [ta("customer"), `${[d.companyName, d.contactName].filter(Boolean).join(", ")}, ${d.email} ${d.phone}`.trim()],
         [ta("country"), d.country],
         ...(itemsText ? ([[ta("rfq.items"), itemsText]] as [string, string][]) : []),
         ...(d.endUser ? ([[ta("rfq.endUser"), d.endUser]] as [string, string][]) : []),

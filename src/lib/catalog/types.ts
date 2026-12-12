@@ -31,6 +31,8 @@ export type CatalogProduct = {
   type: ProductType;
   lengthKm: number | null;
   weightKg: number | null;
+  /** Outer dimensions in millimetres (height, diameter, ...), if known. */
+  dimensionsMm: Record<string, number> | null;
   stockQty: number;
   allowPreorder: boolean;
   leadTimeOverride: LeadTimeDays | null;
@@ -55,7 +57,6 @@ export type ProductDetail = CatalogProduct & {
   seoDescription: string | null;
   specs: SpecItem[];
   gpsr: GpsrInfo;
-  dimensionsMm: Record<string, number> | null;
   hsCode: string | null;
   images: ProductImage[];
   documents: ProductDocument[];

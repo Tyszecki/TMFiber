@@ -31,5 +31,6 @@ describe("robots", () => {
   it("blocks admin, account, cart and checkout in every language", () => {
     const rules = buildRobots(true).rules as { disallow: string[] }[];
     expect(rules[0].disallow).toEqual(expect.arrayContaining(["/api/", "/*/admin", "/pl/konto", "/pl/koszyk", "/pl/zamowienie", "/en/account"]));
+    expect((rules[0] as unknown as { allow: string[] }).allow).toEqual(["/", "/api/datasheet/"]);
   });
 });
