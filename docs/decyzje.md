@@ -198,3 +198,18 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     Zapas 20 % w przykładzie jest wyraźnie opisany jako liczba przykładowa, nie zalecenie.
   - Dane strukturalne: Article + BreadcrumbList; hreflang łączy tłumaczenia tego samego artykułu; artykuły są w mapie strony.
   - Tytuł i opis strony w Google (Metadata) zawierają teraz frazę „Światłowód do drona FPV” we wszystkich językach.
+- 2026-12-12 – **Produkty w panelu: ceny dla krajów, szybka zmiana stanu** (wątek „Dodać zarządzanie produktami w panelu”):
+  - Cena podstawowa („Wszystkie kraje”) w PLN i EUR, jak dotąd. Dodatkowo opcjonalna cena dla wybranego kraju dostawy
+    (`product_prices.country`). Jeśli produkt ma cenę dla kraju, w koszyku i zamówieniu z dostawą do tego kraju
+    obowiązuje wyłącznie ona (wszystkie progi ilościowe tego kraju), w przeciwnym razie cena podstawowa.
+  - Waluta nadal wynika z kraju (Polska – PLN, reszta – EUR), więc cena kraju jest zawsze w tej walucie. Nowe waluty
+    (np. USD, UAH) wymagałyby zmian w Stripe, fakturach i stawkach wysyłki – na razie nie.
+  - Strona produktu i listy pokazują cenę podstawową (kraj klienta nie jest jeszcze znany); najniższa cena z 30 dni
+    (Omnibus) liczona tylko z ceny podstawowej. Przełącznik „Ceny na stronie” działa bez zmian.
+  - Nowy produkt: SKU, typ i nazwa po polsku (adres strony tworzony automatycznie), zapis jako szkic.
+  - Lista produktów: stan magazynu i „przedsprzedaż” do zmiany bezpośrednio w tabeli, kolumna „Na stronie” pokazuje,
+    co widzi klient (Na stanie / Przedsprzedaż / Chwilowo niedostępny).
+  - Ceny sugerowane dla krajów (tylko podpowiedź w panelu, `src/lib/pricing/price-levels.ts`): cena podstawowa ×
+    √(poziom cen kraju / poziom cen Polski), w granicach −15% … +30%. Poziomy cen: Eurostat 2024 (część wartości przybliżona;
+    UA, US, CA – szacunki). Nic nie zmienia się automatycznie – właściciel sam wpisuje cenę.
+  - Kod czyta `product_prices(*)`, więc strona działa także przed wgraniem migracji; zapis cen w panelu wymaga migracji.

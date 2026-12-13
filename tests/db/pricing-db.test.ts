@@ -117,3 +117,55 @@ describe("consume_order_stock", () => {
     });
   });
 });
+
+describe("country prices", () => {
+  let other: string;
+  beforeAll(async () => {
+    const { rows } = await db.query<{ id: string }>(
+      "update public.products set status = 'active' where sku = 'SP-10K' returning id",
+    );
+    other = rows[0].id;
+    await db.query(
+      "insert into public.product_prices (product_id, currency, country, min_qty, unit_net) values ($1, 'EUR', null, 1, 2500), ($1, 'EUR', 'UA', 1, 2000)",
+      [other],
+    );
+  });
+
+  it("allows one base and one country price per tier, and upserts on the null country", async () => {
+    await expect(
+      db.query("insert into public.product_prices (product_id, currency, country, min_qty, unit_net) values ($1, 'EUR', null, 1, 1)", [other]),
+    ).rejects.toThrow();
+    await db.query(
+      `insert into public.product_prices (product_id, currency, country, min_qty, unit_net) values ($1, 'EUR', null, 1, 2400)
+       on conflict (product_id, currency, country, min_qty) do update set unit_net = excluded.unit_net`,
+      [other],
+    );
+    const { rows } = await db.query<{ country: string | null; unit_net: number }>(
+      "select country, unit_net from public.product_prices where product_id = $1 order by country nulls first",
+      [other],
+    );
+    expect(rows).toEqual([
+      { country: null, unit_net: 2400 },
+      { country: "UA", unit_net: 2000 },
+    ]);
+  });
+
+  it("logs the country in price history and ignores country prices for the Omnibus price", async () => {
+    const { rows } = await db.query<{ country: string | null }>(
+      "select country from public.price_history where product_id = $1 order by id",
+      [other],
+    );
+    expect(rows.map((r) => r.country)).toEqual([null, "UA", null]);
+    const lowest = await as(db, { role: "anon" }, async () => {
+      const { rows: r } = await db.query<{ v: number | null }>("select public.lowest_price_30d($1, 'EUR') as v", [other]);
+      return r[0].v;
+    });
+    expect(lowest).toBe(2500);
+  });
+
+  it("rejects malformed country codes", async () => {
+    await expect(
+      db.query("insert into public.product_prices (product_id, currency, country, min_qty, unit_net) values ($1, 'EUR', 'ua', 5, 1)", [other]),
+    ).rejects.toThrow();
+  });
+});

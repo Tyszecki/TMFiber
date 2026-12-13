@@ -7,6 +7,8 @@ import { locales } from "@/i18n/routing";
 import { assertAdmin, audit } from "@/lib/admin/guard.server";
 import { CATALOG_CACHE_TAG } from "@/lib/catalog/queries";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { slugify } from "@/lib/admin/slug";
+import { validatePriceRows } from "@/lib/pricing/country-prices";
 import { Constants } from "@/lib/supabase/database.types";
 import type { ActionState } from "./orders";
 
@@ -23,16 +25,32 @@ function changed(productId: string): ActionState {
   return { status: "ok" };
 }
 
-export async function createProductAction(form: FormData) {
+/** New product (draft): SKU, type and the Polish name; the Polish slug is generated from the name. */
+export async function createProductAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await assertAdmin();
   const parsed = z
-    .object({ sku: z.string().regex(/^[A-Z0-9][A-Z0-9-]{1,31}$/), type: z.enum(Constants.public.Enums.product_type) })
-    .safeParse({ sku: s(form, "sku").toUpperCase(), type: s(form, "type") });
-  if (!parsed.success) return;
-  const { data } = await createAdminClient().from("products").insert({ ...parsed.data, status: "draft" }).select("id").single();
-  if (!data) return;
-  await audit(admin.id, "product_created", "product", data.id, parsed.data);
+    .object({
+      sku: z.string().regex(/^[A-Z0-9][A-Z0-9-]{1,31}$/),
+      type: z.enum(Constants.public.Enums.product_type),
+      name: z.string().min(1).max(200),
+    })
+    .safeParse({ sku: s(form, "sku").toUpperCase(), type: s(form, "type"), name: s(form, "name") });
+  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.path[0] === "sku" ? "sku_invalid" : "invalid" };
+  const { sku, type, name } = parsed.data;
+  const slug = slugify(name);
+  if (!slug) return { status: "error", message: "invalid" };
+  const supabase = createAdminClient();
+  const { data, error } = await supabase.from("products").insert({ sku, type, status: "draft", allow_preorder: true }).select("id").single();
+  if (error || !data) return { status: "error", message: error?.code === "23505" ? "sku_taken" : (error?.message ?? "invalid") };
+  const { error: trError } = await supabase.from("product_translations").insert({ product_id: data.id, locale: "pl", name, slug });
+  if (trError) {
+    await supabase.from("products").delete().eq("id", data.id);
+    return { status: "error", message: trError.code === "23505" ? "slug_taken" : trError.message };
+  }
+  await audit(admin.id, "product_created", "product", data.id, { sku, type });
+  updateTag(CATALOG_CACHE_TAG);
   redirect({ href: { pathname: "/admin/products/[id]", params: { id: data.id } }, locale: "pl" });
+  return { status: "ok" };
 }
 
 const basicSchema = z
@@ -135,48 +153,77 @@ export async function saveTranslationAction(_prev: ActionState, form: FormData):
   return changed(d.product_id);
 }
 
-/** Price tiers: upsert by (currency, min_qty) so unchanged prices keep their history; removed tiers are deleted. */
+/**
+ * Price tiers: upsert by (currency, country, min_qty) so unchanged prices keep their history; removed tiers are deleted.
+ * country "" = base price for the currency, otherwise a price for one delivery country.
+ */
 export async function savePricesAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await assertAdmin();
   const productId = z.uuid().safeParse(s(form, "product_id"));
   if (!productId.success) return { status: "error", message: "invalid" };
+  let raw: Record<string, unknown>[];
+  try {
+    raw = form.getAll("row").map((r) => JSON.parse(String(r)));
+  } catch {
+    return { status: "error", message: "invalid_prices" };
+  }
   const rows = z
     .array(
       z.object({
         currency: z.enum(["PLN", "EUR"]),
+        country: z.string().regex(/^[A-Z]{2}$/).nullable(),
         min_qty: z.number().int().min(1),
         unit_net: z.number().int().min(0),
         compare_at_net: z.number().int().min(0).nullable(),
       }),
     )
     .safeParse(
-      form
-        .getAll("row")
-        .map((r) => JSON.parse(String(r)))
+      raw
         .filter((r) => r.unit_net !== "")
         .map((r) => ({
           currency: r.currency,
+          country: typeof r.country === "string" && r.country ? r.country.toUpperCase() : null,
           min_qty: Number(r.min_qty),
           unit_net: toMinor(String(r.unit_net)),
           compare_at_net: r.compare_at_net === "" || r.compare_at_net == null ? null : toMinor(String(r.compare_at_net)),
         })),
     );
   if (!rows.success) return { status: "error", message: "invalid_prices" };
-  const keys = new Set(rows.data.map((r) => `${r.currency}:${r.min_qty}`));
-  if (keys.size !== rows.data.length) return { status: "error", message: "duplicate_tier" };
+  const problem = validatePriceRows(rows.data);
+  if (problem) return { status: "error", message: problem };
+  const keyOf = (r: { currency: string; country: string | null; min_qty: number }) => `${r.currency}:${r.country ?? ""}:${r.min_qty}`;
+  const keys = new Set(rows.data.map(keyOf));
 
   const supabase = createAdminClient();
-  const { data: existing } = await supabase.from("product_prices").select("id, currency, min_qty").eq("product_id", productId.data);
-  const toDelete = (existing ?? []).filter((e) => !keys.has(`${e.currency}:${e.min_qty}`)).map((e) => e.id);
+  const { data: existing } = await supabase.from("product_prices").select("id, currency, country, min_qty").eq("product_id", productId.data);
+  const toDelete = (existing ?? []).filter((e) => !keys.has(keyOf(e))).map((e) => e.id);
   if (toDelete.length) await supabase.from("product_prices").delete().in("id", toDelete);
   if (rows.data.length) {
     const { error } = await supabase
       .from("product_prices")
-      .upsert(rows.data.map((r) => ({ ...r, product_id: productId.data })), { onConflict: "product_id,currency,min_qty" });
+      .upsert(rows.data.map((r) => ({ ...r, product_id: productId.data })), { onConflict: "product_id,currency,country,min_qty" });
     if (error) return { status: "error", message: error.message };
   }
-  await audit(admin.id, "product_prices_saved", "product", productId.data, { tiers: rows.data.length });
+  await audit(admin.id, "product_prices_saved", "product", productId.data, {
+    tiers: rows.data.length,
+    countries: [...new Set(rows.data.map((r) => r.country).filter(Boolean))],
+  });
   return changed(productId.data);
+}
+
+/** Quick stock change from the product list: units in stock and whether orders beyond stock are accepted. */
+export async function saveStockAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await assertAdmin();
+  const parsed = z
+    .object({ id: z.uuid(), stock_qty: z.number().int().min(0).max(1_000_000), allow_preorder: z.boolean() })
+    .safeParse({ id: s(form, "id"), stock_qty: Number(s(form, "stock_qty") || "NaN"), allow_preorder: form.get("allow_preorder") === "on" });
+  if (!parsed.success) return { status: "error", message: "invalid_stock" };
+  const { id, ...values } = parsed.data;
+  const { error } = await createAdminClient().from("products").update(values).eq("id", id);
+  if (error) return { status: "error", message: error.message };
+  await audit(admin.id, "product_stock_saved", "product", id, values);
+  revalidatePath("/[locale]/admin/products", "page");
+  return changed(id);
 }
 
 /** Specs: list of {label: {pl, en, ...}, value}. GPSR: manufacturer, EU responsible person, model id, warnings per locale. */

@@ -62,7 +62,7 @@ async function setPrices(productId, sku, grossPln) {
         { product_id: productId, currency: "PLN", min_qty: 1, unit_net: net, compare_at_net: null },
         { product_id: productId, currency: "EUR", min_qty: 1, unit_net: eur, compare_at_net: null },
       ],
-      { onConflict: "product_id,currency,min_qty" },
+      { onConflict: "product_id,currency,country,min_qty" },
     ),
     `${sku}: prices`,
   );
