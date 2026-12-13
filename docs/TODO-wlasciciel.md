@@ -48,7 +48,7 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Supabase → Authentication → URL Configuration: dodać adresy przekierowań (instrukcja w README, sekcja „Logowanie klientów”)
 
 ## Dokumenty prawne
-- [ ] Regulamin, polityka prywatności, polityka cookies – treść od prawnika. Szkielety z nagłówkami są w `content/legal/{język}/` (10 języków). Po wpisaniu treści zmienić `status: draft` na `status: final` i ustawić numer wersji
+- [ ] Regulamin, polityka prywatności, polityka cookies – **projekty po polsku gotowe (13.12.2026)** w `content/legal/pl/` i jako pliki Word w folderze projektu (`dokumenty-prawne/`). Do sprawdzenia i podpisu przez prawnika; uzupełnić miejsca `[DO UZUPEŁNIENIA]`, odpowiedzieć na pytania z `Uwagi-dla-prawnika-i-pytania.docx`. Tłumaczenia na 9 języków – dopiero po zatwierdzeniu polskiej wersji. Szkielety z nagłówkami są w `content/legal/{język}/` (10 języków). Po wpisaniu treści zmienić `status: draft` na `status: final` i ustawić numer wersji
 - [ ] Zasady reklamacji (strona „Reklamacje i zwroty”) i adres zwrotów (ustawienie `return_address`)
 - [ ] Tekst „O nas”
 

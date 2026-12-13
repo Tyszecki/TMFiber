@@ -213,3 +213,8 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     √(poziom cen kraju / poziom cen Polski), w granicach −15% … +30%. Poziomy cen: Eurostat 2024 (część wartości przybliżona;
     UA, US, CA – szacunki). Nic nie zmienia się automatycznie – właściciel sam wpisuje cenę.
   - Kod czyta `product_prices(*)`, więc strona działa także przed wgraniem migracji; zapis cen w panelu wymaga migracji.
+- 2026-12-13 – **Projekty dokumentów prawnych** (regulamin, polityka prywatności, polityka cookies) po polsku w `content/legal/pl/`,
+  oparte na tym, jak sklep faktycznie działa (przedsprzedaż, Stripe, przelew dla firm, funkcja odstąpienia, statystyki bez cookies,
+  oświadczenia sankcyjne). Status nadal `draft` – do zatwierdzenia przez prawnika. Pozostałe języki mają szkielety do czasu
+  zatwierdzenia polskiej wersji. Proponowany model: zamówienie = oferta, umowa zawarta z e-mailem o przyjęciu do realizacji
+  (po płatności i weryfikacji) – wymaga decyzji prawnika i potem zmiany treści e-maili.
