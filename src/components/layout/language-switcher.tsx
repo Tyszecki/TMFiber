@@ -20,9 +20,9 @@ export function LanguageSwitcher() {
   const alternateSlugs = useAlternateSlugs();
 
   function switchTo(next: AppLocale) {
-    // Product URLs have a different slug in every language.
+    // Product and guide URLs have a different slug in every language.
     const targetParams =
-      pathname === "/product/[slug]" && alternateSlugs?.[next] ? { ...params, slug: alternateSlugs[next] } : params;
+      (pathname === "/product/[slug]" || pathname === "/guides/[slug]") && alternateSlugs?.[next] ? { ...params, slug: alternateSlugs[next] } : params;
     startTransition(() => {
       router.replace(
         // @ts-expect-error -- params always match the current pathname

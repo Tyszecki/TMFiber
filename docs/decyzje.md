@@ -188,3 +188,13 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   - Tekst chłodniejszy (`#E9ECEF`, pomocniczy `#9AA1A9`) zamiast ciepłego beżu.
   - Oliwkowe akcenty zastąpione niebieskim kolorem światła („signal”), złoty akcent jak w logo został.
   - E-maile i dokumenty PDF zostają jasne (bez zmian).
+- **13.12.2026 – poradniki (SEO) i tytuł strony pod frazy „światłowód do drona / FPV”.**
+  - Nowa sekcja „Poradniki” (`/pl/poradniki`, w innych językach np. `/en/guides`, `/de/ratgeber`): 6 artykułów w 10 językach,
+    pliki Markdown w `content/guides/{język}/{klucz}.md` (instrukcja w `docs/poradniki.md`). Link w stopce.
+  - Tematy pod wyszukiwane frazy: światłowód do drona, dron FPV na światłowodzie, jak dobrać długość światłowodu,
+    światłowód czy radio, szpula 10/20/30 km, parametry G.657A2.
+  - W artykułach wyłącznie dane z karty katalogowej i strony (G.657A2, 0,25 mm, FC/FC, 60 N, −40…+85 °C, 0,185 dB/km,
+    moduły sky/ground, zestawy 25/30/35 km). Brak wymyślonych wyników testów, certyfikatów i mas – masy są w „Doborze szpuli”.
+    Zapas 20 % w przykładzie jest wyraźnie opisany jako liczba przykładowa, nie zalecenie.
+  - Dane strukturalne: Article + BreadcrumbList; hreflang łączy tłumaczenia tego samego artykułu; artykuły są w mapie strony.
+  - Tytuł i opis strony w Google (Metadata) zawierają teraz frazę „Światłowód do drona FPV” we wszystkich językach.

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Valokuitukelat ja moduulit miehittämättömiin järjestelmiin",
-    "description": "Valokuitukelat 1–90 km sekä sky- ja ground-moduulit miehittämättömien alusten ohjaukseen valokuidun kautta. Myynti yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, EU:ssa, Ukrainassa ja Nato-maissa."
+    "title": "Valokuitu FPV-drooniin: kelat 1–90 km ja moduulit",
+    "description": "Valokuitu FPV-drooneihin ja miehittämättömiin aluksiin: valokuitukelat 1–90 km sekä sky- ja ground-moduulit ohjaukseen, johon radiohäirintä ei ulotu. Puolalainen yritys, ALV-lasku, toimitus EU:hun, Ukrainaan ja Nato-maihin."
   },
   "Common": {
     "skipToContent": "Siirry sisältöön",
@@ -70,7 +70,8 @@
     "terms": "Toimitusehdot",
     "privacy": "Tietosuojaseloste",
     "cookies": "Evästeet",
-    "spoolGuide": "Kelan valinta"
+    "spoolGuide": "Kelan valinta",
+    "guides": "Oppaat"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Suuremmissa määrissä tai erityisissä käyttötarkoituksissa autamme valitsemaan kelan ja moduulit.",
     "helpCtaQuote": "Tarjouspyyntö",
     "helpCtaContact": "Yhteystiedot"
+  },
+  "Guides": {
+    "title": "Oppaat",
+    "metaDescription": "Oppaita valokuidusta FPV-drooneihin ja miehittämättömiin aluksiin: miten valokuituohjaus toimii, kelan pituuden valinta, kuitu vai radio, kuidun parametrit.",
+    "intro": "Käytännön tietoa miehittämättömien alusten ohjaamisesta valokuidun kautta: toimintaperiaate, tarvittavat laitteet, kelan pituuden valinta ja tekniset parametrit.",
+    "updated": "Päivitetty: {date}",
+    "helpTitle": "Apua valintaan",
+    "helpText": "Autamme valitsemaan kelan pituuden ja moduulit tiettyyn käyttöön, myös tukkutilauksissa ja tarjouskilpailuissa.",
+    "ctaSpoolGuide": "Vertaa keloja",
+    "ctaQuote": "Pyydä tarjous",
+    "moreTitle": "Lisää oppaita"
   }
 }

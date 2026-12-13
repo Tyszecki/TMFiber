@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Bobine in fibra ottica e moduli per sistemi senza pilota",
-    "description": "Bobine in fibra ottica da 1 a 90 km e moduli sky e ground per il controllo via fibra di veicoli senza pilota. Vendita ad aziende, enti e privati in Polonia, nell’UE, in Ucraina e nei paesi NATO."
+    "title": "Fibra ottica per droni FPV: bobine 1–90 km e moduli",
+    "description": "Fibra ottica per droni FPV e veicoli senza pilota: bobine in fibra ottica da 1 a 90 km e moduli sky e ground per un controllo immune ai disturbi radio. Azienda polacca, fattura con IVA, spedizione in UE, Ucraina e paesi NATO."
   },
   "Common": {
     "skipToContent": "Vai al contenuto",
@@ -70,7 +70,8 @@
     "terms": "Termini e condizioni",
     "privacy": "Informativa sulla privacy",
     "cookies": "Cookie",
-    "spoolGuide": "Scelta della bobina"
+    "spoolGuide": "Scelta della bobina",
+    "guides": "Guide"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Per quantità maggiori o applicazioni particolari aiutiamo a scegliere la bobina e i moduli.",
     "helpCtaQuote": "Richiesta di offerta",
     "helpCtaContact": "Contatti"
+  },
+  "Guides": {
+    "title": "Guide",
+    "metaDescription": "Guide sulla fibra ottica per droni FPV e veicoli senza pilota: come funziona il controllo via fibra, come scegliere la lunghezza della bobina, fibra o radio, parametri della fibra.",
+    "intro": "Informazioni pratiche sul controllo di veicoli senza pilota tramite fibra ottica: principio di funzionamento, attrezzatura necessaria, scelta della lunghezza della bobina e parametri tecnici.",
+    "updated": "Aggiornamento: {date}",
+    "helpTitle": "Aiuto nella scelta",
+    "helpText": "Aiutiamo a scegliere la lunghezza della bobina e i moduli per un’applicazione specifica, anche per ordini all’ingrosso e gare d’appalto.",
+    "ctaSpoolGuide": "Confronta le bobine",
+    "ctaQuote": "Richiedi un preventivo",
+    "moreTitle": "Altre guide"
   }
 }

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Bobines de fibre optique et modules pour systèmes sans pilote",
-    "description": "Bobines de fibre optique de 1 à 90 km et modules sky et ground pour le pilotage de véhicules sans pilote par fibre optique. Vente aux entreprises, institutions et particuliers en Pologne, dans l’UE, en Ukraine et dans les pays de l’OTAN."
+    "title": "Fibre optique pour drone FPV : bobines 1–90 km et modules",
+    "description": "Fibre optique pour drones FPV et véhicules sans pilote : bobines de fibre optique de 1 à 90 km et modules sky et ground pour un pilotage insensible au brouillage radio. Société polonaise, facture avec TVA, livraison dans l’UE, en Ukraine et dans les pays de l’OTAN."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -70,7 +70,8 @@
     "terms": "Conditions générales de vente",
     "privacy": "Politique de confidentialité",
     "cookies": "Cookies",
-    "spoolGuide": "Choix de la bobine"
+    "spoolGuide": "Choix de la bobine",
+    "guides": "Guides"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Pour des quantités importantes ou une application particulière, nous aidons à choisir la bobine et les modules.",
     "helpCtaQuote": "Demande de devis",
     "helpCtaContact": "Contact"
+  },
+  "Guides": {
+    "title": "Guides",
+    "metaDescription": "Guides sur la fibre optique pour drones FPV et véhicules sans pilote : fonctionnement du pilotage par fibre, choix de la longueur de bobine, fibre ou radio, paramètres de la fibre.",
+    "intro": "Informations pratiques sur le pilotage de véhicules sans pilote par fibre optique : principe, équipement nécessaire, choix de la longueur de bobine et paramètres techniques.",
+    "updated": "Mise à jour : {date}",
+    "helpTitle": "Aide au choix",
+    "helpText": "Nous aidons à choisir la longueur de bobine et les modules pour une application donnée, y compris pour les commandes en gros et les appels d’offres.",
+    "ctaSpoolGuide": "Comparer les bobines",
+    "ctaQuote": "Demander un devis",
+    "moreTitle": "Autres guides"
   }
 }
