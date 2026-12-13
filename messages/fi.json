@@ -73,33 +73,6 @@
     "spoolGuide": "Kelan valinta"
   },
   "Home": {
-    "hero": {
-      "label": "Valokuituyhteys // 1–90 km",
-      "title": "Valokuitukelat ja moduulit miehittämättömien alusten ohjaukseen",
-      "subtitle": "Kelat 1–90 km sekä ilma- ja maamoduulit. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
-      "ctaShop": "Katso kelat",
-      "ctaWholesale": "Tukkutarjouspyyntö",
-      "imageAlt": "Spool Case by TMFiber -kelakotelo oliivinvihreänä"
-    },
-    "benefits": {
-      "label": "Edut",
-      "leadTimeTitle": "Toimitusaika",
-      "leadTimeText": "Lähetys {min}–{max} päivän kuluessa maksun vastaanottamisesta. Tarkka päivä näkyy jokaisen tuotteen kohdalla.",
-      "invoiceTitle": "ALV-lasku",
-      "invoiceText": "Lasku jokaisesta tilauksesta. EU-yrityksille käännetty verovelvollisuus ALV-tunnisteen tarkistuksen jälkeen.",
-      "shippingTitle": "Toimitus EU:hun, Ukrainaan ja Nato-maihin",
-      "shippingText": "Toimitus kaikkiin 27 EU-maahan, Ukrainaan ja muihin Nato-maihin seurantanumerolla.",
-      "adviceTitle": "Apua valintaan",
-      "adviceText": "Apua kelan pituuden ja moduulien valintaan käyttötarkoituksen mukaan."
-    },
-    "lengths": {
-      "label": "Kelan pituus",
-      "title": "Valitse pituus",
-      "subtitle": "Pituudet 1–90 km. Saatavilla on noin 800 000 km valokuitua.",
-      "popular": "Paras saatavuus",
-      "tileAction": "Kelat {length} km",
-      "guideLink": "Kelojen vertailu ja pituuden valinta"
-    },
     "business": {
       "label": "B2B",
       "title": "Yrityksille ja julkisille organisaatioille",
@@ -127,11 +100,132 @@
       "q6": "Voiko sopimuksen perua?",
       "a6": "Kyllä, 14 päivän kuluessa toimituksesta ja milloin tahansa ennen toimitusta. Lomake löytyy sivun alalaidan linkistä ”Peru sopimus”."
     },
-    "contact": {
-      "label": "Yhteystiedot",
-      "title": "Kysyttävää",
-      "text": "Tuotevalintaan, tukkutilauksiin tai tilauksen tilaan liittyvissä asioissa ota yhteyttä sähköpostitse tai puhelimitse.",
-      "ctaContact": "Yhteystiedot"
+    "thread": {
+      "intro": {
+        "osd": "SIGNAALI KADONNUT",
+        "line1": "Jokaista radiosignaalia voi häiritä.",
+        "line2": "Tätä ei.",
+        "scroll": "Vieritä",
+        "titleLine1": "Yksi kuitu.",
+        "titleLine2": "Nolla kohinaa.",
+        "subtitle": "Valokuitua droneille. Kelat {min}–{max} km.",
+        "ctaSpools": "Katso kelat",
+        "ctaHow": "Näin se toimii"
+      },
+      "hud": {
+        "shop": "Kauppa",
+        "skip": "Ohita intro",
+        "radio": "RADIO"
+      },
+      "fibre": {
+        "label": "Kuidun sisällä",
+        "ringsLabel": "Kuidun kerrokset",
+        "coating": "Pinnoite",
+        "coatingSize": "250 µm",
+        "cladding": "Vaippa",
+        "claddingSize": "125 µm",
+        "core": "Ydin",
+        "coreSize": "n. 9 µm",
+        "hair": "Hius",
+        "hairSize": "n. 70 µm",
+        "text1": "Ydin: monta kertaa hiusta ohuempi.",
+        "text2": "Valo heijastuu seinämistä eikä pääse karkaamaan.",
+        "text3": "Mikään ulkopuolelta ei pääse sisään."
+      },
+      "jam": {
+        "radio": "Radio",
+        "fibre": "Valokuitu",
+        "level": "Häirintä",
+        "noSignal": "Ei signaalia",
+        "title": "Yritä häiritä.",
+        "hint": "Kohdistin tai sormi kuvan päällä toimii häirintälähettimenä.",
+        "result": "Mahdotonta. Tämä signaali kulkee lasissa, ei ilmassa."
+      },
+      "spool": {
+        "label": "Kela",
+        "length": "Pituus",
+        "weight": "Paino",
+        "fibre": "Kuitu",
+        "connectors": "Liittimet",
+        "lengthValue": "{km} km",
+        "weightValue": "{kg} kg",
+        "fibreValue": "0,25 mm, G.657A2",
+        "connectorsValue": "FC/FC",
+        "part": {
+          "housing": "ABS-kotelo",
+          "winding": "Kuitukäämi",
+          "nozzle": "Ulostulosuutin",
+          "connector": "FC-liitin"
+        },
+        "fallbackName": "Valokuitukela {km} km",
+        "tagline": "{km} km valoa kädessä.",
+        "pick": "Valitse kelan pituus"
+      },
+      "distance": {
+        "label": "Kantama",
+        "title": "20 km valokuitua",
+        "marker": "{km} km",
+        "m1": "Viive lasissa: n. 5 µs. Silmänräpäys kestää kymmeniätuhansia kertoja kauemmin.",
+        "mWeight": "{km} km:n kela painaa {kg} kg.",
+        "mShort": "{km} km:n kela.",
+        "m20": "Viive lasissa: n. 0,1 ms.",
+        "note": "Ilmoitettu viive koskee vain kuitua (n. 5 µs kilometriltä). Se ei sisällä elektroniikkaa, kameraa eikä näyttöä."
+      },
+      "range": {
+        "label": "Kantama",
+        "title": "Valitse kantama.",
+        "lead": "Kuinka paljon taivasta tarvitset?",
+        "length": "Pituus",
+        "kmValue": "{km} km",
+        "weight": "Paino",
+        "kgValue": "{kg} kg",
+        "price": "Hinta",
+        "availability": "Saatavuus",
+        "slider": "Kelan pituus",
+        "cardsLabel": "Kotelokoot",
+        "groupSingle": "{km} km",
+        "group": "{from}–{to} km",
+        "housing": "Kotelo {size}",
+        "addToCart": "Lisää {km} km:n kela ostoskoriin",
+        "askQuote": "Kysy {km} km:n kelasta",
+        "wholesale": "Tukkukysely",
+        "details": "Kelan tiedot",
+        "guide": "Näin valitset pituuden",
+        "added": "Lisätty ostoskoriin.",
+        "toCart": "Siirry ostoskoriin"
+      },
+      "trials": {
+        "label": "Parametrit",
+        "title": "Luvut tuotekortista.",
+        "lead": "TMFiber-kelojen tuotekortissa ilmoitetut arvot.",
+        "bendTitle": "Taivutus",
+        "bendValue": "G.657A2",
+        "bendText": "Taivutusta sietävä kuituluokka ITU-T G.657 -suosituksen mukaan.",
+        "tensionTitle": "Vetovoima",
+        "tensionValue": "60 N",
+        "tensionText": "Kuidun vetovoima tuotekortin mukaan.",
+        "temperatureTitle": "Lämpötila",
+        "temperatureValue": "−40…+85 °C",
+        "temperatureText": "Tuotekortissa ilmoitettu lämpötila-alue.",
+        "attenuationTitle": "Vaimennus",
+        "attenuationValue": "0,185 dB/km",
+        "attenuationText": "Tyypillisesti 1550 nm:ssä, enintään 0,25 dB/km.",
+        "trustLabel": "Miksi TMFiber",
+        "trust": {
+          "poland": "Koottu Puolassa",
+          "company": "Puolalainen yritys, puolalainen sopimus, ALV-lasku",
+          "shipping": "Toimitus EU:hun, Ukrainaan ja Nato-maihin",
+          "stock": "Aina saatavilla n. <gold>800 000 km</gold> valokuitua"
+        }
+      },
+      "connect": {
+        "title": "20 km takana.",
+        "text": "Signaali ei heikentynyt kertaakaan.",
+        "order": "Tilaa kela",
+        "connected": "Yhdistetty",
+        "wholesale": "Tukkukysely",
+        "contact": "Yhteys"
+      }
     }
   },
   "NotFound": {
@@ -703,7 +797,52 @@
       "offerTitle": "Valikoima",
       "offerText": "Valokuitukelat 1–90 km, ilmamoduulit sky, maamoduulit ground ja sarjat. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
       "shopLink": "Katso tuotteet",
-      "companyTitle": "Yrityksestä"
+      "lead": "TMFiber toimittaa valokuitukeloja ja moduuleja miehittämättömien alusten valokuituyhteyksiin. Tuotteet kootaan Puolassa.",
+      "ctaContact": "Yhteystiedot",
+      "heroImageAlt": "Oliivinvihreä kelakotelo Spool Case by TMFiber",
+      "stats": {
+        "label": "Lukuina",
+        "lengthsValue": "1–90 km",
+        "lengthsLabel": "kelojen pituudet",
+        "fibreValue": "n. 800 000 km",
+        "fibreLabel": "kuitua tilattavissa",
+        "leadLabel": "ennakkotilaustuotteiden toimitusaika",
+        "shippingValue": "EU · UA · NATO",
+        "shippingLabel": "toimitusmaat"
+      },
+      "offerLabel": "Tuotteet",
+      "offerCards": {
+        "spoolsTitle": "Valokuitukelat",
+        "spoolsText": "15 pituutta 1–90 km. Taivutuksenkestävä G.657A2-kuitu, FC/FC-liittimet.",
+        "skyTitle": "Sky-alusmoduuli",
+        "skyText": "Optinen lähetin-vastaanotin alukseen: Ethernet, analoginen video ja TTL-signaalit kuidun kautta. Paino 35 g.",
+        "groundTitle": "Ground-maamoduuli",
+        "groundText": "Maa-aseman optinen lähetin-vastaanotin: BNC- ja IP-video, Ethernet, CRSF/SBUS-ohjaus, XT60-virransyöttö.",
+        "more": "Lisätiedot",
+        "kits": "Tarjolla on myös täydelliset 25, 30 ja 35 km:n sarjat: kela, sky-moduuli ja ground-moduuli."
+      },
+      "process": {
+        "label": "Vaihe vaiheelta",
+        "title": "Näin tilaus etenee",
+        "step1Title": "Tilaus tai tarjouspyyntö",
+        "step1Text": "Osto kaupasta tai tarjouspyyntö suuremmista määristä ja organisaatioiden tilauksista.",
+        "step2Title": "Maksu",
+        "step2Text": "Maksu verkossa tai tilisiirrolla proformalaskun perusteella.",
+        "step3Title": "Toimitus",
+        "step3Text": "Varastotuotteet lähetetään 1–3 arkipäivässä, ennakkotilaustuotteet {min}–{max} päivässä maksun saapumisesta.",
+        "step4Title": "Lähetys ja lasku",
+        "step4Text": "Seurattava lähetys EU:hun, Ukrainaan ja NATO-maihin. Lasku jokaisesta tilauksesta."
+      },
+      "companyLabel": "Myyjä",
+      "companyDataTitle": "Yrityksen tiedot",
+      "companyName": "Nimi",
+      "companyAddress": "Osoite",
+      "companyEmail": "Sähköposti",
+      "companyPhone": "Puhelin",
+      "helpLabel": "Yhteystiedot",
+      "helpTitle": "Apua valintaan",
+      "helpText": "Autamme valitsemaan kelan pituuden ja moduulit tiettyyn käyttötarkoitukseen, myös tukkutilauksissa ja tarjouskilpailuissa.",
+      "helpCtaQuote": "Tarjouspyyntö"
     },
     "contact": {
       "intro": "Tuotevalintaan, tukkutilauksiin tai tilauksen tilaan liittyvissä asioissa ota yhteyttä sähköpostitse tai puhelimitse.",

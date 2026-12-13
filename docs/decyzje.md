@@ -166,3 +166,20 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     `telegram`, `contact_form`).
   - Google Search Console / Bing: znacznik weryfikacyjny z `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`
     (alternatywnie weryfikacja rekordem TXT w DNS w OVH).
+- 2026-12-12 – **Strona główna według scenariusza „Jedna nić. Zero szumu.”** (scenariusz właściciela, wątek „Przebudować stronę
+  główną według scenariusza”):
+  - Dziewięć scen sterowanych przewijaniem (szum → punkt → nagłówek pisany nicią → wnętrze włókna → „Spróbuj zakłócić” →
+    szpula → 20 km na mapie → „Wybierz zasięg” (`/#zasieg`) → parametry → „Połączono”). Kod: `src/components/thread/`.
+  - Technika: własny lekki silnik przewijania + Canvas 2D i SVG, bez Three.js, GSAP i Lenis. Powody: brak modelu CAD szpuli,
+    szybkie ładowanie, działa na telefonach, nie przejmuje przewijania. Przycisk „Obróć w 3D” pominięty (brak modelu 3D).
+  - Obraz z drona w scenie 3 rysowany w przeglądarce (las o świcie), bo nie ma nagrania. Bez dźwięku.
+  - Kolory i czcionka nagłówków (Inter Tight) według scenariusza – tylko na stronie głównej; nagłówek i stopka są tu ciemniejsze.
+  - Teksty neutralne płciowo: „20 km za nami. Sygnał ani razu nie spadł.” zamiast „Właśnie przewinąłeś…”.
+  - Liczby wyłącznie z karty katalogowej / katalogu: powłoka 250 µm, płaszcz 125 µm (norma G.657), rdzeń „ok. 9 µm” (typowo
+    dla tego typu włókna – do potwierdzenia), włos „ok. 70 µm”, opóźnienie ok. 5 µs/km (tylko światłowód), naciąg 60 N,
+    temperatura −40…+85 °C, tłumienie typowo 0,185 dB/km. Kafelek „Rozwijanie w locie” zastąpiony „Tłumieniem”, dopóki nie
+    ma danych z testów.
+  - Karty w „Wybierz zasięg” grupują szpule według rozmiaru obudowy (najwyżej 4 karty). Przy wyłączonej sprzedaży przycisk
+    „Zapytaj o szpulę X km” prowadzi do formularza hurtowego z wybraną szpulą.
+  - Przy powtórnej wizycie intro z szumem jest pomijane; przy ustawieniu „ogranicz ruch” każda scena to jeden nieruchomy kadr.
+  - Sekcje „Dlaczego TMFiber” i FAQ zniknęły ze strony głównej (są na stronach „O nas” i „FAQ”).

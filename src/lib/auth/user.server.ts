@@ -1,4 +1,6 @@
 import "server-only";
+import { cookies } from "next/headers";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/database.types";
 
@@ -14,6 +16,12 @@ export type CurrentUser = {
  * or in Server Actions / Route Handlers.
  */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
+  if (!isSupabaseConfigured()) {
+    // Without Supabase settings (e.g. a preview deployment) there is no session: render as a guest.
+    // Still read cookies so callers stay request-time (dynamic) exactly as with a configured database.
+    await cookies();
+    return null;
+  }
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
