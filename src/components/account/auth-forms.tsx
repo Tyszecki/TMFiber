@@ -74,7 +74,7 @@ export function LoginForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
             onClick={() => setMode(m)}
             className={cn(
               "rounded border px-3 py-2 text-sm",
-              mode === m ? "border-sand-400 bg-graphite-800" : "border-graphite-700 hover:border-olive-500",
+              mode === m ? "border-sand-400 bg-graphite-800" : "border-graphite-700 hover:border-signal-500",
             )}
           >
             {m === "password" ? t("withPassword") : t("withLink")}

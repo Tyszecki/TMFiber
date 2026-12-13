@@ -25,7 +25,7 @@ export async function WhyUs({ headingId = "why-title" }: { headingId?: string })
       <ul className="grid gap-px overflow-hidden rounded border border-graphite-700 bg-graphite-700 sm:grid-cols-2">
         {POINTS.map(({ key, Icon }) => (
           <li key={key} className="flex gap-4 bg-graphite-800 p-5 last:sm:col-span-2">
-            <Icon className="mt-0.5 size-6 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
+            <Icon className="mt-0.5 size-6 shrink-0 text-signal-300" strokeWidth={1.5} aria-hidden />
             <div>
               <h3 className="text-base">{t(`${key}.title`)}</h3>
               <p className="mt-1 text-sm text-bone-300">{t(`${key}.text`)}</p>

@@ -88,7 +88,7 @@ export function SpoolSelector({ spools }: { spools: GuideSpool[] }) {
             {spools.map((s) => {
               const active = pick?.sku === s.sku;
               return (
-                <tr key={s.sku} className={cn("border-t border-graphite-700", active && "bg-graphite-800 outline outline-1 -outline-offset-1 outline-olive-500")}>
+                <tr key={s.sku} className={cn("border-t border-graphite-700", active && "bg-graphite-800 outline outline-1 -outline-offset-1 outline-signal-500")}>
                   <th scope="row" className="px-4 py-3 text-left font-mono text-base font-normal text-bone-100 font-tabular">
                     {s.lengthLabel}
                     {active ? <span className="sr-only"> – {t("recommended")}</span> : null}

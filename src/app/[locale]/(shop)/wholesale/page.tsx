@@ -44,12 +44,12 @@ export default async function WholesalePage() {
           <RfqFormFromQuery {...formProps} />
         </Suspense>
       </div>
-      <aside className="h-fit rounded border border-olive-600 bg-graphite-800 p-5">
+      <aside className="h-fit rounded border border-signal-600 bg-graphite-800 p-5">
         <h2 className="mb-4 text-lg">{tHome("business.title")}</h2>
         <ul className="space-y-3 text-sm">
           {(["point1", "point2", "point3", "point4"] as const).map((k) => (
             <li key={k} className="flex gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-olive-300" strokeWidth={1.5} aria-hidden />
+              <Check className="mt-0.5 size-4 shrink-0 text-signal-300" strokeWidth={1.5} aria-hidden />
               {tHome(k === "point1" && !showPrices(settings) ? "business.point1OnRequest" : `business.${k}`)}
             </li>
           ))}

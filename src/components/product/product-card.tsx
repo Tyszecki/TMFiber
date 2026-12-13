@@ -21,8 +21,8 @@ export function ProductCard({ name, sku, price, badge, featured, media, renderNa
   return (
     <article
       className={cn(
-        "relative flex flex-col rounded border bg-graphite-800 transition-colors duration-150 focus-within:border-sand-400 hover:border-olive-500",
-        featured ? "border-olive-600" : "border-graphite-700",
+        "relative flex flex-col rounded border bg-graphite-800 transition-colors duration-150 focus-within:border-sand-400 hover:border-signal-500",
+        featured ? "border-signal-600" : "border-graphite-700",
         className,
       )}
     >

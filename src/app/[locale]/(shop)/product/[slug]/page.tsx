@@ -266,9 +266,9 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
                       href={datasheetPath(locale, product.sku)}
                       download
                       data-track="datasheet"
-                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-olive-500"
+                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-signal-500"
                     >
-                      <FileText className="size-5 text-olive-300" strokeWidth={1.5} aria-hidden />
+                      <FileText className="size-5 text-signal-300" strokeWidth={1.5} aria-hidden />
                       <span className="flex-1">{t("documentKind.datasheet")}</span>
                       <span className="tech-label">PDF</span>
                       <Download className="size-4 text-sand-400" strokeWidth={1.5} aria-hidden />
@@ -281,9 +281,9 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
                       href={doc.url}
                       download
                       data-track={doc.kind}
-                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-olive-500"
+                      className="flex items-center gap-3 rounded border border-graphite-700 bg-graphite-800 p-3 hover:border-signal-500"
                     >
-                      <FileText className="size-5 text-olive-300" strokeWidth={1.5} aria-hidden />
+                      <FileText className="size-5 text-signal-300" strokeWidth={1.5} aria-hidden />
                       <span className="flex-1">
                         {t(`documentKind.${doc.kind}`)}
                         {doc.locale && doc.locale !== locale ? (

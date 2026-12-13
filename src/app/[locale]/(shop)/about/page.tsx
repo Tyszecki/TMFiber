@@ -117,7 +117,7 @@ export default async function AboutPage() {
             {OFFER.map(({ sku, key }) => {
               const p = bySku(sku);
               return (
-                <li key={key} className="group relative flex flex-col overflow-hidden rounded border border-graphite-700 bg-graphite-800 hover:border-olive-500">
+                <li key={key} className="group relative flex flex-col overflow-hidden rounded border border-graphite-700 bg-graphite-800 hover:border-signal-500">
                   <div className="relative aspect-[4/3] border-b border-graphite-700 bg-graphite-900">
                     <ProductImage product={p} sizes="(min-width: 768px) 33vw, 100vw" className="object-contain p-6 transition-transform duration-200 group-hover:scale-[1.03]" />
                   </div>
@@ -165,7 +165,7 @@ export default async function AboutPage() {
           <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
               <li key={s.n} className="rounded border border-graphite-700 bg-graphite-800 p-6">
-                <span className="font-mono text-3xl text-olive-300" aria-hidden>
+                <span className="font-mono text-3xl text-signal-300" aria-hidden>
                   0{s.n}
                 </span>
                 <h3 className="mt-4 text-lg">{s.title}</h3>
@@ -200,7 +200,7 @@ export default async function AboutPage() {
                 ))}
             </dl>
           </div>
-          <div className="flex flex-col rounded border border-olive-600 bg-graphite-800 p-8">
+          <div className="flex flex-col rounded border border-signal-600 bg-graphite-800 p-8">
             <TechLabel>{t("helpLabel")}</TechLabel>
             <h2 className="mt-2 text-2xl">{t("helpTitle")}</h2>
             <p className="mt-4 max-w-prose text-bone-300">{t("helpText")}</p>
