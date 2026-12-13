@@ -29,6 +29,41 @@ const RINGS = [
   { key: "core", um: 9 },
 ] as const;
 const HAIR_UM = 70;
+const DIM_COLOR = "rgba(242,253,255,0.85)";
+
+/** Font family of an element (canvas text uses the same mono face as the labels). */
+function fontOf(el: HTMLElement | null) {
+  return el ? getComputedStyle(el).fontFamily : "monospace";
+}
+
+/** Filled arrowhead with its tip at (x, y), pointing along the unit vector (dx, dy). */
+function arrowHead(ctx: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number) {
+  const len = 7;
+  const half = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x - dx * len - dy * half, y - dy * len + dx * half);
+  ctx.lineTo(x - dx * len + dy * half, y - dy * len - dx * half);
+  ctx.closePath();
+  ctx.fill();
+}
+
+/**
+ * X of the hair's left edge at height y. The edge is the cubic Bézier drawn in the scene
+ * (from (x0, 0) to (x0 + 6, h)); y grows monotonically with t, so bisect on t.
+ */
+function hairEdgeX(x0: number, h: number, y: number) {
+  const by = (t: number) => h * (3 * (1 - t) ** 2 * t * 0.35 + 3 * (1 - t) * t * t * 0.65 + t ** 3);
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const m = (lo + hi) / 2;
+    if (by(m) < y) lo = m;
+    else hi = m;
+  }
+  const t = (lo + hi) / 2;
+  return x0 + 3 * (1 - t) ** 2 * t * 20 - 3 * (1 - t) * t * t * 16 + t ** 3 * 6;
+}
 
 /** Still frame for reduced motion: rings with labels and the hair for scale. */
 const STILL = 0.56;
@@ -49,7 +84,7 @@ export function SceneFibre() {
   const size = useSize(stageRef);
   const pointer = usePointer(stageRef);
   const onScreen = useOnScreen(sectionRef, "0px");
-  const st = useRef({ p: 0, lastP: 0, speed: 0, phase: 0, hover: -1 });
+  const st = useRef({ p: 0, lastP: 0, speed: 0, phase: 0, hover: -1, font: "" });
 
   const draw = (time: number, dt: number) => {
     const canvas = canvasRef.current;
@@ -185,7 +220,86 @@ export function SceneFibre() {
       ctx.fill();
       ctx.stroke();
       ctx.restore();
-      if (hairEl) hairEl.style.transform = `translate(${Math.max(8, cx - hw - 150).toFixed(0)}px, ${(cy + R * 0.7).toFixed(0)}px)`;
+    }
+
+    // Dimensioning: the fibre's outer diameter (vertical dimension on the left) and the hair's width
+    // (horizontal dimension across the hair), drawn like a technical drawing.
+    const dimOut = 1 - lin(p, 0.6, 0.64);
+    const fibreDim = easeOut(lin(p, 0.44, 0.5)) * dimOut;
+    const hairDim = easeOut(lin(p, 0.5, 0.56)) * dimOut;
+    if (fibreDim > 0 || hairDim > 0) {
+      const font = (st.current.font ||= fontOf(labelRefs.current[0]));
+      ctx.save();
+      ctx.strokeStyle = DIM_COLOR;
+      ctx.fillStyle = DIM_COLOR;
+      ctx.lineWidth = 1;
+      ctx.font = `500 11px ${font}`;
+
+      if (fibreDim > 0) {
+        const dimX = Math.max(22, cx - R - 30);
+        const extFrom = cx - R * 0.22;
+        ctx.globalAlpha = lin(fibreDim, 0, 0.4);
+        // Extension lines from the top and bottom of the coating.
+        ctx.beginPath();
+        for (const y of [cy - R, cy + R]) {
+          ctx.moveTo(extFrom, y);
+          ctx.lineTo(mix(extFrom, dimX - 6, lin(fibreDim, 0, 0.5)), y);
+        }
+        ctx.stroke();
+        // Dimension line grows from the middle towards both arrows.
+        const half = R * lin(fibreDim, 0.3, 1);
+        if (half > 1) {
+          ctx.beginPath();
+          ctx.moveTo(dimX, cy - half);
+          ctx.lineTo(dimX, cy + half);
+          ctx.stroke();
+          arrowHead(ctx, dimX, cy - half, 0, -1);
+          arrowHead(ctx, dimX, cy + half, 0, 1);
+        }
+        ctx.save();
+        ctx.globalAlpha = lin(fibreDim, 0.7, 1);
+        ctx.translate(dimX - 7, cy);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(`Ø ${t("coatingSize")}`, 0, 0);
+        ctx.restore();
+      }
+
+      const hw = R * (HAIR_UM / 250);
+      const hy = cy + R * 0.62;
+      const xl = hairEdgeX(cx - hw, h, hy);
+      const xr = xl + hw * 2;
+      if (hairDim > 0) {
+        ctx.globalAlpha = lin(hairDim, 0, 0.3);
+        // Short extension ticks on both edges of the hair.
+        ctx.beginPath();
+        for (const x of [xl, xr]) {
+          ctx.moveTo(x, hy - 12);
+          ctx.lineTo(x, hy + 12);
+        }
+        ctx.stroke();
+        const mid = (xl + xr) / 2;
+        const half = hw * lin(hairDim, 0.2, 1);
+        if (half > 1) {
+          ctx.beginPath();
+          ctx.moveTo(mid - half, hy);
+          ctx.lineTo(mid + half, hy);
+          ctx.stroke();
+          arrowHead(ctx, mid - half, hy, -1, 0);
+          arrowHead(ctx, mid + half, hy, 1, 0);
+        }
+        ctx.globalAlpha = lin(hairDim, 0.7, 1);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(t("hairSize"), mid, hy - 6);
+      }
+      ctx.restore();
+      if (hairEl) {
+        const lw = hairEl.offsetWidth || 60;
+        const lh = hairEl.offsetHeight || 24;
+        hairEl.style.transform = `translate(${Math.max(8, xl - lw - 14).toFixed(0)}px, ${(hy - lh / 2).toFixed(0)}px)`;
+      }
     }
 
     // Phase C: light zig-zags inside the core; noise from outside bounces off the cladding.
@@ -267,7 +381,7 @@ export function SceneFibre() {
             className={s.ringLabel}
           >
             <b>{t("hair")}</b>
-            {t("hairSize")}
+            <span className="sr-only">{t("hairSize")}</span>
           </li>
         </ul>
         <div className={s.captions}>
