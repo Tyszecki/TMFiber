@@ -180,7 +180,7 @@ export function SceneFibre() {
       const a = -Math.PI / 5 + i * 0.32;
       const ax = cx + Math.cos(a) * r;
       const ay = cy + Math.sin(a) * r;
-      const lx = Math.min(w - 170, cx + R + 28);
+      const lx = Math.min(w - (el.offsetWidth || 150) - 12, cx + R + 96);
       const ly = cy - R * 0.55 + i * 58;
       ctx.save();
       ctx.globalAlpha = o;
@@ -202,7 +202,6 @@ export function SceneFibre() {
     // A human hair for scale.
     const hair = lin(p, 0.46, 0.52) * (1 - lin(p, 0.6, 0.64));
     const hairEl = labelRefs.current[3];
-    if (hairEl) hairEl.style.opacity = hair.toFixed(3);
     if (hair > 0) {
       const hw = R * (HAIR_UM / 250);
       ctx.save();
@@ -222,12 +221,10 @@ export function SceneFibre() {
       ctx.restore();
     }
 
-    // Dimensioning: the fibre's outer diameter (vertical dimension on the left) and the hair's width
-    // (horizontal dimension across the hair), drawn like a technical drawing.
-    const dimOut = 1 - lin(p, 0.6, 0.64);
-    const fibreDim = easeOut(lin(p, 0.44, 0.5)) * dimOut;
-    const hairDim = easeOut(lin(p, 0.5, 0.56)) * dimOut;
-    if (fibreDim > 0 || hairDim > 0) {
+    // Dimensioning the hair's width like a technical drawing, just below the fibre cross-section.
+    const hairDim = easeOut(lin(p, 0.5, 0.56)) * (1 - lin(p, 0.6, 0.64));
+    if (hairEl) hairEl.style.opacity = lin(hairDim, 0.6, 1).toFixed(3);
+    if (hairDim > 0) {
       const font = (st.current.font ||= fontOf(labelRefs.current[0]));
       ctx.save();
       ctx.strokeStyle = DIM_COLOR;
@@ -235,70 +232,36 @@ export function SceneFibre() {
       ctx.lineWidth = 1;
       ctx.font = `500 11px ${font}`;
 
-      if (fibreDim > 0) {
-        const dimX = Math.max(22, cx - R - 30);
-        const extFrom = cx - R * 0.22;
-        ctx.globalAlpha = lin(fibreDim, 0, 0.4);
-        // Extension lines from the top and bottom of the coating.
-        ctx.beginPath();
-        for (const y of [cy - R, cy + R]) {
-          ctx.moveTo(extFrom, y);
-          ctx.lineTo(mix(extFrom, dimX - 6, lin(fibreDim, 0, 0.5)), y);
-        }
-        ctx.stroke();
-        // Dimension line grows from the middle towards both arrows.
-        const half = R * lin(fibreDim, 0.3, 1);
-        if (half > 1) {
-          ctx.beginPath();
-          ctx.moveTo(dimX, cy - half);
-          ctx.lineTo(dimX, cy + half);
-          ctx.stroke();
-          arrowHead(ctx, dimX, cy - half, 0, -1);
-          arrowHead(ctx, dimX, cy + half, 0, 1);
-        }
-        ctx.save();
-        ctx.globalAlpha = lin(fibreDim, 0.7, 1);
-        ctx.translate(dimX - 7, cy);
-        ctx.rotate(-Math.PI / 2);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(`Ø ${t("coatingSize")}`, 0, 0);
-        ctx.restore();
-      }
-
       const hw = R * (HAIR_UM / 250);
-      const hy = cy + R * 0.62;
+      const hy = cy + R + 34;
       const xl = hairEdgeX(cx - hw, h, hy);
       const xr = xl + hw * 2;
-      if (hairDim > 0) {
-        ctx.globalAlpha = lin(hairDim, 0, 0.3);
-        // Short extension ticks on both edges of the hair.
-        ctx.beginPath();
-        for (const x of [xl, xr]) {
-          ctx.moveTo(x, hy - 12);
-          ctx.lineTo(x, hy + 12);
-        }
-        ctx.stroke();
-        const mid = (xl + xr) / 2;
-        const half = hw * lin(hairDim, 0.2, 1);
-        if (half > 1) {
-          ctx.beginPath();
-          ctx.moveTo(mid - half, hy);
-          ctx.lineTo(mid + half, hy);
-          ctx.stroke();
-          arrowHead(ctx, mid - half, hy, -1, 0);
-          arrowHead(ctx, mid + half, hy, 1, 0);
-        }
-        ctx.globalAlpha = lin(hairDim, 0.7, 1);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(t("hairSize"), mid, hy - 6);
+      ctx.globalAlpha = lin(hairDim, 0, 0.3);
+      // Short extension ticks on both edges of the hair.
+      ctx.beginPath();
+      for (const x of [xl, xr]) {
+        ctx.moveTo(x, hy - 12);
+        ctx.lineTo(x, hy + 12);
       }
+      ctx.stroke();
+      const mid = (xl + xr) / 2;
+      const half = hw * lin(hairDim, 0.2, 1);
+      if (half > 1) {
+        ctx.beginPath();
+        ctx.moveTo(mid - half, hy);
+        ctx.lineTo(mid + half, hy);
+        ctx.stroke();
+        arrowHead(ctx, mid - half, hy, -1, 0);
+        arrowHead(ctx, mid + half, hy, 1, 0);
+      }
+      ctx.globalAlpha = lin(hairDim, 0.7, 1);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(t("hairSize"), mid, hy - 6);
       ctx.restore();
       if (hairEl) {
         const lw = hairEl.offsetWidth || 60;
-        const lh = hairEl.offsetHeight || 24;
-        hairEl.style.transform = `translate(${Math.max(8, xl - lw - 14).toFixed(0)}px, ${(hy - lh / 2).toFixed(0)}px)`;
+        hairEl.style.transform = `translate(${Math.max(8, (xl + xr) / 2 - lw / 2).toFixed(0)}px, ${(hy + 14).toFixed(0)}px)`;
       }
     }
 
