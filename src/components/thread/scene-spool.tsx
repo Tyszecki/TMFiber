@@ -52,7 +52,7 @@ export function SceneSpool({ spool }: { spool: SpoolData | null }) {
   const size = useSize(stageRef);
   const pointer = usePointer(stageRef);
   const onScreen = useOnScreen(sectionRef, "0px");
-  const st = useRef({ p: 0, hover: null as Part | null, pull: { housing: 0, winding: 0, nozzle: 0, connector: 0 } });
+  const st = useRef({ p: 0, head: 0, hover: null as Part | null, pull: { housing: 0, winding: 0, nozzle: 0, connector: 0 } });
   const km = spool?.km ?? 20;
 
   type ParamKey = "length" | "weight" | "fibre" | "connectors";
@@ -65,7 +65,7 @@ export function SceneSpool({ spool }: { spool: SpoolData | null }) {
     { key: "connectors" as ParamKey, value: t("connectorsValue") },
   ].filter((x): x is { key: ParamKey; value: string } => !!x);
 
-  const draw = () => {
+  const draw = (dt = 0) => {
     const canvas = canvasRef.current;
     if (!canvas || !size.w) return;
     const ctx = fitCanvas(canvas, size.w, size.h);
@@ -158,6 +158,60 @@ export function SceneSpool({ spool }: { spool: SpoolData | null }) {
     ctx.ellipse(wx, pTop, rb * 0.7, rb * 0.7 * E, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Light running through the wound fibre: a soft cyan glow on every turn plus pulses that travel
+    // along the coil (turn after turn, top to bottom), like current through an inductor.
+    // Drawn after the housing so it shows through the translucent shell.
+    const coilLight = () => {
+      if (wind <= 0) return;
+      const strength = wind * (hover === "winding" ? 1.25 : 1);
+      // Turns between two light pulses (not a whole number, so pulses sit at different points of their turns).
+      const period = 7.3;
+      const tail = 0.38; // length of a pulse's glowing tail, in turns
+      // Head position along the coil, in turns; it moves faster while the spool turns.
+      k.head += (dt / 1000) * (0.9 + spin * 1.2);
+      const head = k.head;
+      const segs = 14;
+      ctx.save();
+      // Soft cyan haze over the whole pack.
+      const haze = ctx.createLinearGradient(wx - r, 0, wx + r, 0);
+      haze.addColorStop(0, `rgba(${COLORS.glow},0)`);
+      haze.addColorStop(0.5, `rgba(${COLORS.glow},${(0.08 * strength).toFixed(3)})`);
+      haze.addColorStop(1, `rgba(${COLORS.glow},0)`);
+      ctx.fillStyle = haze;
+      ctx.fillRect(wx - r, pTop, r * 2, pBot - pTop);
+      ctx.lineCap = "round";
+      for (let y = pTop + helixPhase * gap; y < pBot; y += gap) {
+        const turn = (y - pTop) / gap;
+        let px = wx + r;
+        let py = y;
+        for (let j = 1; j <= segs; j++) {
+          const a = (j / segs) * Math.PI;
+          const x = wx + Math.cos(a) * r;
+          const yy = y + Math.sin(a) * r * E;
+          // Position along the fibre in turns (front half of each turn = 0.5).
+          const sPos = turn + (j / segs) * 0.5;
+          const behind = (((head - sPos) % period) + period) % period;
+          const pulse = behind < tail ? (1 - behind / tail) ** 2 : 0;
+          // Brighter towards the front of the turn (facing the viewer).
+          const facing = 0.55 + 0.45 * Math.sin(a);
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(x, yy);
+          if (pulse > 0.03) {
+            ctx.strokeStyle = `rgba(${COLORS.glow},${(pulse * 0.3 * strength * facing).toFixed(3)})`;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+          }
+          ctx.strokeStyle = `rgba(${COLORS.glow},${((0.16 + pulse * 0.84) * strength * facing).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          px = x;
+          py = yy;
+        }
+      }
+      ctx.restore();
+    };
+
     // ---- housing (flies in from the left, overshoots and snaps)
     if (aHousing > 0) {
       const off = (1 - easeOutBack(aHousing)) * -w * 0.6 - k.pull.housing * 16;
@@ -197,6 +251,7 @@ export function SceneSpool({ spool }: { spool: SpoolData | null }) {
       ctx.stroke();
       ctx.restore();
     }
+    coilLight();
 
     // ---- nozzle (from above)
     const nozzleTop = top - H * 0.1;
@@ -315,7 +370,7 @@ export function SceneSpool({ spool }: { spool: SpoolData | null }) {
     setCaptions(capRefs.current, q, reduced ? [[-1, 2]] : [[0.56, 2]]);
     if (reduced) draw();
   });
-  useLoop(onScreen && !reduced, () => draw());
+  useLoop(onScreen && !reduced, (_time, dt) => draw(dt));
 
   return (
     <section ref={sectionRef} className={`${s.scene} ${s.spool}`} data-scene="spool" data-pin="" aria-labelledby="th-spool">
