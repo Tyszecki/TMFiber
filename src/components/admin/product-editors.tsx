@@ -10,6 +10,7 @@ import type { ActionState } from "@/lib/admin/actions/orders";
 import { addProductDocumentAction, addProductImageAction, savePricesAction, saveSpecsAndGpsrAction, saveStockAction } from "@/lib/admin/actions/products";
 import { DEFAULT_ALLOWED_COUNTRIES } from "@/lib/countries";
 import { currencyForCountry } from "@/lib/pricing/money";
+import { suggestedFactor, suggestedPrice } from "@/lib/pricing/price-levels";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { inputCls, textareaCls } from "./action-form";
 
@@ -31,9 +32,22 @@ function useCountryOptions() {
   return useMemo(() => {
     const names = new Intl.DisplayNames(["pl"], { type: "region" });
     return [...DEFAULT_ALLOWED_COUNTRIES]
-      .map((code) => ({ code, name: names.of(code) ?? code }))
+      .map((code) => {
+        const f = suggestedFactor(code);
+        const pct = f == null ? null : Math.round((f - 1) * 100);
+        return { code, name: names.of(code) ?? code, hint: pct == null || code === "PL" ? "" : ` (${pct > 0 ? "+" : ""}${pct}%)` };
+      })
       .sort((a, b) => (a.code === "PL" ? -1 : b.code === "PL" ? 1 : a.name.localeCompare(b.name, "pl")));
   }, []);
+}
+
+/** Suggested price for a country row: base price of the same currency and tier, scaled by the country's price level. */
+function suggestionFor(rows: PriceRow[], row: PriceRow): string | null {
+  if (!row.country) return null;
+  const base = rows.find((x) => !x.country && x.currency === row.currency && x.min_qty === row.min_qty);
+  const baseMinor = base ? Math.round(Number(base.unit_net.replace(",", ".")) * 100) : NaN;
+  const minor = suggestedPrice(baseMinor, row.country);
+  return minor == null ? null : (minor / 100).toFixed(2);
 }
 
 export function PriceEditor({ productId, initial }: { productId: string; initial: Omit<PriceRow, "key">[] }) {
@@ -67,15 +81,15 @@ export function PriceEditor({ productId, initial }: { productId: string; initial
           <tbody>
             {rows.map((r) => (
               <tr key={r.key}>
-                <td className="py-1 pr-2">
+                <td className="py-1 pr-2 align-top">
                   <select aria-label={t("country")} value={r.country} onChange={(e) => setCountry(r.key, e.target.value)} className={inputCls}>
                     <option value="">{t("allCountries")}</option>
                     {countries.map((c) => (
-                      <option key={c.code} value={c.code}>{c.name}</option>
+                      <option key={c.code} value={c.code}>{c.name}{c.hint}</option>
                     ))}
                   </select>
                 </td>
-                <td className="py-1 pr-2">
+                <td className="py-1 pr-2 align-top">
                   <select
                     aria-label={t("currency")}
                     value={r.currency}
@@ -87,10 +101,20 @@ export function PriceEditor({ productId, initial }: { productId: string; initial
                     <option>EUR</option>
                   </select>
                 </td>
-                <td className="py-1 pr-2"><input aria-label={t("minQty")} type="number" min={1} value={r.min_qty} onChange={(e) => update(r.key, { min_qty: e.target.value })} className={inputCls} /></td>
-                <td className="py-1 pr-2"><input aria-label={t("unitNet")} inputMode="decimal" value={r.unit_net} onChange={(e) => update(r.key, { unit_net: e.target.value })} className={inputCls} /></td>
-                <td className="py-1 pr-2"><input aria-label={t("compareAt")} inputMode="decimal" value={r.compare_at_net} onChange={(e) => update(r.key, { compare_at_net: e.target.value })} className={inputCls} /></td>
-                <td className="py-1">
+                <td className="py-1 pr-2 align-top"><input aria-label={t("minQty")} type="number" min={1} value={r.min_qty} onChange={(e) => update(r.key, { min_qty: e.target.value })} className={inputCls} /></td>
+                <td className="py-1 pr-2 align-top">
+                  <input aria-label={t("unitNet")} inputMode="decimal" value={r.unit_net} onChange={(e) => update(r.key, { unit_net: e.target.value })} className={inputCls} />
+                  {(() => {
+                    const hint = suggestionFor(rows, r);
+                    return hint ? (
+                      <button type="button" onClick={() => update(r.key, { unit_net: hint })} className="mt-1 text-xs text-bone-300 underline-offset-4 hover:underline">
+                        ({t("suggested", { price: hint })})
+                      </button>
+                    ) : null;
+                  })()}
+                </td>
+                <td className="py-1 pr-2 align-top"><input aria-label={t("compareAt")} inputMode="decimal" value={r.compare_at_net} onChange={(e) => update(r.key, { compare_at_net: e.target.value })} className={inputCls} /></td>
+                <td className="py-1 align-top">
                   <button type="button" aria-label={t("removeRow")} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} className="p-2 text-bone-300 hover:text-danger-text">
                     <Trash2 className="size-4" strokeWidth={1.5} aria-hidden />
                   </button>
@@ -102,6 +126,7 @@ export function PriceEditor({ productId, initial }: { productId: string; initial
       </div>
       <p className="text-xs text-bone-300">{t("pricesHint")}</p>
       <p className="text-xs text-bone-300">{t("countryPricesHint")}</p>
+      <p className="text-xs text-bone-300">{t("suggestedHint")}</p>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" variant="ghost" size="sm" onClick={() => addRow("")}>
           <Plus strokeWidth={1.5} aria-hidden /> {t("addTier")}

@@ -22,7 +22,7 @@ export async function loadPricedProducts(
     .select(
       `id, sku, weight_kg, stock_qty, allow_preorder, lead_time_override_min_days, lead_time_override_max_days,
        product_translations ( locale, name ),
-       product_prices ( currency, country, min_qty, unit_net, compare_at_net )`,
+       product_prices ( * )`,
     )
     .in("id", unique)
     .eq("status", "active");

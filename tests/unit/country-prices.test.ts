@@ -55,3 +55,16 @@ describe("slugify", () => {
     expect(slugify("Котушка")).toBe("");
   });
 });
+
+describe("suggested country prices", () => {
+  it("keeps the Polish price and scales others by purchasing power within limits", async () => {
+    const { suggestedFactor, suggestedPrice } = await import("@/lib/pricing/price-levels");
+    expect(suggestedFactor("PL")).toBe(1);
+    expect(suggestedFactor("DE")).toBeCloseTo(Math.sqrt(109 / 72));
+    expect(suggestedFactor("DK")).toBe(1.3);
+    expect(suggestedFactor("UA")).toBe(0.85);
+    expect(suggestedFactor("XX")).toBeNull();
+    expect(suggestedPrice(400_00, "UA")).toBe(340_00);
+    expect(suggestedPrice(0, "DE")).toBeNull();
+  });
+});

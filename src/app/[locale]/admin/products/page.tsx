@@ -17,7 +17,7 @@ export default async function AdminProducts() {
     getFormatter(),
     createAdminClient()
       .from("products")
-      .select("id, sku, type, status, stock_qty, allow_preorder, sort_order, product_translations(locale, name), product_prices(currency, country, min_qty, unit_net)")
+      .select("id, sku, type, status, stock_qty, allow_preorder, sort_order, product_translations(locale, name), product_prices(*)")
       .order("sort_order"),
   ]);
   return (

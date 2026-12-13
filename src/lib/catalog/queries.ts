@@ -18,7 +18,7 @@ const LIST_SELECT = `
   lead_time_override_min_days, lead_time_override_max_days, sort_order, dimensions_mm,
   product_translations ( locale, name, slug, short_description ),
   product_images ( storage_path, alt, position ),
-  product_prices ( currency, country, min_qty, unit_net, compare_at_net )
+  product_prices ( * )
 ` as const;
 
 const DETAIL_SELECT = `
@@ -28,7 +28,7 @@ const DETAIL_SELECT = `
   product_translations ( locale, name, slug, short_description, description_md, in_the_box, seo_title, seo_description ),
   product_images ( storage_path, alt, position ),
   product_documents ( kind, locale, storage_path ),
-  product_prices ( currency, country, min_qty, unit_net, compare_at_net )
+  product_prices ( * )
 ` as const;
 
 type PriceRow = CountryPriceRow;

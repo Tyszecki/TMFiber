@@ -337,7 +337,9 @@
       "allCountries": "Wszystkie kraje",
       "addCountryPrice": "Dodaj cenę dla kraju",
       "countryPricesHint": "„Wszystkie kraje” to cena podstawowa, widoczna na stronie produktu. Cena dla wybranego kraju zastępuje ją, gdy klient wybierze dostawę do tego kraju (w koszyku i przy zamówieniu). Waluta wynika z kraju: Polska – PLN, pozostałe kraje – EUR.",
-      "countryPricesCount": "+ ceny dla krajów: {count}"
+      "countryPricesCount": "+ ceny dla krajów: {count}",
+      "suggested": "sugerowana: {price}",
+      "suggestedHint": "W nawiasach: cena sugerowana na podstawie poziomu cen w danym kraju (Eurostat 2024, Polska = punkt odniesienia), w granicach od −15% do +30% ceny podstawowej. To tylko podpowiedź – kliknięcie wstawia ją w pole. Dla porównania na Ukrainie: ukraiński sklep z dronami podaje ok. 19 500 UAH za szpulę 10 km i 36 500 UAH za 20 km (grudzień 2026)."
     },
     "productType": {
       "spool": "szpula",

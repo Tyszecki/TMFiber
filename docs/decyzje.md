@@ -177,3 +177,7 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   - Nowy produkt: SKU, typ i nazwa po polsku (adres strony tworzony automatycznie), zapis jako szkic.
   - Lista produktów: stan magazynu i „przedsprzedaż” do zmiany bezpośrednio w tabeli, kolumna „Na stronie” pokazuje,
     co widzi klient (Na stanie / Przedsprzedaż / Chwilowo niedostępny).
+  - Ceny sugerowane dla krajów (tylko podpowiedź w panelu, `src/lib/pricing/price-levels.ts`): cena podstawowa ×
+    √(poziom cen kraju / poziom cen Polski), w granicach −15% … +30%. Poziomy cen: Eurostat 2024 (część wartości przybliżona;
+    UA, US, CA – szacunki). Nic nie zmienia się automatycznie – właściciel sam wpisuje cenę.
+  - Kod czyta `product_prices(*)`, więc strona działa także przed wgraniem migracji; zapis cen w panelu wymaga migracji.
