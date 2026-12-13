@@ -18,6 +18,7 @@ import {
 import { getCatalog } from "@/lib/catalog/queries";
 import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
+import { showPricesToVisitor } from "@/lib/geo/visitor.server";
 import { showPrices } from "@/lib/settings/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +43,7 @@ async function ShopResults({
     getCatalog(locale),
     getPublicSettings(),
   ]);
-  const pricesShown = showPrices(settings);
+  const pricesShown = await showPricesToVisitor(settings);
   const parsed = parseShopFilters(params);
   // Without visible prices, sorting by price would reveal the price order: fall back to the default order.
   const filters =

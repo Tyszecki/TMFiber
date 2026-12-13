@@ -5,6 +5,7 @@ import { locales } from "@/i18n/routing";
 import { quoteOrder, toQuoteView, type QuoteView } from "@/lib/checkout/quote.server";
 import { cartLineSchema, checkoutSchema, countryCodeSchema, needsViesCheck } from "@/lib/checkout/schema";
 import { placeOrder, type PlaceOrderResult } from "@/lib/orders/create.server";
+import { visitorInPriceRegion } from "@/lib/geo/visitor.server";
 import { getPublicSettings } from "@/lib/settings/public";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { checkVatNumber, normalizeVatId } from "@/lib/vies";
@@ -22,6 +23,8 @@ export async function getQuoteAction(input: z.input<typeof quoteInput>): Promise
   const parsed = quoteInput.safeParse(input);
   if (!parsed.success) return null;
   const settings = await getPublicSettings();
+  // Never price a cart for visitors outside the whitelisted countries.
+  if (!(await visitorInPriceRegion(settings))) return null;
   const quote = await quoteOrder(parsed.data, settings);
   return toQuoteView(quote, parsed.data, settings);
 }
@@ -53,6 +56,7 @@ export async function placeOrderAction(raw: unknown): Promise<PlaceOrderActionRe
     for (const issue of parsed.error.issues) fieldErrors[issue.path.join(".")] ??= issue.message;
     return { ok: false, error: "validation", fieldErrors };
   }
+  if (!(await visitorInPriceRegion(await getPublicSettings()))) return { ok: false, error: "country_not_allowed" };
   let userId: string | null = null;
   try {
     const supabase = await createSupabaseServerClient();

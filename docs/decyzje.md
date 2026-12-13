@@ -213,3 +213,11 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     √(poziom cen kraju / poziom cen Polski), w granicach −15% … +30%. Poziomy cen: Eurostat 2024 (część wartości przybliżona;
     UA, US, CA – szacunki). Nic nie zmienia się automatycznie – właściciel sam wpisuje cenę.
   - Kod czyta `product_prices(*)`, więc strona działa także przed wgraniem migracji; zapis cen w panelu wymaga migracji.
+- 2026-12-13 – **Ceny tylko dla krajów z white listy** (wątek „Dodać zarządzanie produktami w panelu”):
+  - Kraj odwiedzającego z nagłówka Vercel `x-vercel-ip-country` (adres IP). Ceny widać tylko, gdy kraj jest na liście
+    „Kraje wysyłki i widocznych cen” (Ustawienia) i przełącznik „Ceny na stronie” jest włączony. Rosja i Białoruś – nigdy.
+    Chiny i inne kraje spoza listy – „Zapytaj o ofertę”, dopóki właściciel nie dopisze ich kodu w Ustawieniach.
+  - Nieznany kraj na produkcji (brak nagłówka, Tor) – bez cen. Lokalnie i w testach (bez Vercel) – jak dotąd.
+  - Ceny nie trafiają do przeglądarki spoza listy: strona główna, sklep, produkt (także dane strukturalne), wycena koszyka
+    i składanie zamówienia sprawdzają kraj po stronie serwera. Statyczna wersja strony głównej nie zawiera cen.
+  - Ograniczenie: VPN pozwala zmienić widoczny kraj – to zabezpieczenie „rozsądne”, nie absolutne.

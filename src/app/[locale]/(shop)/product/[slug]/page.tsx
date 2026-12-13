@@ -26,7 +26,8 @@ import { relatedProducts } from "@/lib/catalog/related";
 import type { ProductDetail } from "@/lib/catalog/types";
 import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
-import { showPrices, type ContactPerson } from "@/lib/settings/schema";
+import type { ContactPerson } from "@/lib/settings/schema";
+import { showPricesToVisitor } from "@/lib/geo/visitor.server";
 
 const PLACEHOLDER_SLUG = "__placeholder__";
 
@@ -131,7 +132,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
   ]);
   const currency = defaultCurrencyForLocale(locale);
   const vatRate = settings.vat.domestic_rate;
-  const pricesShown = showPrices(settings);
+  const pricesShown = await showPricesToVisitor(settings);
 
   const specRows: SpecRow[] = buildSpecRows(
     product,
@@ -201,7 +202,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
               <PurchasePanel
                 productId={product.id}
                 sku={product.sku}
-                salesEnabled={settings.salesEnabled}
+                salesEnabled={settings.salesEnabled && pricesShown}
                 tiers={pricesShown ? product.prices[currency] : []}
                 currency={currency}
                 vatRate={vatRate}

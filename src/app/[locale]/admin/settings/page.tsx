@@ -95,9 +95,13 @@ export default async function AdminSettings() {
         ), t("settings.thresholdsHint"))}
         {form("allowed_countries", t("settings.countries"), (
           <div className="grid grid-cols-3 gap-2 text-sm sm:col-span-2 sm:grid-cols-6">
-            {DEFAULT_ALLOWED_COUNTRIES.map((c) => (
+            {[...new Set([...DEFAULT_ALLOWED_COUNTRIES, ...s.allowedCountries])].map((c) => (
               <label key={c} className="flex items-center gap-2 font-mono"><input type="checkbox" name="country" value={c} defaultChecked={s.allowedCountries.includes(c)} className="accent-sand-400" /> {c}</label>
             ))}
+            <label className="col-span-3 text-sm sm:col-span-6">
+              <span className="mb-1 block text-bone-300">{t("settings.countriesExtra")}</span>
+              <input name="country_extra" placeholder="CN, CH" className={inputCls} />
+            </label>
           </div>
         ), t("settings.countriesHint"))}
         {form("shipping", t("settings.shipping"), (
