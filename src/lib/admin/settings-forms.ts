@@ -69,7 +69,7 @@ export function buildSettingValue(key: SettingsKey, get: Get, getAll: (name: str
     case "lead_time_days":
       return check(leadTimeSchema, { min: Number(get("min")), max: Number(get("max")) });
     case "allowed_countries": {
-      const codes = getAll("country").map((c) => c.toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c) && !isBlockedCountry(c));
+      const codes = [...getAll("country"), ...get("country_extra").split(/[\s,;]+/)].map((c) => c.trim().toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c) && !isBlockedCountry(c));
       return codes.length ? { ok: true, value: [...new Set(codes)] } : { ok: false, error: "allowed_countries" };
     }
     case "shipping": {

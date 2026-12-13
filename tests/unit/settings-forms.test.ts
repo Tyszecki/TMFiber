@@ -37,6 +37,10 @@ describe("settings forms", () => {
     expect(build("allowed_countries", { country: ["PL", "RU", "BY", "UA"] })).toEqual({ ok: true, value: ["PL", "UA"] });
   });
 
+  it("adds extra whitelisted countries typed as codes", () => {
+    expect(build("allowed_countries", { country: ["PL"], country_extra: "cn, CH;ru  xyz" })).toEqual({ ok: true, value: ["PL", "CN", "CH"] });
+  });
+
   it("validates lead time and VAT rates", () => {
     expect(build("lead_time_days", { min: "28", max: "21" }).ok).toBe(false);
     expect(build("lead_time_days", { min: "14", max: "21" })).toEqual({ ok: true, value: { min: 14, max: 21 } });
