@@ -42,7 +42,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                 aria-current={i === index}
                 className={cn(
                   "relative block aspect-square w-full overflow-hidden rounded border bg-graphite-800",
-                  i === index ? "border-sand-400" : "border-graphite-700 hover:border-olive-500",
+                  i === index ? "border-sand-400" : "border-graphite-700 hover:border-signal-500",
                 )}
               >
                 <Image src={img.url} alt="" fill sizes="96px" className="object-contain p-1" />

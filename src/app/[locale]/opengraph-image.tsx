@@ -24,11 +24,11 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
   const t = createTranslator({ locale, messages, namespace: "Metadata" });
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#1e2224", color: "#e9e4d6", fontFamily: "Plex", border: "1px solid #3a4044" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#07080a", color: "#e9ecef", fontFamily: "Plex", border: "1px solid #252b32" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
         <img src={`data:image/png;base64,${logo.toString("base64")}`} alt={BRAND_NAME} width={460} height={171} />
         <div style={{ display: "flex", fontSize: 60, fontWeight: 600, lineHeight: 1.15, maxWidth: 1000 }}>{t("title")}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#b9b29c", borderTop: "1px solid #3a4044", paddingTop: 24 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#9aa1a9", borderTop: "1px solid #252b32", paddingTop: 24 }}>
           <span>SPEC // 1–90 KM</span>
           <span>PL · EU · UA · NATO</span>
         </div>

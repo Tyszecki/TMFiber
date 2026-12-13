@@ -12,6 +12,7 @@ export function CartButton() {
   return (
     <Link
       href="/cart"
+      data-cart-button=""
       className="relative inline-flex size-10 items-center justify-center rounded text-bone-100 hover:bg-graphite-800"
       aria-label={t("cartCount", { count })}
     >

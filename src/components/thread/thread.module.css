@@ -1,0 +1,1451 @@
+/*
+ * Home page "Jedna nić. Zero szumu." – the owner's palette (scenario) instead of the shop tokens:
+ * colour only where there is light (the thread), everything else graphite black, grey and white.
+ *
+ * Every scene works in two modes:
+ *  - motion (default): sections are tall, the stage is pinned (sticky) and JS sets CSS variables per frame;
+ *  - reduced motion: one still frame per scene, no pinning (the variables keep their final values).
+ * Default values of the variables below are the FINAL state, so text is readable without JS too.
+ */
+
+.root {
+  --bg: #07080a;
+  --core: #f2fdff;
+  --glow: 59, 227, 255;
+  --text: #e9ecef;
+  --muted: #8a9199;
+  --amber: #ffb020;
+  --line: #20252c;
+  --panel: #0c0e12;
+  --head: 4rem;
+  --stage-h: calc(100svh - var(--head));
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.display {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.label {
+  composes: mono;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------------- Buttons (one primary per view) ---------------- */
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #39414b;
+  border-radius: 4px;
+  padding: 0.6rem 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    background-color 150ms;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: rgba(var(--glow), 0.8);
+}
+.btnPrimary {
+  composes: btn;
+  border-color: var(--core);
+  background: var(--core);
+  color: var(--bg);
+}
+.btnPrimary:hover {
+  box-shadow:
+    0 0 0 1px rgba(var(--glow), 0.9),
+    0 0 18px rgba(var(--glow), 0.55);
+}
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: #4a535e;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration-color: rgb(var(--glow));
+}
+
+/* ---------------- Scenes ---------------- */
+
+.scene {
+  position: relative;
+  /* Pinned distance in motion mode; the section is this much taller than one screen. */
+  --travel: 150svh;
+}
+
+.stage {
+  position: relative;
+  min-height: var(--stage-h);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-pin] {
+    height: calc(var(--stage-h) + var(--travel));
+  }
+  .scene[data-pin] > .stage {
+    position: sticky;
+    top: var(--head);
+    height: var(--stage-h);
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The thread in scenes without a canvas: a vertical line of light behind the content. */
+.wire {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--core);
+  box-shadow:
+    0 0 4px rgba(var(--glow), 0.9),
+    0 0 14px rgba(var(--glow), 0.45);
+  pointer-events: none;
+}
+
+/* Content blocks hide the thread where they overlap it ("the thread runs behind"). */
+.occlude {
+  position: relative;
+  background: var(--bg);
+}
+
+.container {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+.h2 {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ---------------- HUD ---------------- */
+
+.hud {
+  position: fixed;
+  inset: var(--head) 0 0 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms,
+    visibility 0s 300ms;
+}
+.hud[data-awake] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms;
+}
+
+.corner {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0 solid rgba(138, 145, 153, 0.55);
+}
+.corner:nth-child(1) {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.corner:nth-child(2) {
+  top: 0.75rem;
+  right: 0.75rem;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.corner:nth-child(3) {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+.corner:nth-child(4) {
+  bottom: 0.75rem;
+  right: 0.75rem;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.osd {
+  composes: mono;
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  max-width: calc(100% - 9rem);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: none;
+}
+.lat {
+  display: none;
+}
+@media (min-width: 30rem) {
+  .lat {
+    display: inline;
+  }
+}
+.osd b {
+  font-weight: 500;
+  color: var(--text);
+}
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: opacity 200ms;
+}
+.radio[hidden] {
+  display: none;
+}
+.radioBar {
+  position: relative;
+  width: 3.5rem;
+  height: 0.3rem;
+  background: #1a1e23;
+}
+.radioBar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--radio, 1) * 100%);
+  background: #9aa1a9;
+}
+
+.hudShop {
+  composes: mono;
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #39414b;
+  border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  background: rgba(7, 8, 10, 0.85);
+  color: var(--text);
+}
+.hudShop:hover {
+  border-color: rgba(var(--glow), 0.8);
+}
+.hudSkip {
+  composes: mono;
+  position: absolute;
+  right: 1.25rem;
+  top: 1.1rem;
+  pointer-events: auto;
+  font-size: 0.75rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hudSkip[hidden] {
+  display: none;
+}
+
+/* ---------------- Scene 0–1: noise, point, title written by the thread ---------------- */
+
+.intro {
+  --travel: 140svh;
+}
+.intro .stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Final values (reduced motion / no JS). */
+  --s0: 1;
+  --w1: 1;
+  --w2: 1;
+  --fill: 1;
+  --sub: 1;
+  --pen: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro .stage {
+    --w1: 0;
+    --w2: 0;
+    --fill: 0;
+    --sub: 0;
+  }
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #2a2d31;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+  image-rendering: pixelated;
+  transition: opacity 120ms;
+}
+.intro .stage:not([data-phase="noise"]) .noise {
+  opacity: 0;
+  visibility: hidden;
+}
+.lost {
+  composes: mono;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.35rem 0.75rem;
+  font-size: clamp(0.85rem, 0.7rem + 0.6vw, 1.15rem);
+  color: var(--amber);
+  background: rgba(7, 8, 10, 0.72);
+  animation: blink 0.9s steps(1) infinite;
+}
+.intro .stage:not([data-phase="noise"]) .lost {
+  display: none;
+}
+@keyframes blink {
+  50% {
+    color: rgba(255, 176, 32, 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noise,
+  .lost {
+    display: none;
+  }
+}
+
+.titleBlock {
+  position: relative;
+  z-index: 2;
+  padding: clamp(2rem, 8svh, 6rem) 1.25rem 1rem;
+}
+.title {
+  font-size: clamp(2.6rem, 1.2rem + 6.4vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.titleLine {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+.titleFill {
+  opacity: var(--fill);
+}
+.titleStroke {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--core);
+  filter: drop-shadow(0 0 5px rgba(var(--glow), 0.85));
+  opacity: calc(1 - var(--fill) * 0.85);
+  pointer-events: none;
+  user-select: none;
+}
+.titleLine:nth-child(1) .titleStroke {
+  clip-path: inset(-0.2em calc((1 - var(--w1)) * 100%) -0.2em -0.2em);
+}
+.titleLine:nth-child(2) .titleStroke {
+  clip-path: inset(-0.2em calc((1 - var(--w2)) * 100%) -0.2em -0.2em);
+}
+.pen {
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  background: var(--core);
+  box-shadow:
+    0 0 8px 2px rgba(var(--glow), 0.9),
+    0 0 26px 6px rgba(var(--glow), 0.4);
+  pointer-events: none;
+}
+.titleLine:nth-child(1) .pen {
+  left: calc(var(--w1) * 100%);
+  opacity: calc(var(--pen) * (1 - var(--w2)) * min(1, var(--w1) * 40));
+}
+.titleLine:nth-child(2) .pen {
+  left: calc(var(--w2) * 100%);
+  opacity: calc(var(--pen) * min(1, var(--w2) * 40));
+}
+
+.subtitle {
+  margin-top: 1.5rem;
+  opacity: var(--sub);
+  translate: 0 calc((1 - var(--sub)) * 1rem);
+}
+.ctaRow {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  opacity: var(--sub);
+  translate: 0 calc((1 - var(--sub)) * 1rem);
+}
+
+.s0 {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem 3rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s0 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--y0, 50%);
+    padding: 0 1.25rem;
+  }
+}
+.point {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--core);
+  box-shadow:
+    0 0 10px 3px rgba(var(--glow), 0.85),
+    0 0 40px 10px rgba(var(--glow), 0.3);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .point {
+    position: absolute;
+    top: -0.35rem;
+    left: 50%;
+    margin-left: -0.35rem;
+    translate: var(--wave, 0px) var(--drop, 0px);
+  }
+  .s0Text {
+    margin-top: 1.75rem;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.35);
+    box-shadow:
+      0 0 14px 5px rgba(var(--glow), 0.95),
+      0 0 60px 16px rgba(var(--glow), 0.35);
+  }
+}
+.s0Text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: var(--s0);
+}
+.s0Line {
+  font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.6rem);
+  line-height: 1.3;
+  transition: opacity 600ms ease-out;
+}
+.s0Line2 {
+  composes: s0Line;
+  font-weight: 600;
+  color: var(--core);
+}
+.scrollCue {
+  composes: mono;
+  margin-top: 1.25rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: opacity 600ms ease-out;
+}
+.scrollCue svg {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    translate: 0 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-phase="noise"] .s0Line,
+  .stage[data-phase="noise"] .scrollCue,
+  .stage[data-phase="collapse"] .s0Line,
+  .stage[data-phase="collapse"] .scrollCue,
+  .stage[data-phase="noise"] .point,
+  .stage[data-phase="collapse"] .point {
+    opacity: 0;
+    transition: none;
+  }
+  .stage[data-phase="point"] .s0Line:nth-child(1) {
+    transition-delay: 150ms;
+  }
+  .stage[data-phase="point"] .s0Line:nth-child(2) {
+    transition-delay: 850ms;
+  }
+  .stage[data-phase="point"] .scrollCue {
+    transition-delay: 1300ms;
+  }
+}
+
+/* ---------------- Shared scene parts ---------------- */
+
+.sceneHead {
+  composes: mono;
+  position: absolute;
+  z-index: 4;
+  top: 1.25rem;
+  left: 1.25rem;
+  margin: 0;
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--muted);
+}
+@media (min-width: 48rem) {
+  .sceneHead {
+    left: 2.25rem;
+    top: 1.5rem;
+  }
+}
+
+.captions {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: clamp(4.5rem, 11svh, 7rem);
+  display: grid;
+  padding-inline: 1.25rem;
+  pointer-events: none;
+}
+@media (min-width: 48rem) {
+  .captions {
+    padding-inline: 2.25rem;
+  }
+}
+.captions > * {
+  grid-area: 1 / 1;
+  align-self: end;
+  max-width: 34rem;
+  font-size: clamp(1.35rem, 1rem + 1.5vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.captionsCenter {
+  composes: captions;
+  justify-items: center;
+  text-align: center;
+}
+.captionsCenter > * {
+  max-width: 40rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .captions > [data-cap] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .captions {
+    position: relative;
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+  .captions > * {
+    align-self: flex-start;
+  }
+}
+.small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------------- Scene 2: inside the fibre ---------------- */
+
+.fibre {
+  --travel: 230svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fibre .stage,
+  .jam .stage,
+  .spool .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(36rem, var(--stage-h));
+  }
+}
+.ringLabel {
+  composes: mono;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: rgba(7, 8, 10, 0.8);
+  border-left: 1px solid rgba(var(--glow), 0.7);
+  transition: color 150ms;
+  white-space: nowrap;
+  text-transform: none;
+}
+.ringLabel b {
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.ringLabel[data-active] {
+  color: var(--text);
+  border-left-color: var(--core);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ringLabel {
+    opacity: 0;
+  }
+}
+
+/* ---------------- Scene 3: try to jam it ---------------- */
+
+.jam {
+  --travel: 240svh;
+  --jam: 0;
+  --exit: 0;
+}
+.jamTags {
+  composes: mono;
+  position: absolute;
+  z-index: 3;
+  top: 3.25rem;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text);
+  pointer-events: none;
+}
+.jamTags > :first-child {
+  opacity: calc(1 - var(--exit));
+}
+.jamTags > span:last-child {
+  justify-self: end;
+}
+.jamTags > span {
+  justify-self: start;
+  background: rgba(7, 8, 10, 0.75);
+  padding: 0.25rem 0.5rem;
+}
+@media (min-width: 48rem) {
+  .jamTags {
+    padding-inline: 2.25rem;
+  }
+}
+.jamMeter b {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--amber) calc(var(--jam) * 100%), var(--text));
+}
+.noSignal {
+  composes: mono;
+  position: absolute;
+  z-index: 3;
+  top: 46%;
+  left: 25%;
+  translate: -50% -50%;
+  font-size: clamp(0.9rem, 0.7rem + 0.8vw, 1.4rem);
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .noSignal {
+    opacity: 1 !important;
+  }
+}
+.jitter {
+  transition: text-shadow 120ms;
+}
+.jam .stage[data-jamming] .jitter {
+  text-shadow:
+    3px 0 rgba(255, 40, 80, 0.55),
+    -3px 0 rgba(40, 200, 255, 0.55);
+  animation: jitter 0.16s steps(2) infinite;
+}
+@keyframes jitter {
+  0% {
+    translate: 0 0;
+    clip-path: inset(0 0 0 0);
+  }
+  50% {
+    translate: -3px 1px;
+    clip-path: inset(12% 0 40% 0);
+  }
+}
+.captions h2,
+.captions h3 {
+  font-size: inherit;
+}
+
+/* ---------------- Scene 4: the spool ---------------- */
+
+.spool {
+  --travel: 260svh;
+}
+.params {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.param {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.25rem 0.5rem;
+  background: rgba(7, 8, 10, 0.8);
+  white-space: nowrap;
+}
+.param dt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.param dd {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .param {
+    opacity: 0;
+  }
+}
+.tip {
+  composes: mono;
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--bg);
+  background: var(--core);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+  white-space: nowrap;
+}
+.spoolTitle {
+  composes: mono;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--muted);
+}
+
+/* Odometer drums (rolling digits). */
+.drum {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: top;
+}
+.drum > span {
+  display: block;
+  white-space: pre;
+  transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.odo {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ---------------- Scene 5: 20 km over the map ---------------- */
+
+.distance {
+  --travel: 320svh;
+}
+.distanceOdo {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 2rem + 5vw, 6.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.distanceOdo small {
+  font-size: 0.4em;
+  margin-left: 0.3em;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.milestones {
+  display: grid;
+  margin-top: 0.75rem;
+  max-width: 34rem;
+}
+.milestones > * {
+  grid-area: 1 / 1;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  line-height: 1.35;
+  transition: opacity 250ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .milestones > * {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .distance .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(36rem, var(--stage-h));
+  }
+}
+.milestones b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.distanceBox {
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(7, 8, 10, 0.92) 60%, rgba(7, 8, 10, 0));
+  padding-top: 2rem;
+  max-width: 40rem;
+}
+.finePrint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* ---------------- Scene 6: choose your range ---------------- */
+
+.range > .wire {
+  bottom: auto;
+  height: var(--wire-h, 0px);
+}
+
+.range {
+  position: relative;
+  padding-block: clamp(4rem, 12svh, 8rem) clamp(3rem, 8svh, 5rem);
+  scroll-margin-top: var(--head);
+}
+.rangeHead {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+  text-align: center;
+}
+.rangeWrap {
+  position: relative;
+  margin-top: 2.5rem;
+}
+.readouts {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+@media (min-width: 48rem) {
+  .readouts {
+    grid-template-columns: 9rem 1fr;
+    gap: 2.5rem;
+  }
+}
+.readoutList {
+  display: grid;
+  gap: 1.25rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 64rem) {
+  .readoutList {
+    grid-template-columns: 1.1fr 1fr 1.3fr 1.6fr;
+  }
+}
+.readoutList dt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.readoutList dd {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.readoutList dd small {
+  font-size: 0.5em;
+  color: var(--muted);
+  font-weight: 500;
+}
+.readoutBig {
+  font-size: clamp(2.6rem, 1.8rem + 3vw, 4.5rem) !important;
+  color: var(--core);
+  text-shadow: 0 0 18px rgba(var(--glow), 0.45);
+}
+.readoutNote {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+}
+.readoutList .readoutText {
+  display: block;
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text);
+}
+.miniSpool {
+  width: 7rem;
+  height: auto;
+  justify-self: center;
+}
+.miniThread {
+  stroke: var(--core);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 3px rgba(var(--glow), 0.9));
+}
+.miniFlange {
+  fill: #0f1216;
+  stroke: #3a434d;
+}
+.miniBody {
+  fill: #161b21;
+  transition:
+    x 300ms,
+    width 300ms;
+}
+.miniWind {
+  fill: none;
+  stroke: rgba(var(--glow), 0.45);
+  stroke-width: 0.8;
+}
+
+.slider {
+  padding-block: 1.25rem 2.5rem;
+}
+.sliderInput {
+  display: block;
+  width: 100%;
+  margin-top: 0.9rem;
+  height: 2.25rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sliderInput::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--core) var(--fill), #2a3038 var(--fill));
+  box-shadow: 0 0 8px rgba(var(--glow), 0.35);
+}
+.sliderInput::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--core) var(--fill), #2a3038 var(--fill));
+}
+.sliderInput::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--core);
+  box-shadow:
+    0 0 0 1px var(--core),
+    0 0 16px 4px rgba(var(--glow), 0.6);
+}
+.sliderInput::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--core);
+  box-shadow: 0 0 16px 4px rgba(var(--glow), 0.6);
+}
+.ticks {
+  position: relative;
+  height: 1.2rem;
+  margin-top: 0.25rem;
+}
+.ticks > span {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: absolute;
+  translate: -50% 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.ticks > span[data-on] {
+  color: var(--core);
+}
+@media (max-width: 40rem) {
+  .ticks > span:nth-child(even):not([data-on]) {
+    visibility: hidden;
+  }
+}
+
+.rangeLink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.rangeLinkHalo {
+  fill: none;
+  stroke: rgba(var(--glow), 0.25);
+  stroke-width: 6;
+}
+.rangeLinkCore {
+  fill: none;
+  stroke: var(--core);
+  stroke-width: 1.5;
+}
+
+.cards {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 3rem;
+}
+@media (min-width: 64rem) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.card {
+  border: 1px solid #262c33;
+  border-radius: 4px;
+  background: var(--panel);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+.card[data-active] {
+  border-color: var(--core);
+  box-shadow: 0 0 0 1px rgba(var(--glow), 0.5), 0 0 22px rgba(var(--glow), 0.18);
+}
+.cardButton {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+.cardSpool {
+  grid-row: span 2;
+  width: 2.75rem;
+  height: auto;
+}
+.cardSpool rect,
+.cardSpool ellipse {
+  fill: #161b21;
+  stroke: #4a535e;
+}
+.card[data-active] .cardSpool rect,
+.card[data-active] .cardSpool ellipse {
+  stroke: var(--core);
+}
+.cardTitle {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.cardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+  padding-block: 1rem;
+}
+.flyer {
+  position: fixed;
+  z-index: 60;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f2fdff;
+  box-shadow:
+    0 0 8px 3px rgba(59, 227, 255, 0.9),
+    0 0 24px 6px rgba(59, 227, 255, 0.4);
+  pointer-events: none;
+}
+
+/* ---------------- Scene 7: datasheet values, trust ---------------- */
+
+.trials {
+  position: relative;
+  padding-block: clamp(4rem, 12svh, 8rem);
+}
+.tiles {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+@media (min-width: 40rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 1px solid #262c33;
+  border-radius: 4px;
+  padding: 1.25rem;
+  background: var(--panel);
+}
+.tileArt {
+  width: 100%;
+  height: 5.5rem;
+  margin-bottom: 0.5rem;
+  overflow: visible;
+}
+.tileThread {
+  fill: none;
+  stroke: var(--core);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(var(--glow), 0.9));
+}
+.tileTrack {
+  fill: #1d2228;
+}
+.tileFill {
+  fill: #9aa1a9;
+}
+.tileValue {
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tileTitle {
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.tileSig {
+  composes: mono;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.tileSig b {
+  font-weight: 500;
+  color: var(--core);
+}
+.trust {
+  display: grid;
+  gap: 0.75rem 2rem;
+  margin-top: 2.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid #1d2228;
+  border-bottom: 1px solid #1d2228;
+}
+@media (min-width: 48rem) {
+  .trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.trust li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.trust li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--core);
+  box-shadow: 0 0 6px rgba(var(--glow), 0.9);
+}
+/* Stock highlight: the amount in the gold of the TMFiber logo. */
+.trustStock {
+  color: var(--text);
+}
+.trust li.trustStock::before {
+  background: var(--color-sand-400);
+  box-shadow: 0 0 6px rgba(200, 178, 122, 0.8);
+}
+.gold {
+  display: block;
+  margin-block: 0.1rem;
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-sand-400);
+  white-space: nowrap;
+  text-decoration: underline 1px rgba(200, 178, 122, 0.6);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------------- Scene 8: connected ---------------- */
+
+.connect {
+  --travel: 110svh;
+}
+.connect .stage {
+  --say: 1;
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .connect .stage {
+    --say: 0;
+  }
+}
+.connectCol {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3svh, 2rem);
+  padding: 4rem 1.25rem 4.5rem;
+  text-align: center;
+}
+.connectLogo {
+  width: min(80vw, 34rem);
+  height: clamp(3.5rem, 12svh, 7.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 1rem + 8vw, 6.75rem);
+  letter-spacing: -0.03em;
+  color: var(--core);
+  text-shadow: 0 0 24px rgba(var(--glow), 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .connectLogo {
+    opacity: 0;
+  }
+}
+.connectText {
+  max-width: 44rem;
+  padding: 0.5rem 1rem;
+  opacity: var(--say);
+  translate: 0 calc((1 - var(--say)) * 1rem);
+}
+.connectCtas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.connectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.plugBtn {
+  min-width: 14rem;
+  min-height: 3.25rem;
+  font-size: 1.05rem;
+  background: var(--bg);
+  color: var(--text);
+  border-color: #4a535e;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    box-shadow 300ms,
+    border-color 200ms;
+}
+.plugBtn[data-connected] {
+  background: var(--core);
+  color: var(--bg);
+  border-color: var(--core);
+  box-shadow:
+    0 0 0 1px rgba(var(--glow), 0.9),
+    0 0 26px rgba(var(--glow), 0.5);
+}
+.plugLabel {
+  display: grid;
+}
+.plugLabel > span {
+  grid-area: 1 / 1;
+  transition: opacity 200ms;
+}
+.plugLabel > span:last-child {
+  opacity: 0;
+}
+.plugLabel[data-flash] > span:first-child {
+  opacity: 0;
+}
+.plugLabel[data-flash] > span:last-child {
+  opacity: 1;
+}
+
+/* Dark header and footer around the home page. */
+:global(body:has([data-thread-home])) {
+  background: #07080a;
+}
+:global(body:has([data-thread-home]) > header),
+:global(body:has([data-thread-home]) header.sticky) {
+  background: #07080a;
+  border-bottom-color: #1a1e23;
+}
+:global(body:has([data-thread-home]) footer) {
+  background: #07080a;
+  border-top-color: #1a1e23;
+}

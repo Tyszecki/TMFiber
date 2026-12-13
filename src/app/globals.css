@@ -9,19 +9,20 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-graphite-950: #14171a;
-  --color-graphite-900: #1e2224;
-  --color-graphite-800: #2b3033;
-  --color-graphite-700: #3a4044;
-  --color-olive-600: #4b5320;
-  --color-olive-500: #5e6a2b;
-  --color-olive-300: #a3ad72;
+  --color-graphite-950: #07080a;
+  --color-graphite-900: #07080a;
+  --color-graphite-800: #0f1216;
+  --color-graphite-700: #252b32;
+  /* Signal: the cyan of the light in the fibre (home page thread). */
+  --color-signal-600: #1d4b55;
+  --color-signal-500: #2b7d8c;
+  --color-signal-300: #7fdcec;
   --color-sand-400: #c8b27a;
   --color-sand-300: #d9c89d;
-  --color-bone-100: #e9e4d6;
-  --color-bone-300: #b9b29c;
+  --color-bone-100: #e9ecef;
+  --color-bone-300: #9aa1a9;
   --color-paper-50: #f4f1ea;
-  --color-ink-900: #1e2224;
+  --color-ink-900: #0b0d10;
 
   /* Status colors: base values for fills, borders and icons. */
   --color-success: #6e9a45;

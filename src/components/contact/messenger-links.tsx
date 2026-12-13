@@ -20,7 +20,7 @@ export async function MessengerLinks({ company, compact = false, className }: { 
         {links.map(({ key, url, label, Icon }) => (
           <li key={key}>
             <a href={url} target="_blank" rel="noopener noreferrer" data-track={key} className="inline-flex min-h-6 items-center gap-1.5 text-bone-100 hover:text-sand-400">
-              <Icon className="size-4 text-olive-300" strokeWidth={1.5} aria-hidden />
+              <Icon className="size-4 text-signal-300" strokeWidth={1.5} aria-hidden />
               {label}
             </a>
           </li>

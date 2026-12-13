@@ -240,7 +240,7 @@ export function CheckoutForm({ countries, buyNow }: Props) {
   const choice = (active: boolean) =>
     cn(
       "flex cursor-pointer items-start gap-3 rounded border p-4 transition-colors duration-150",
-      active ? "border-sand-400 bg-graphite-800" : "border-graphite-700 hover:border-olive-500",
+      active ? "border-sand-400 bg-graphite-800" : "border-graphite-700 hover:border-signal-500",
     );
 
   if (!lines.length) {
@@ -411,7 +411,7 @@ export function CheckoutForm({ countries, buyNow }: Props) {
             })}
 
             {business && quote?.endUserRequired ? (
-              <fieldset className="mt-6 rounded border border-olive-600 p-4">
+              <fieldset className="mt-6 rounded border border-signal-600 p-4">
                 <legend className="px-2 font-medium">{t("endUser")}</legend>
                 <p className="mb-4 text-sm text-bone-300">{t("endUserIntro")}</p>
                 <div className="grid gap-4 sm:grid-cols-2">
