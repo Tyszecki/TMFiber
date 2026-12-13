@@ -183,3 +183,8 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     „Zapytaj o szpulę X km” prowadzi do formularza hurtowego z wybraną szpulą.
   - Przy powtórnej wizycie intro z szumem jest pomijane; przy ustawieniu „ogranicz ruch” każda scena to jeden nieruchomy kadr.
   - Sekcje „Dlaczego TMFiber” i FAQ zniknęły ze strony głównej (są na stronach „O nas” i „FAQ”).
+- **13.12.2026 – kolory całej strony jak na stronie głównej.**
+  - Tło całej strony, nagłówka i stopki: `#07080A` (jak strona główna), karty `#0F1216`, linie `#252B32`.
+  - Tekst chłodniejszy (`#E9ECEF`, pomocniczy `#9AA1A9`) zamiast ciepłego beżu.
+  - Oliwkowe akcenty zastąpione niebieskim kolorem światła („signal”), złoty akcent jak w logo został.
+  - E-maile i dokumenty PDF zostają jasne (bez zmian).

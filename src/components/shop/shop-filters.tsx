@@ -122,7 +122,7 @@ export async function ShopFiltersPanel({ filters, lengths }: { filters: ShopFilt
                   query={withChange(filters, { length: active ? null : length })}
                   className={cn(
                     "flex h-10 items-center justify-center rounded border font-mono text-sm font-tabular transition-colors duration-150",
-                    active ? "border-sand-400 text-sand-400" : "border-graphite-700 text-bone-100 hover:border-olive-500",
+                    active ? "border-sand-400 text-sand-400" : "border-graphite-700 text-bone-100 hover:border-signal-500",
                   )}
                 >
                   {tCommon("lengthKm", { length })}

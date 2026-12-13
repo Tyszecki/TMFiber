@@ -58,7 +58,7 @@ export default async function SpoolGuidePage() {
             <li>{t("note3")}</li>
           </ul>
         </div>
-        <div className="h-fit rounded border border-olive-600 bg-graphite-800 p-6">
+        <div className="h-fit rounded border border-signal-600 bg-graphite-800 p-6">
           <h2 className="text-xl">{t("helpTitle")}</h2>
           <p className="mt-3 text-bone-300">{t("helpText")}</p>
           <div className="mt-6 flex flex-wrap gap-3">

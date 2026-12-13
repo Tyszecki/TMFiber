@@ -72,28 +72,28 @@ export function TrafficChart({
         <title id={titleId}>{labels.title}</title>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#3a4044" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#b9b29c">{t}</text>
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#252b32" strokeWidth={1} />
+            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#9aa1a9">{t}</text>
           </g>
         ))}
         {data.map((d, i) =>
           (i % labelEvery === 0 && n - 1 - i >= labelEvery / 2) || i === n - 1 ? (
-            <text key={d.day} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize={11} fill="#b9b29c">{fmtDay(d.day)}</text>
+            <text key={d.day} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize={11} fill="#9aa1a9">{fmtDay(d.day)}</text>
           ) : null,
         )}
         <path d={line("pageviews")} fill="none" stroke={SERIES[0]} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         <path d={line("visitors")} fill="none" stroke={SERIES[1]} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         {last ? (
           <>
-            <circle cx={x(n - 1)} cy={y(last.pageviews)} r={4} fill={SERIES[0]} stroke="#2b3033" strokeWidth={2} />
-            <circle cx={x(n - 1)} cy={y(last.visitors)} r={4} fill={SERIES[1]} stroke="#2b3033" strokeWidth={2} />
+            <circle cx={x(n - 1)} cy={y(last.pageviews)} r={4} fill={SERIES[0]} stroke="#0f1216" strokeWidth={2} />
+            <circle cx={x(n - 1)} cy={y(last.visitors)} r={4} fill={SERIES[1]} stroke="#0f1216" strokeWidth={2} />
           </>
         ) : null}
         {h && hover !== null ? (
           <g pointerEvents="none">
-            <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={H - PAD.bottom} stroke="#b9b29c" strokeWidth={1} strokeDasharray="3 3" />
-            <circle cx={x(hover)} cy={y(h.pageviews)} r={5} fill={SERIES[0]} stroke="#2b3033" strokeWidth={2} />
-            <circle cx={x(hover)} cy={y(h.visitors)} r={5} fill={SERIES[1]} stroke="#2b3033" strokeWidth={2} />
+            <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={H - PAD.bottom} stroke="#9aa1a9" strokeWidth={1} strokeDasharray="3 3" />
+            <circle cx={x(hover)} cy={y(h.pageviews)} r={5} fill={SERIES[0]} stroke="#0f1216" strokeWidth={2} />
+            <circle cx={x(hover)} cy={y(h.visitors)} r={5} fill={SERIES[1]} stroke="#0f1216" strokeWidth={2} />
           </g>
         ) : null}
       </svg>
