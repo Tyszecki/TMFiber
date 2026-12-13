@@ -39,7 +39,7 @@ select b.id, c.currency::public.currency_code, t.min_qty,
   case when c.currency = 'PLN' then round(b.pln * t.factor)::int
        else (round(b.pln / 4.25 * t.factor / 100) * 100)::int end
 from base b cross join tiers t cross join (values ('PLN'), ('EUR')) as c(currency)
-on conflict (product_id, currency, min_qty) do nothing;
+on conflict (product_id, currency, country, min_qty) do nothing;
 
 -- TEST discount (-10% on all tiers) on SP-30K to exercise "lowest price in 30 days".
 update public.product_prices pp set compare_at_net = pp.unit_net,

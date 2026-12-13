@@ -250,7 +250,7 @@
       "name": "Nazwa",
       "status": "Status",
       "stock": "Stan magazynu",
-      "price": "Cena netto (PLN, 1 szt.)",
+      "price": "Cena podstawowa netto (PLN, 1 szt.)",
       "edit": "Produkt",
       "preview": "Podgląd w sklepie",
       "basics": "Podstawowe dane",
@@ -319,7 +319,27 @@
       "allLanguages": "wszystkie języki",
       "upload": "Wyślij plik",
       "uploaded": "Plik dodany. Odśwież stronę, aby go zobaczyć.",
-      "uploadError": "Nie udało się wysłać pliku"
+      "uploadError": "Nie udało się wysłać pliku",
+      "namePl": "Nazwa po polsku",
+      "newHint": "Nowy produkt zapisuje się jako szkic (niewidoczny w sklepie). Po utworzeniu otworzy się jego karta: można tam dodać ceny, zdjęcia, parametry i tłumaczenia, a na koniec zmienić status na „aktywny”.",
+      "availability": "Na stronie",
+      "availabilityState": {
+        "in_stock": "Na stanie",
+        "preorder": "Przedsprzedaż",
+        "unavailable": "Chwilowo niedostępny"
+      },
+      "preorderShort": "przedsprzedaż",
+      "saveStock": "Zapisz",
+      "savedShort": "Zapisano",
+      "stockError": "błąd",
+      "stockHint": "Co widzi klient: gdy stan magazynu jest większy od zera – „Na stanie”. Przy zerowym stanie – „Przedsprzedaż” (jeśli zaznaczona) albo „Chwilowo niedostępny”.",
+      "country": "Kraj",
+      "allCountries": "Wszystkie kraje",
+      "addCountryPrice": "Dodaj cenę dla kraju",
+      "countryPricesHint": "„Wszystkie kraje” to cena podstawowa, widoczna na stronie produktu. Cena dla wybranego kraju zastępuje ją, gdy klient wybierze dostawę do tego kraju (w koszyku i przy zamówieniu). Waluta wynika z kraju: Polska – PLN, pozostałe kraje – EUR.",
+      "countryPricesCount": "+ ceny dla krajów: {count}",
+      "suggested": "sugerowana: {price}",
+      "suggestedHint": "W nawiasach: cena sugerowana na podstawie poziomu cen w danym kraju (Eurostat 2024, Polska = punkt odniesienia), w granicach od −15% do +30% ceny podstawowej. To tylko podpowiedź – kliknięcie wstawia ją w pole. Dla porównania na Ukrainie: ukraiński sklep z dronami podaje ok. 19 500 UAH za szpulę 10 km i 36 500 UAH za 20 km (grudzień 2026)."
     },
     "productType": {
       "spool": "szpula",
@@ -527,7 +547,17 @@
       "invalid_email": "Nieprawidłowy adres e-mail.",
       "not_found": "Nie znaleziono.",
       "invalid": "Nieprawidłowe dane.",
-      "forbidden": "Brak uprawnień."
+      "forbidden": "Brak uprawnień.",
+      "sku_invalid": "Nieprawidłowy SKU: 2–32 znaki, wielkie litery, cyfry i myślniki.",
+      "sku_taken": "Produkt z tym SKU już istnieje.",
+      "slug_taken": "Ten adres (slug) jest już używany przez inny produkt w tym języku.",
+      "invalid_prices": "Nieprawidłowe ceny – proszę sprawdzić kwoty i ilości.",
+      "duplicate_tier": "Ten sam kraj, waluta i próg ilościowy występują dwa razy.",
+      "currency_mismatch": "Waluta nie pasuje do kraju (Polska – PLN, pozostałe kraje – EUR).",
+      "country_blocked": "Do tego kraju sklep nie wysyła.",
+      "country_invalid": "Nieprawidłowy kraj.",
+      "missing_base": "Najpierw proszę ustawić cenę podstawową (wszystkie kraje).",
+      "invalid_stock": "Stan magazynu musi być liczbą całkowitą od 0."
     },
     "auditAction": {
       "admin_granted": "nadano uprawnienia administratora",
@@ -554,7 +584,8 @@
       "rfq_replied": "wysłano odpowiedź na zapytanie",
       "rfq_updated": "zmieniono zapytanie hurtowe",
       "setting_updated": "zmieniono ustawienia",
-      "withdrawal_updated": "zmieniono odstąpienie od umowy"
+      "withdrawal_updated": "zmieniono odstąpienie od umowy",
+      "product_stock_saved": "zmieniono stan magazynu"
     },
     "analytics": {
       "title": "Statystyki strony",
