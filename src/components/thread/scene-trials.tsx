@@ -107,9 +107,15 @@ export function SceneTrials() {
         </ul>
 
         <ul className={`${s.occlude} ${s.trust}`} aria-label={t("trustLabel")}>
-          {TRUST.map((k) => (
-            <li key={k}>{t(`trust.${k}`)}</li>
-          ))}
+          {TRUST.map((k) =>
+            k === "stock" ? (
+              <li key={k} className={s.trustStock}>
+                {t.rich("trust.stock", { gold: (chunks) => <strong className={s.gold}>{chunks}</strong> })}
+              </li>
+            ) : (
+              <li key={k}>{t(`trust.${k}`)}</li>
+            ),
+          )}
         </ul>
       </div>
     </section>

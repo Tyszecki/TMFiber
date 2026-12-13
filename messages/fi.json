@@ -215,7 +215,7 @@
           "poland": "Koottu Puolassa",
           "company": "Puolalainen yritys, puolalainen sopimus, ALV-lasku",
           "shipping": "Toimitus EU:hun, Ukrainaan ja Nato-maihin",
-          "stock": "Saatavilla n. 800 000 km valokuitua"
+          "stock": "Aina saatavilla n. <gold>800 000 km</gold> valokuitua"
         }
       },
       "connect": {
