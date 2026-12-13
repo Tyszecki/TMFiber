@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Fibre-optic spools and modules for unmanned systems",
-    "description": "Fibre-optic spools from 1 to 90 km and sky and ground modules for fibre-optic control of unmanned vehicles. Supplying companies, institutions and individual customers in Poland, the EU, Ukraine and NATO countries."
+    "title": "Fibre optic for FPV drones: 1–90 km spools and modules",
+    "description": "Fibre optic for FPV drones and unmanned vehicles: fibre-optic spools from 1 to 90 km plus sky and ground modules for control that radio jamming cannot reach. Polish company, VAT invoice, shipping to the EU, Ukraine and NATO countries."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -70,7 +70,8 @@
     "terms": "Terms and conditions",
     "privacy": "Privacy policy",
     "cookies": "Cookies",
-    "spoolGuide": "Spool selection"
+    "spoolGuide": "Spool selection",
+    "guides": "Guides"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "For larger quantities or unusual applications we will help choose the spool and modules.",
     "helpCtaQuote": "Request a quote",
     "helpCtaContact": "Contact"
+  },
+  "Guides": {
+    "title": "Guides",
+    "metaDescription": "Guides to fibre-optic FPV drones and unmanned vehicles: how fibre-optic control works, how to choose spool length, fibre versus radio, fibre parameters.",
+    "intro": "Practical information on controlling unmanned vehicles over optical fibre: how it works, the equipment needed, choosing spool length and technical parameters.",
+    "updated": "Updated: {date}",
+    "helpTitle": "Help with selection",
+    "helpText": "We can help choose the spool length and modules for a specific application, including wholesale orders and tenders.",
+    "ctaSpoolGuide": "Compare spools",
+    "ctaQuote": "Request a quote",
+    "moreTitle": "More guides"
   }
 }

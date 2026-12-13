@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Szpule światłowodowe i moduły do bezzałogowców",
-    "description": "Szpule światłowodowe 1–90 km oraz moduły sky i ground do sterowania bezzałogowcami przez światłowód. Sprzedaż dla firm, instytucji i klientów indywidualnych w Polsce, UE, na Ukrainie i w krajach NATO."
+    "title": "Światłowód do drona FPV: szpule 1–90 km i moduły",
+    "description": "Światłowód do dronów FPV i bezzałogowców: szpule światłowodowe od 1 do 90 km oraz moduły sky i ground do sterowania odpornego na zakłócenia radiowe. Polska firma, faktura VAT, wysyłka do UE, na Ukrainę i do krajów NATO."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -70,7 +70,8 @@
     "terms": "Regulamin",
     "privacy": "Polityka prywatności",
     "cookies": "Pliki cookies",
-    "spoolGuide": "Dobór szpuli"
+    "spoolGuide": "Dobór szpuli",
+    "guides": "Poradniki"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Przy większych ilościach lub nietypowym zastosowaniu pomożemy dobrać szpulę i moduły.",
     "helpCtaQuote": "Zapytanie ofertowe",
     "helpCtaContact": "Kontakt"
+  },
+  "Guides": {
+    "title": "Poradniki",
+    "metaDescription": "Poradniki o światłowodzie do dronów FPV i bezzałogowców: jak działa sterowanie przez światłowód, jak dobrać długość szpuli, światłowód czy radio, parametry włókna.",
+    "intro": "Praktyczne informacje o sterowaniu bezzałogowcami przez światłowód: zasada działania, potrzebny sprzęt, dobór długości szpuli i parametry techniczne.",
+    "updated": "Aktualizacja: {date}",
+    "helpTitle": "Pomoc w doborze",
+    "helpText": "Pomożemy dobrać długość szpuli i moduły do konkretnego zastosowania, także przy zamówieniach hurtowych i przetargach.",
+    "ctaSpoolGuide": "Porównanie szpul",
+    "ctaQuote": "Zapytanie ofertowe",
+    "moreTitle": "Inne poradniki"
   }
 }

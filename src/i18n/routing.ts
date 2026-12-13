@@ -124,6 +124,15 @@ export const routing = defineRouting({
       pl: "/dobor-szpuli", en: "/spool-guide", uk: "/pidbir-kotushky", de: "/spulenauswahl", fr: "/choix-bobine",
       it: "/scelta-bobina", sv: "/val-av-spole", da: "/valg-af-spole", nb: "/valg-av-spole", fi: "/kelan-valinta",
     },
+    "/guides": {
+      pl: "/poradniki", en: "/guides", uk: "/porady", de: "/ratgeber", fr: "/guides",
+      it: "/guide", sv: "/guider", da: "/guides", nb: "/guider", fi: "/oppaat",
+    },
+    "/guides/[slug]": {
+      pl: "/poradniki/[slug]", en: "/guides/[slug]", uk: "/porady/[slug]", de: "/ratgeber/[slug]",
+      fr: "/guides/[slug]", it: "/guide/[slug]", sv: "/guider/[slug]", da: "/guides/[slug]",
+      nb: "/guider/[slug]", fi: "/oppaat/[slug]",
+    },
     "/documents": {
       pl: "/dokumenty", en: "/documents", uk: "/dokumenty", de: "/dokumente", fr: "/documents",
       it: "/documenti", sv: "/dokument", da: "/dokumenter", nb: "/dokumenter", fi: "/asiakirjat",

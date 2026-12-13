@@ -42,6 +42,23 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
   };
 }
 
+/** Guide article (schema.org Article); publisher is the brand, no invented authors. */
+export function articleLd(a: { title: string; description: string; url: string; updated: string; locale: string; brand: string }) {
+  const publisher = { "@type": "Organization", name: a.brand, url: SITE_URL };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    url: a.url,
+    mainEntityOfPage: a.url,
+    inLanguage: a.locale,
+    dateModified: a.updated,
+    author: publisher,
+    publisher,
+  };
+}
+
 export function faqLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",

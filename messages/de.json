@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Glasfaserspulen und Module für unbemannte Systeme",
-    "description": "Glasfaserspulen von 1 bis 90 km sowie Sky- und Ground-Module zur Steuerung unbemannter Fahrzeuge über Glasfaser. Für Unternehmen, Behörden und Privatkunden in Polen, der EU, der Ukraine und NATO-Staaten."
+    "title": "Glasfaser für FPV-Drohnen: Spulen 1–90 km und Module",
+    "description": "Glasfaser für FPV-Drohnen und unbemannte Fahrzeuge: Glasfaserspulen von 1 bis 90 km sowie Sky- und Ground-Module für eine Steuerung ohne Funkstörungen. Polnisches Unternehmen, Rechnung mit MwSt., Versand in die EU, die Ukraine und NATO-Staaten."
   },
   "Common": {
     "skipToContent": "Zum Inhalt springen",
@@ -70,7 +70,8 @@
     "terms": "AGB",
     "privacy": "Datenschutzerklärung",
     "cookies": "Cookies",
-    "spoolGuide": "Spulenauswahl"
+    "spoolGuide": "Spulenauswahl",
+    "guides": "Ratgeber"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Bei größeren Mengen oder besonderen Anwendungen helfen wir bei der Auswahl von Spule und Modulen.",
     "helpCtaQuote": "Angebotsanfrage",
     "helpCtaContact": "Kontakt"
+  },
+  "Guides": {
+    "title": "Ratgeber",
+    "metaDescription": "Ratgeber zu Glasfaser für FPV-Drohnen und unbemannte Fahrzeuge: wie die Glasfasersteuerung funktioniert, Wahl der Spulenlänge, Glasfaser oder Funk, Faserparameter.",
+    "intro": "Praktische Informationen zur Steuerung unbemannter Fahrzeuge über Glasfaser: Funktionsprinzip, benötigte Ausrüstung, Wahl der Spulenlänge und technische Parameter.",
+    "updated": "Aktualisiert: {date}",
+    "helpTitle": "Hilfe bei der Auswahl",
+    "helpText": "Wir helfen bei der Wahl der Spulenlänge und der Module für eine konkrete Anwendung, auch bei Großbestellungen und Ausschreibungen.",
+    "ctaSpoolGuide": "Spulen vergleichen",
+    "ctaQuote": "Angebot anfragen",
+    "moreTitle": "Weitere Ratgeber"
   }
 }

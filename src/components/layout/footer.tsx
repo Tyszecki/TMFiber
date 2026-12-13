@@ -16,6 +16,7 @@ async function getCurrentYear() {
 
 const INFO_LINKS = [
   { href: "/spool-guide", key: "spoolGuide" },
+  { href: "/guides", key: "guides" },
   { href: "/shipping-and-payment", key: "shipping" },
   { href: "/returns-and-complaints", key: "returns" },
   { href: "/faq", key: "faq" },

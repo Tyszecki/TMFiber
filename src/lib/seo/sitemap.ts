@@ -4,7 +4,7 @@ import { absoluteUrl } from "./urls";
 
 /** Public, indexable pages (no account, cart, checkout or admin). */
 export const SITEMAP_PAGES = [
-  "/", "/shop", "/spool-guide", "/wholesale", "/shipping-and-payment", "/returns-and-complaints", "/faq",
+  "/", "/shop", "/spool-guide", "/guides", "/wholesale", "/shipping-and-payment", "/returns-and-complaints", "/faq",
   "/about", "/contact", "/documents", "/terms", "/privacy", "/cookies", "/withdrawal",
 ] as const;
 
@@ -17,17 +17,21 @@ function entry(urlFor: (l: AppLocale) => string, priority: number): MetadataRout
   return routing.locales.map((l) => ({ url: urlFor(l), alternates: { languages }, priority }));
 }
 
-/** Builds the sitemap from static pages and per-locale product slugs (pure; unit-tested). */
-export function buildSitemap(products: ProductSlugs[]): MetadataRoute.Sitemap {
+type SlugHref = (slug: string) => Parameters<typeof absoluteUrl>[1];
+
+/** One <url> per translated language of a slug-based page (products, guides). */
+function slugEntries(slugs: ProductSlugs, href: SlugHref, priority: number): MetadataRoute.Sitemap {
+  const locales = routing.locales.filter((l) => slugs[l]);
+  if (!locales.length) return [];
+  const languages = Object.fromEntries(locales.map((l) => [l, absoluteUrl(l, href(slugs[l]!))]));
+  languages["x-default"] = languages[routing.defaultLocale] ?? languages[locales[0]];
+  return locales.map((l) => ({ url: languages[l], alternates: { languages }, priority }));
+}
+
+/** Builds the sitemap from static pages, product slugs and guide slugs per locale (pure; unit-tested). */
+export function buildSitemap(products: ProductSlugs[], guides: ProductSlugs[] = []): MetadataRoute.Sitemap {
   const pages = SITEMAP_PAGES.flatMap((href) => entry((l) => absoluteUrl(l, href), href === "/" ? 1 : href === "/shop" ? 0.9 : 0.5));
-  const items = products.flatMap((slugs) => {
-    const locales = routing.locales.filter((l) => slugs[l]);
-    if (!locales.length) return [];
-    const languages = Object.fromEntries(
-      locales.map((l) => [l, absoluteUrl(l, { pathname: "/product/[slug]", params: { slug: slugs[l]! } })]),
-    );
-    languages["x-default"] = languages[routing.defaultLocale] ?? languages[locales[0]];
-    return locales.map((l) => ({ url: languages[l], alternates: { languages }, priority: 0.8 }));
-  });
-  return [...pages, ...items];
+  const items = products.flatMap((slugs) => slugEntries(slugs, (slug) => ({ pathname: "/product/[slug]", params: { slug } }), 0.8));
+  const articles = guides.flatMap((slugs) => slugEntries(slugs, (slug) => ({ pathname: "/guides/[slug]", params: { slug } }), 0.7));
+  return [...pages, ...items, ...articles];
 }

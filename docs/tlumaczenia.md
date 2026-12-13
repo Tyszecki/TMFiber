@@ -13,3 +13,4 @@ języki miały te same klucze i zmienne. Poniżej terminy, przy których warto p
 | odstąpienie od umowy | de „Widerruf”, fr „rétractation”, it „recesso”, sv „ångerrätt”, da „fortrydelsesret”, nb „angrerett”, fi „peruuttaminen” – sprawdzić zgodność z terminologią dyrektywy 2023/2673 w danym kraju |
 | NIP / numer VAT | w stopce pokazano lokalną nazwę z dopiskiem „NIP” – sprawdzić czytelność |
 | ścieżki URL | np. de `/kasse`, fr `/commande`, fi `/kassa` – lista w `src/i18n/routing.ts` |
+| poradniki (`content/guides`) | 6 artykułów przetłumaczonych automatycznie z polskiego – do sprawdzenia, zwłaszcza terminologia techniczna (np. „tłumienie”, „naciąg”, „budżet optyczny”) |

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Fiberoptiska spolar och moduler för obemannade system",
-    "description": "Fiberoptiska spolar på 1–90 km samt sky- och ground-moduler för styrning av obemannade farkoster via fiber. Försäljning till företag, myndigheter och privatpersoner i Polen, EU, Ukraina och Natoländer."
+    "title": "Fiberoptik för FPV-drönare: spolar 1–90 km och moduler",
+    "description": "Fiberoptik för FPV-drönare och obemannade farkoster: fiberoptiska spolar från 1 till 90 km samt sky- och ground-moduler för styrning som radiostörning inte når. Polskt företag, faktura med moms, leverans till EU, Ukraina och NATO-länder."
   },
   "Common": {
     "skipToContent": "Hoppa till innehållet",
@@ -70,7 +70,8 @@
     "terms": "Köpvillkor",
     "privacy": "Integritetspolicy",
     "cookies": "Cookies",
-    "spoolGuide": "Val av spole"
+    "spoolGuide": "Val av spole",
+    "guides": "Guider"
   },
   "Home": {
     "business": {
@@ -926,5 +927,16 @@
     "helpText": "Vid större mängder eller ovanliga användningar hjälper vi till att välja spole och moduler.",
     "helpCtaQuote": "Offertförfrågan",
     "helpCtaContact": "Kontakt"
+  },
+  "Guides": {
+    "title": "Guider",
+    "metaDescription": "Guider om fiberoptik för FPV-drönare och obemannade farkoster: hur fiberstyrning fungerar, hur man väljer spollängd, fiber eller radio, fiberns parametrar.",
+    "intro": "Praktisk information om styrning av obemannade farkoster via optisk fiber: funktionsprincip, nödvändig utrustning, val av spollängd och tekniska parametrar.",
+    "updated": "Uppdaterad: {date}",
+    "helpTitle": "Hjälp med valet",
+    "helpText": "Vi hjälper till att välja spollängd och moduler för en viss tillämpning, även vid grossistorder och upphandlingar.",
+    "ctaSpoolGuide": "Jämför spolar",
+    "ctaQuote": "Begär offert",
+    "moreTitle": "Fler guider"
   }
 }
