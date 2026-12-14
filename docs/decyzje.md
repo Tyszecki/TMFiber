@@ -221,3 +221,9 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   - Ceny nie trafiają do przeglądarki spoza listy: strona główna, sklep, produkt (także dane strukturalne), wycena koszyka
     i składanie zamówienia sprawdzają kraj po stronie serwera. Statyczna wersja strony głównej nie zawiera cen.
   - Ograniczenie: VPN pozwala zmienić widoczny kraj – to zabezpieczenie „rozsądne”, nie absolutne.
+- 2026-12-14 – **Liczba dostępnych sztuk zawsze widoczna** (wątek „Pokazać dostępność szpul na stronie”):
+  - Karta produktu w sklepie, strona produktu i suwak na stronie głównej pokazują „Dostępne: N szpul”
+    (moduły i inne produkty: „Dostępne: N szt.”), niezależnie od tego, czy sprzedaż jest włączona.
+  - Źródło: pole „Stan magazynowy” (`stock_qty`) w panelu admina – bez nowej migracji. Przy 0 pokazujemy „Dostępne: 0 szpul”
+    (obok nadal plakietka „Przedsprzedaż” / „Chwilowo niedostępny”).
+  - Po opłaceniu zamówienia stan maleje, a pamięć podręczna katalogu jest odświeżana, żeby liczba na stronie była aktualna.

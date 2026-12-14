@@ -305,7 +305,9 @@
     "preorderShipping": "Wysyłka szacowana: {from}–{to}",
     "preorderShippingDays": "Wysyłka szacowana w ciągu {min}–{max} dni od płatności",
     "unavailable": "Chwilowo niedostępny",
-    "unavailableHint": "Prosimy o kontakt w sprawie terminu dostawy."
+    "unavailableHint": "Prosimy o kontakt w sprawie terminu dostawy.",
+    "stockSpools": "Dostępne: {count, plural, one {# szpula} few {# szpule} many {# szpul} other {# szpuli}}",
+    "stockUnits": "Dostępne: {count} szt."
   },
   "Product": {
     "breadcrumb": "Ścieżka nawigacji",

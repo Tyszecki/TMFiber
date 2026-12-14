@@ -59,6 +59,8 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
       : availability.kind === "preorder"
         ? `${tA("preorder")}. ${tA("preorderShippingDays", availability.leadTime)}`
         : tA("unavailable");
+  // Units in stock are always shown, whatever the availability state.
+  const stockText = spool ? tA("stockSpools", { count: Math.max(0, spool.stockQty) }) : null;
 
   // Odometer readouts.
   const kmRef = useRef<HTMLSpanElement>(null);
@@ -163,7 +165,7 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
               </div>
               <div>
                 <dt>{t("availability")}</dt>
-                <dd className={s.readoutText}>{availabilityText ?? "–"}</dd>
+                <dd className={s.readoutText}>{availabilityText ? `${availabilityText}. ${stockText}` : "–"}</dd>
               </div>
             </dl>
           </div>

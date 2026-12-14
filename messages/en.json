@@ -305,7 +305,9 @@
     "preorderShipping": "Estimated dispatch: {from}–{to}",
     "preorderShippingDays": "Estimated dispatch within {min}–{max} days of payment",
     "unavailable": "Temporarily unavailable",
-    "unavailableHint": "Please contact us about the delivery date."
+    "unavailableHint": "Please contact us about the delivery date.",
+    "stockSpools": "Available: {count, plural, one {# spool} other {# spools}}",
+    "stockUnits": "Available: {count, plural, one {# unit} other {# units}}"
   },
   "Product": {
     "breadcrumb": "Breadcrumb",

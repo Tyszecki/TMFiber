@@ -305,7 +305,9 @@
     "preorderShipping": "Expédition estimée : {from}–{to}",
     "preorderShippingDays": "Expédition estimée sous {min} à {max} jours après le paiement",
     "unavailable": "Temporairement indisponible",
-    "unavailableHint": "Contactez-nous pour connaître le délai de livraison."
+    "unavailableHint": "Contactez-nous pour connaître le délai de livraison.",
+    "stockSpools": "Disponible : {count, plural, one {# bobine} other {# bobines}}",
+    "stockUnits": "Disponible : {count, plural, one {# unité} other {# unités}}"
   },
   "Product": {
     "breadcrumb": "Fil d’Ariane",

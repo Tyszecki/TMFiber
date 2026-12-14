@@ -305,7 +305,9 @@
     "preorderShipping": "Beräknad avsändning: {from}–{to}",
     "preorderShippingDays": "Beräknad avsändning inom {min}–{max} dagar efter betalning",
     "unavailable": "Tillfälligt slut",
-    "unavailableHint": "Kontakta oss om leveranstiden."
+    "unavailableHint": "Kontakta oss om leveranstiden.",
+    "stockSpools": "Tillgängligt: {count, plural, one {# spole} other {# spolar}}",
+    "stockUnits": "Tillgängligt: {count} st."
   },
   "Product": {
     "breadcrumb": "Brödsmulor",

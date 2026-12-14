@@ -1,4 +1,6 @@
 import "server-only";
+import { revalidateTag } from "next/cache";
+import { CATALOG_CACHE_TAG } from "@/lib/catalog/queries";
 import { composeCustomerEmail, type OrderWithItems } from "@/lib/email/order-emails";
 import { sendEmail } from "@/lib/email/send";
 import { fakturowniaFromEnv } from "@/lib/invoices/fakturownia";
@@ -41,6 +43,13 @@ export async function markOrderPaid(orderId: string, opts: { paymentIntentId?: s
   });
   if (statusError) throw new Error(`set_order_status: ${statusError.message}`);
   await supabase.rpc("consume_order_stock", { p_order_id: orderId });
+  // The storefront shows units in stock, so cached catalog data must refresh after a sale.
+  // Never let a cache refresh problem stop the e-mails and the invoice below.
+  try {
+    revalidateTag(CATALOG_CACHE_TAG, "max");
+  } catch (e) {
+    console.error("revalidate catalog after payment failed", e);
+  }
 
   const order = await loadOrder({ id: orderId });
   if (!order) return { alreadyPaid: false as const };

@@ -305,7 +305,9 @@
     "preorderShipping": "Voraussichtlicher Versand: {from}–{to}",
     "preorderShippingDays": "Voraussichtlicher Versand {min}–{max} Tage nach Zahlungseingang",
     "unavailable": "Vorübergehend nicht verfügbar",
-    "unavailableHint": "Bitte kontaktieren Sie uns zum Liefertermin."
+    "unavailableHint": "Bitte kontaktieren Sie uns zum Liefertermin.",
+    "stockSpools": "Verfügbar: {count, plural, one {# Spule} other {# Spulen}}",
+    "stockUnits": "Verfügbar: {count} Stück"
   },
   "Product": {
     "breadcrumb": "Brotkrumennavigation",

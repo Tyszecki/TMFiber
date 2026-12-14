@@ -305,7 +305,9 @@
     "preorderShipping": "Arvioitu lähetys: {from}–{to}",
     "preorderShippingDays": "Arvioitu lähetys {min}–{max} päivän kuluessa maksusta",
     "unavailable": "Tilapäisesti loppu",
-    "unavailableHint": "Ota yhteyttä toimitusajan selvittämiseksi."
+    "unavailableHint": "Ota yhteyttä toimitusajan selvittämiseksi.",
+    "stockSpools": "Saatavilla: {count, plural, one {# kela} other {# kelaa}}",
+    "stockUnits": "Saatavilla: {count} kpl"
   },
   "Product": {
     "breadcrumb": "Murupolku",

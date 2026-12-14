@@ -305,7 +305,9 @@
     "preorderShipping": "Орієнтовне відправлення: {from}–{to}",
     "preorderShippingDays": "Орієнтовне відправлення протягом {min}–{max} днів після оплати",
     "unavailable": "Тимчасово недоступний",
-    "unavailableHint": "Зв'яжіться з нами щодо терміну постачання."
+    "unavailableHint": "Зв'яжіться з нами щодо терміну постачання.",
+    "stockSpools": "Доступно: {count, plural, one {# котушка} few {# котушки} many {# котушок} other {# котушки}}",
+    "stockUnits": "Доступно: {count} шт."
   },
   "Product": {
     "breadcrumb": "Навігаційний ланцюжок",
