@@ -6,12 +6,14 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useBuyerType } from "@/lib/buyer-type";
+import type { ProductType } from "@/lib/catalog/types";
 import { track } from "@/components/analytics/tracker";
 import { addToCart } from "@/lib/cart/cart-store";
 import { getAvailability, type LeadTimeDays } from "@/lib/lead-time";
 import { grossFromNet, toMajor, type Currency } from "@/lib/pricing/money";
 import { pickTier, type PriceTier } from "@/lib/pricing/tiers";
 import { AvailabilityLine } from "./availability-line";
+import { StockCount } from "./stock-count";
 import { BuyerTypeToggle } from "./buyer-type-toggle";
 import { PriceDisplay } from "./price-display";
 import { TierTable } from "./tier-table";
@@ -26,6 +28,7 @@ type Props = {
   vatRate: number;
   lowest30d: number | null;
   stockQty: number;
+  productType: ProductType;
   allowPreorder: boolean;
   leadTimeOverride: LeadTimeDays | null;
   defaultLeadTime: LeadTimeDays;
@@ -82,7 +85,10 @@ export function PurchasePanel(props: Props) {
         qty={qty}
       />
 
-      <AvailabilityLine {...props} qty={qty} />
+      <div className="space-y-2">
+        <AvailabilityLine {...props} qty={qty} />
+        <StockCount stockQty={props.stockQty} type={props.productType} />
+      </div>
 
       <div>
         <label htmlFor={qtyId} className="mb-1.5 block text-sm font-medium">

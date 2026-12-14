@@ -305,7 +305,9 @@
     "preorderShipping": "Forventet afsendelse: {from}–{to}",
     "preorderShippingDays": "Forventet afsendelse inden for {min}–{max} dage efter betaling",
     "unavailable": "Midlertidigt udsolgt",
-    "unavailableHint": "Kontakt os om leveringstiden."
+    "unavailableHint": "Kontakt os om leveringstiden.",
+    "stockSpools": "Tilgængelig: {count, plural, one {# spole} other {# spoler}}",
+    "stockUnits": "Tilgængelig: {count} stk."
   },
   "Product": {
     "breadcrumb": "Brødkrumme",

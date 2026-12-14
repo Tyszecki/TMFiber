@@ -208,6 +208,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
                 vatRate={vatRate}
                 lowest30d={pricesShown ? product.lowestPrice30d[currency] : null}
                 stockQty={product.stockQty}
+                productType={product.type}
                 allowPreorder={product.allowPreorder}
                 leadTimeOverride={product.leadTimeOverride}
                 defaultLeadTime={settings.leadTimeDays}

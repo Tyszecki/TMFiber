@@ -305,7 +305,9 @@
     "preorderShipping": "Forventet sending: {from}–{to}",
     "preorderShippingDays": "Forventet sending innen {min}–{max} dager etter betaling",
     "unavailable": "Midlertidig utsolgt",
-    "unavailableHint": "Kontakt oss om leveringstiden."
+    "unavailableHint": "Kontakt oss om leveringstiden.",
+    "stockSpools": "Tilgjengelig: {count, plural, one {# spole} other {# spoler}}",
+    "stockUnits": "Tilgjengelig: {count} stk."
   },
   "Product": {
     "breadcrumb": "Brødsmulesti",

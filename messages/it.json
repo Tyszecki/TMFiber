@@ -305,7 +305,9 @@
     "preorderShipping": "Spedizione stimata: {from}–{to}",
     "preorderShippingDays": "Spedizione stimata entro {min}–{max} giorni dal pagamento",
     "unavailable": "Temporaneamente non disponibile",
-    "unavailableHint": "Contattateci per conoscere i tempi di consegna."
+    "unavailableHint": "Contattateci per conoscere i tempi di consegna.",
+    "stockSpools": "Disponibili: {count, plural, one {# bobina} other {# bobine}}",
+    "stockUnits": "Disponibili: {count, plural, one {# pezzo} other {# pezzi}}"
   },
   "Product": {
     "breadcrumb": "Percorso di navigazione",

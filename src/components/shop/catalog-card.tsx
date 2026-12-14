@@ -5,6 +5,7 @@ import type { CatalogProduct } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/pricing/money";
 import { ProductCard } from "@/components/product/product-card";
 import { PriceDisplay } from "@/components/product/price-display";
+import { StockCount } from "@/components/product/stock-count";
 import { POPULAR_SPOOL_LENGTHS_KM } from "@/lib/catalog-constants";
 
 export async function CatalogCard({
@@ -54,6 +55,7 @@ export async function CatalogCard({
       )}
       price={<PriceDisplay tiers={showPrice ? product.prices[currency] : []} currency={currency} vatRate={vatRate} />}
     >
+      <StockCount stockQty={product.stockQty} type={product.type} />
       {product.shortDescription ? <p className="line-clamp-2 text-sm text-bone-300">{product.shortDescription}</p> : null}
     </ProductCard>
   );
