@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Spulen vergleichen",
     "ctaQuote": "Angebot anfragen",
     "moreTitle": "Weitere Ratgeber"
+  },
+  "Consent": {
+    "title": "Cookies",
+    "text": "Mit Ihrer Einwilligung verwenden wir Google Analytics, um die Nutzung des Shops auszuwerten. Ohne Einwilligung funktioniert der Shop genauso.",
+    "policyLink": "Cookie-Richtlinie",
+    "accept": "Statistiken akzeptieren",
+    "reject": "Ablehnen",
+    "settings": "Cookie-Einstellungen",
+    "currentGranted": "Derzeit: Google-Analytics-Statistiken aktiviert.",
+    "currentDenied": "Derzeit: Google-Analytics-Statistiken deaktiviert."
   }
 }

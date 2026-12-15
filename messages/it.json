@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Confronta le bobine",
     "ctaQuote": "Richiedi un preventivo",
     "moreTitle": "Altre guide"
+  },
+  "Consent": {
+    "title": "Cookie",
+    "text": "Con il vostro consenso utilizziamo Google Analytics per capire come viene usato il negozio. Senza consenso il negozio funziona allo stesso modo.",
+    "policyLink": "Informativa sui cookie",
+    "accept": "Accetto le statistiche",
+    "reject": "Rifiuto",
+    "settings": "Impostazioni cookie",
+    "currentGranted": "Attualmente: statistiche Google Analytics attive.",
+    "currentDenied": "Attualmente: statistiche Google Analytics disattivate."
   }
 }

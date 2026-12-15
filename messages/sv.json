@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Jämför spolar",
     "ctaQuote": "Begär offert",
     "moreTitle": "Fler guider"
+  },
+  "Consent": {
+    "title": "Kakor",
+    "text": "Med ditt samtycke använder vi Google Analytics för att förstå hur butiken används. Butiken fungerar likadant utan samtycke.",
+    "policyLink": "Kakpolicy",
+    "accept": "Godkänn statistik",
+    "reject": "Avvisa",
+    "settings": "Kakinställningar",
+    "currentGranted": "Just nu: Google Analytics-statistik är på.",
+    "currentDenied": "Just nu: Google Analytics-statistik är av."
   }
 }

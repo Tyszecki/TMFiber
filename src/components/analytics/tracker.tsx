@@ -30,6 +30,12 @@ function send(payload: Record<string, string | undefined>) {
 /** Records a shop event (add to cart, enquiry sent, ...) for the admin statistics. */
 export function track(name: EventName) {
   send({ kind: "event", name });
+  // Also to Google Analytics, but only when the visitor accepted statistics cookies (gtag is defined then).
+  try {
+    window.gtag?.("event", name);
+  } catch {
+    // statistics must never break the shop
+  }
 }
 
 /**

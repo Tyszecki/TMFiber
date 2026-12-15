@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Vertaa keloja",
     "ctaQuote": "Pyydä tarjous",
     "moreTitle": "Lisää oppaita"
+  },
+  "Consent": {
+    "title": "Evästeet",
+    "text": "Suostumuksellasi käytämme Google Analyticsia ymmärtääksemme, miten kauppaa käytetään. Kauppa toimii samoin ilman suostumusta.",
+    "policyLink": "Evästekäytäntö",
+    "accept": "Hyväksy tilastot",
+    "reject": "Hylkää",
+    "settings": "Evästeasetukset",
+    "currentGranted": "Nyt: Google Analytics -tilastot käytössä.",
+    "currentDenied": "Nyt: Google Analytics -tilastot pois käytöstä."
   }
 }
