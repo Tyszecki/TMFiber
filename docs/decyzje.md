@@ -228,3 +228,13 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
     (`cookie-consent:v1`), zmiana w stopce „Ustawienia cookies”; wycofanie zgody usuwa cookies `_ga*`.
   - Wyłączone sygnały Google i personalizacja reklam. Tylko sklep, nie panel admina. Zdarzenia sklepu (`track()`, np.
     `add_to_cart`, `rfq_submit`) trafiają też do GA, gdy jest zgoda. Statystyki bez cookies w panelu admina działają dalej.
+
+## Ceny zakupu, marże, dane firmy (16.12.2026)
+- Ceny zakupu w osobnej tabeli `product_costs` (dostęp tylko dla serwera, bez polityk RLS dla przeglądarki). Repozytorium jest
+  publiczne, więc same kwoty od dostawcy nie są w migracjach – wpisuje je plik SQL z plików projektu albo panel.
+- Marża = cena sprzedaży netto − (cena zakupu USD × kurs USD/PLN + koszty dodatkowe). Kursy w ustawieniu `exchange_rates`
+  (niepubliczne), domyślnie średni kurs NBP z tabeli A. Suwak: od połowy kosztu do 5× kosztu, krok 1 zł.
+- Puste pola firmy (NIP) nie są pokazywane w stopce ani na stronie kontaktu (wcześniej „TODO”).
+- TMFiber (Sopot) jako importer i podmiot odpowiedzialny w UE (GPSR) – potwierdzone przez właściciela. Producent: do uzupełnienia.
+- Z odpowiedzi dostawcy na stronę trafiły tylko: kod HS szpul, warunki przechowywania i protokół OTDR na życzenie.
+  Ceny zakupu, MOQ, warunki płatności, gwarancja dostawcy i dane bankowe – nie są publikowane.

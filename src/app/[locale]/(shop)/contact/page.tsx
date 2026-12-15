@@ -26,11 +26,12 @@ export default async function ContactPage() {
   ]);
   const c = settings.company;
   const todo = `TODO – ${tc("todo")}`;
-  const rows: [string, React.ReactNode][] = [
-    [tf("companyName"), c.legal_name ?? todo],
-    [tf("address"), c.address ? `${c.address.street}, ${c.address.postal_code} ${c.address.city}` : todo],
-    [tf("vatId"), c.vat_id ?? todo],
-    [tf("email"), c.email ? <a href={`mailto:${c.email}`} className="text-sand-400 underline underline-offset-4">{c.email}</a> : todo],
+  // Empty company fields (e.g. no VAT number yet) are left out instead of showing a placeholder.
+  const allRows: [string, React.ReactNode][] = [
+    [tf("companyName"), c.legal_name],
+    [tf("address"), c.address ? `${c.address.street}, ${c.address.postal_code} ${c.address.city}` : null],
+    [tf("vatId"), c.vat_id],
+    [tf("email"), c.email ? <a href={`mailto:${c.email}`} className="text-sand-400 underline underline-offset-4">{c.email}</a> : null],
     [
       tf("phone"),
       c.phones.length
@@ -42,6 +43,7 @@ export default async function ContactPage() {
         : todo,
     ],
   ];
+  const rows = allRows.filter(([, value]) => value != null && value !== "");
   return (
     <InfoPage label="CONTACT // 01" title={tp("contact")} intro={t("intro")}>
       <InfoSection id="details" title={t("detailsTitle")}>

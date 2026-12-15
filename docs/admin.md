@@ -43,6 +43,15 @@ Panel widzą tylko konta z rolą administratora – inni widzą stronę „nie z
 - **Specyfikacja i GPSR**: parametry techniczne, producent, podmiot odpowiedzialny w UE, ostrzeżenia bezpieczeństwa.
 - **Zdjęcia i dokumenty**: wyślij plik; kolejność zdjęć zmieniasz strzałkami.
 
+## Ceny i marże
+- Zakładka **Ceny i marże**: wszystkie produkty na jednej stronie. Dla każdego: cena zakupu od dostawcy (USD za sztukę),
+  koszty dodatkowe (zł za sztukę: transport, cło, opakowanie), moja cena netto w zł i **suwak**, który ją podnosi
+  lub obniża. Obok widać **marżę na czysto** (cena netto minus koszt) w złotych i w procentach. VAT nie jest wliczany do marży.
+- Na górze kursy walut: przycisk „Pobierz aktualne kursy NBP” albo wpisanie ręczne. Koszt w zł = cena USD × kurs USD + koszty dodatkowe.
+- „Zapisz” ustawia cenę podstawową (1 szt., wszystkie kraje) w PLN i – jeśli zaznaczone – w EUR przeliczoną kursem
+  i zaokrągloną do pełnych euro. Ceny dla poszczególnych krajów i progi ilościowe zostają bez zmian (karta produktu).
+- Ceny zakupu widzi tylko serwer panelu – nie trafiają na stronę ani do przeglądarki klienta.
+
 ## Zapytania hurtowe i odstąpienia
 - **Zapytania hurtowe**: odpowiedz bezpośrednio z panelu (e-mail w szacie sklepu), zmieniaj status.
 - **Odstąpienia**: sprawdź pozycje, po otrzymaniu towaru ustaw „towar odebrany”, zrób zwrot pieniędzy w zamówieniu,

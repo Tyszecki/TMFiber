@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { AdminMessages } from "@/lib/admin/i18n";
 
 type Values = Record<string, string | number>;
-type AdminNs = "common" | "products";
+type AdminNs = "common" | "products" | "margins";
 type Keys<N extends AdminNs> = Leaves<AdminMessages["Admin"][N]>;
 type Leaves<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Leaves<T[K], `${P}${K}.`>;

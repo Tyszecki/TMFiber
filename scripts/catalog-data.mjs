@@ -47,12 +47,31 @@ const SPOOL_LABELS = {
   colour: { pl: "Kolor włókna", en: "Fibre colour", uk: "Колір волокна", de: "Faserfarbe", fr: "Couleur de la fibre", it: "Colore della fibra", sv: "Fiberfärg", da: "Fiberfarve", nb: "Fiberfarge", fi: "Kuidun väri" },
   temperature: { pl: "Temperatura pracy", en: "Operating temperature", uk: "Робоча температура", de: "Betriebstemperatur", fr: "Température de fonctionnement", it: "Temperatura di esercizio", sv: "Drifttemperatur", da: "Driftstemperatur", nb: "Driftstemperatur", fi: "Käyttölämpötila" },
   housing: { pl: "Obudowa szpuli", en: "Spool housing", uk: "Корпус котушки", de: "Spulengehäuse", fr: "Boîtier de la bobine", it: "Alloggiamento della bobina", sv: "Spolhus", da: "Spolehus", nb: "Spolehus", fi: "Kelan kotelo" },
+  storage: { pl: "Przechowywanie", en: "Storage", uk: "Зберігання", de: "Lagerung", fr: "Stockage", it: "Conservazione", sv: "Förvaring", da: "Opbevaring", nb: "Oppbevaring", fi: "Säilytys" },
   assembly: { pl: "Montaż", en: "Assembly", uk: "Складання", de: "Montage", fr: "Assemblage", it: "Assemblaggio", sv: "Montering", da: "Montering", nb: "Montering", fi: "Kokoonpano" },
 };
 const TYPICAL = { pl: "typowo", en: "typical", uk: "типово", de: "typisch", fr: "typique", it: "tipico", sv: "typiskt", da: "typisk", nb: "typisk", fi: "tyypillinen" };
 const SHEATH = { pl: "kevlar / PVC / żywica / tusz", en: "Kevlar / PVC / resin / ink", uk: "кевлар / ПВХ / смола / фарба", de: "Kevlar / PVC / Harz / Tinte", fr: "Kevlar / PVC / résine / encre", it: "Kevlar / PVC / resina / inchiostro", sv: "kevlar / PVC / harts / bläck", da: "kevlar / PVC / harpiks / blæk", nb: "kevlar / PVC / harpiks / blekk", fi: "kevlar / PVC / hartsi / muste" };
 const COLOUR = { pl: "bezbarwny, przezroczysty", en: "colourless, transparent", uk: "безбарвне, прозоре", de: "farblos, transparent", fr: "incolore, transparente", it: "incolore, trasparente", sv: "färglös, transparent", da: "farveløs, transparent", nb: "fargeløs, transparent", fi: "väritön, läpinäkyvä" };
 const ABS_BLACK = { pl: "ABS, czarna", en: "ABS, black", uk: "ABS, чорний", de: "ABS, schwarz", fr: "ABS, noir", it: "ABS, nero", sv: "ABS, svart", da: "ABS, sort", nb: "ABS, svart", fi: "ABS, musta" };
+// Supplier answers of 2026-12 (storage conditions, OTDR report per spool on request).
+export const STORAGE = { pl: "w ciemnym miejscu, 10–30 °C", en: "in a dark place, 10–30 °C", uk: "у темному місці, 10–30 °C", de: "dunkel, bei 10–30 °C", fr: "à l’abri de la lumière, 10–30 °C", it: "al buio, 10–30 °C", sv: "mörkt, 10–30 °C", da: "mørkt, 10–30 °C", nb: "mørkt, 10–30 °C", fi: "pimeässä, 10–30 °C" };
+/** Paragraph appended to every spool description (before "Assembled in Poland"). */
+export const SPOOL_TEST_NOTE = {
+  pl: "Na życzenie do szpuli dołączany jest protokół pomiaru OTDR (długość i tłumienność). Szpule należy przechowywać w ciemnym miejscu w temperaturze 10–30 °C, a przed użyciem zaleca się sprawdzenie łącza miernikiem mocy optycznej.",
+  en: "An OTDR test report (length and attenuation) is available for each spool on request. Store spools in a dark place at 10–30 °C; checking the link with an optical power meter before use is recommended.",
+  uk: "На запит до котушки додається протокол вимірювання OTDR (довжина та загасання). Котушки слід зберігати в темному місці за температури 10–30 °C, а перед використанням рекомендується перевірити лінію вимірювачем оптичної потужності.",
+  de: "Auf Wunsch liegt jeder Spule ein OTDR-Messprotokoll (Länge und Dämpfung) bei. Spulen dunkel bei 10–30 °C lagern; vor dem Einsatz wird eine Prüfung der Verbindung mit einem optischen Leistungsmesser empfohlen.",
+  fr: "Sur demande, un rapport de mesure OTDR (longueur et atténuation) est fourni avec chaque bobine. Stocker les bobines à l’abri de la lumière entre 10 et 30 °C ; il est recommandé de vérifier la liaison avec un wattmètre optique avant utilisation.",
+  it: "Su richiesta, ogni bobina è accompagnata da un rapporto di misura OTDR (lunghezza e attenuazione). Conservare le bobine al buio a 10–30 °C; prima dell’uso si consiglia di verificare il collegamento con un misuratore di potenza ottica.",
+  sv: "På begäran medföljer ett OTDR-mätprotokoll (längd och dämpning) varje spole. Förvara spolarna mörkt vid 10–30 °C; före användning rekommenderas en kontroll av länken med en optisk effektmätare.",
+  da: "På anmodning medfølger en OTDR-måleprotokol (længde og dæmpning) til hver spole. Opbevar spolerne mørkt ved 10–30 °C; før brug anbefales det at kontrollere forbindelsen med en optisk effektmåler.",
+  nb: "På forespørsel følger en OTDR-måleprotokoll (lengde og demping) med hver spole. Oppbevar spolene mørkt ved 10–30 °C; før bruk anbefales det å kontrollere forbindelsen med en optisk effektmåler.",
+  fi: "Pyynnöstä kelan mukana toimitetaan OTDR-mittauspöytäkirja (pituus ja vaimennus). Kelat säilytetään pimeässä 10–30 °C:n lämpötilassa, ja ennen käyttöä yhteys on suositeltavaa tarkistaa optisella tehomittarilla.",
+};
+/** Customs tariff code of the spools (supplier, 2026-12). */
+export const SPOOL_HS_CODE = "8544700000";
+
 export const POLAND = { pl: "Polska", en: "Poland", uk: "Польща", de: "Polen", fr: "Pologne", it: "Polonia", sv: "Polen", da: "Polen", nb: "Polen", fi: "Puola" };
 
 export function spoolSpecs(km) {
@@ -72,6 +91,7 @@ export function spoolSpecs(km) {
     row("colour", COLOUR),
     row("temperature", "−40 °C … +85 °C"),
     ...(s.noShellInfo ? [] : [row("housing", ABS_BLACK)]),
+    row("storage", STORAGE),
     row("assembly", POLAND),
   ];
 }
@@ -254,3 +274,10 @@ export const CASE = {
     { file: "Set_3DPrint_TMFiber.jpg", alt: { pl: "Komplet obudów Spool Case dla szpul różnej długości", en: "Set of Spool Case cases for spools of different lengths" } },
   ],
 };
+
+/** Spool description with the test/storage note inserted before the last paragraph ("Assembled in Poland"). */
+export function spoolBody(locale, km) {
+  const body = SPOOL_TEXT[locale](km).body;
+  const i = body.lastIndexOf("\n\n");
+  return `${body.slice(0, i)}\n\n${SPOOL_TEST_NOTE[locale]}${body.slice(i)}`;
+}

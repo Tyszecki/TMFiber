@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ActionForm, inputCls, textareaCls } from "@/components/admin/action-form";
 import { AdminPageTitle, Card } from "@/components/admin/admin-shell";
 import { FileUploader, PriceEditor, SpecsGpsrEditor } from "@/components/admin/product-editors";
+import { MarginEditor } from "@/components/admin/margin-editor";
+import { basePrice, loadMarginData } from "@/lib/admin/margins.server";
 import { Link } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { LOCALE_ENDONYMS } from "@/i18n/locale-names";
@@ -34,7 +36,8 @@ export default async function AdminProduct({ params }: PageProps<"/[locale]/admi
     .eq("id", id)
     .maybeSingle();
   if (!p) notFound();
-  const t = await adminT();
+  const [t, { rates, costs }] = await Promise.all([adminT(), loadMarginData()]);
+  const cost = costs.get(p.id);
   const dims = (p.dimensions_mm ?? {}) as Record<string, number>;
   const plSlug = p.product_translations.find((tr) => tr.locale === "pl")?.slug;
   const images = [...p.product_images].sort((a, b) => a.position - b.position);
@@ -76,7 +79,23 @@ export default async function AdminProduct({ params }: PageProps<"/[locale]/admi
         </Card>
 
         <Card title={t("products.prices")}>
+          <div className="mb-6 border-b border-graphite-700 pb-6">
+            <h3 className="tech-label mb-3">{t("margins.title")}</h3>
+            <MarginEditor
+              productId={p.id}
+              purchaseUsd={cost?.purchase_usd ?? null}
+              extraCostPln={cost?.extra_cost_pln ?? 0}
+              salePln={basePrice(p.product_prices, "PLN")}
+              saleEur={basePrice(p.product_prices, "EUR")}
+              usdPln={rates.USD_PLN}
+              eurPln={rates.EUR_PLN}
+            />
+            <p className="mt-3 text-xs text-bone-300">
+              <Link href="/admin/prices" className="underline underline-offset-4">{t("margins.productPageHint")}</Link>
+            </p>
+          </div>
           <PriceEditor
+            key={p.product_prices.map((r) => `${r.id}:${r.unit_net}`).join(",")}
             productId={p.id}
             initial={[...p.product_prices]
               .sort((a, b) => (a.country ?? "").localeCompare(b.country ?? "") || a.currency.localeCompare(b.currency) || a.min_qty - b.min_qty)

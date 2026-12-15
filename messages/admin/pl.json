@@ -66,7 +66,8 @@
       "customers": "Klienci",
       "settings": "Ustawienia",
       "analytics": "Statystyki",
-      "admins": "Administratorzy"
+      "admins": "Administratorzy",
+      "prices": "Ceny i marże"
     },
     "common": {
       "all": "Wszystkie",
@@ -558,7 +559,9 @@
       "country_blocked": "Do tego kraju sklep nie wysyła.",
       "country_invalid": "Nieprawidłowy kraj.",
       "missing_base": "Najpierw proszę ustawić cenę podstawową (wszystkie kraje).",
-      "invalid_stock": "Stan magazynu musi być liczbą całkowitą od 0."
+      "invalid_stock": "Stan magazynu musi być liczbą całkowitą od 0.",
+      "invalid_rate": "Nieprawidłowy kurs – proszę wpisać liczbę, np. 3,65.",
+      "nbp_unavailable": "Nie udało się pobrać kursów z NBP. Proszę spróbować później albo wpisać kursy ręcznie."
     },
     "auditAction": {
       "admin_granted": "nadano uprawnienia administratora",
@@ -586,7 +589,9 @@
       "rfq_updated": "zmieniono zapytanie hurtowe",
       "setting_updated": "zmieniono ustawienia",
       "withdrawal_updated": "zmieniono odstąpienie od umowy",
-      "product_stock_saved": "zmieniono stan magazynu"
+      "product_stock_saved": "zmieniono stan magazynu",
+      "exchange_rates_saved": "zapisano kursy walut",
+      "product_margin_saved": "zapisano cenę zakupu i cenę sprzedaży"
     },
     "analytics": {
       "title": "Statystyki strony",
@@ -662,6 +667,37 @@
         "cookies": "Cookies",
         "styleguide": "Styleguide"
       }
+    },
+    "margins": {
+      "title": "Ceny i marże",
+      "intro": "Cena zakupu od dostawcy jest widoczna tylko w panelu. Suwak zmienia cenę sprzedaży, a obok widać marżę na czysto (cena netto minus koszt). VAT nie jest wliczany do marży.",
+      "ratesTitle": "Kursy walut",
+      "usdPln": "Kurs USD (zł za 1 $)",
+      "eurPln": "Kurs EUR (zł za 1 €)",
+      "ratesSave": "Zapisz kursy",
+      "ratesNbp": "Pobierz aktualne kursy NBP",
+      "ratesInfo": "Kursy z dnia {date}, źródło: {source}.",
+      "ratesSourceManual": "wpisane ręcznie",
+      "ratesMissing": "Brak kursów. Proszę pobrać kursy NBP albo wpisać je ręcznie – bez nich nie da się przeliczyć ceny zakupu na złote.",
+      "purchase": "Cena zakupu (USD za szt.)",
+      "extra": "Koszty dodatkowe (zł za szt.)",
+      "extraHint": "Transport, cło, opakowanie – doliczane do kosztu.",
+      "cost": "Koszt w zł: {cost}",
+      "costMissing": "Koszt w zł: brak ceny zakupu lub kursu",
+      "saleNet": "Moja cena netto (zł)",
+      "saleGross": "Brutto z VAT 23%: {gross}",
+      "slider": "Suwak ceny sprzedaży",
+      "margin": "Marża na czysto",
+      "marginValue": "{amount} netto",
+      "marginPct": "{pct}% ceny, narzut {markup}% na koszcie",
+      "marginNone": "—",
+      "eur": "Cena netto w EUR",
+      "setEur": "Ustaw też cenę w EUR (przeliczoną kursem, zaokrągloną do pełnych euro)",
+      "save": "Zapisz",
+      "saved": "Zapisano",
+      "edit": "Edytuj produkt",
+      "noSale": "Brak ceny sprzedaży",
+      "productPageHint": "Szybsza zmiana cen wszystkich produktów: zakładka „Ceny i marże”."
     }
   }
 }

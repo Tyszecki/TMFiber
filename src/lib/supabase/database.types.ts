@@ -462,6 +462,35 @@ export type Database = {
           },
         ];
       };
+      product_costs: {
+        Row: {
+          product_id: string;
+          purchase_usd: number | null;
+          extra_cost_pln: number;
+          updated_at: string;
+        };
+        Insert: {
+          product_id: string;
+          purchase_usd?: number | null;
+          extra_cost_pln?: number;
+          updated_at?: string;
+        };
+        Update: {
+          product_id?: string;
+          purchase_usd?: number | null;
+          extra_cost_pln?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_costs_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: true;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       product_documents: {
         Row: {
           id: string;
