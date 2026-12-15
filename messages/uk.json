@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Порівняння котушок",
     "ctaQuote": "Запит пропозиції",
     "moreTitle": "Інші поради"
+  },
+  "Consent": {
+    "title": "Файли cookie",
+    "text": "За вашою згодою ми використовуємо Google Analytics, щоб розуміти, як користуються магазином. Без згоди магазин працює так само.",
+    "policyLink": "Політика cookie",
+    "accept": "Прийняти статистику",
+    "reject": "Відхилити",
+    "settings": "Налаштування cookie",
+    "currentGranted": "Зараз: статистику Google Analytics увімкнено.",
+    "currentDenied": "Зараз: статистику Google Analytics вимкнено."
   }
 }

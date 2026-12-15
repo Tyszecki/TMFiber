@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Sammenlign spoler",
     "ctaQuote": "Anmod om tilbud",
     "moreTitle": "Flere guides"
+  },
+  "Consent": {
+    "title": "Cookies",
+    "text": "Med dit samtykke bruger vi Google Analytics til at forstå, hvordan butikken bruges. Butikken fungerer på samme måde uden samtykke.",
+    "policyLink": "Cookiepolitik",
+    "accept": "Accepter statistik",
+    "reject": "Afvis",
+    "settings": "Cookieindstillinger",
+    "currentGranted": "Lige nu: Google Analytics-statistik er slået til.",
+    "currentDenied": "Lige nu: Google Analytics-statistik er slået fra."
   }
 }

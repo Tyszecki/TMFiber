@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Sammenlign spoler",
     "ctaQuote": "Be om tilbud",
     "moreTitle": "Flere guider"
+  },
+  "Consent": {
+    "title": "Informasjonskapsler",
+    "text": "Med ditt samtykke bruker vi Google Analytics for å forstå hvordan butikken brukes. Butikken fungerer på samme måte uten samtykke.",
+    "policyLink": "Retningslinjer for informasjonskapsler",
+    "accept": "Godta statistikk",
+    "reject": "Avslå",
+    "settings": "Innstillinger for informasjonskapsler",
+    "currentGranted": "Nå: Google Analytics-statistikk er på.",
+    "currentDenied": "Nå: Google Analytics-statistikk er av."
   }
 }

@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Comparer les bobines",
     "ctaQuote": "Demander un devis",
     "moreTitle": "Autres guides"
+  },
+  "Consent": {
+    "title": "Cookies",
+    "text": "Avec votre consentement, nous utilisons Google Analytics pour comprendre l’utilisation de la boutique. Sans consentement, la boutique fonctionne de la même manière.",
+    "policyLink": "Politique de cookies",
+    "accept": "Accepter les statistiques",
+    "reject": "Refuser",
+    "settings": "Paramètres des cookies",
+    "currentGranted": "Actuellement : statistiques Google Analytics activées.",
+    "currentDenied": "Actuellement : statistiques Google Analytics désactivées."
   }
 }

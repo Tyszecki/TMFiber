@@ -938,5 +938,15 @@
     "ctaSpoolGuide": "Porównanie szpul",
     "ctaQuote": "Zapytanie ofertowe",
     "moreTitle": "Inne poradniki"
+  },
+  "Consent": {
+    "title": "Pliki cookies",
+    "text": "Za zgodą sklep korzysta z Google Analytics, aby sprawdzać, jak odwiedzający z niego korzystają. Bez zgody sklep działa tak samo.",
+    "policyLink": "Polityka cookies",
+    "accept": "Akceptuję statystyki",
+    "reject": "Odrzucam",
+    "settings": "Ustawienia cookies",
+    "currentGranted": "Obecnie: statystyki Google Analytics włączone.",
+    "currentDenied": "Obecnie: statystyki Google Analytics wyłączone."
   }
 }

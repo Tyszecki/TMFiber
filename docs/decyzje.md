@@ -221,3 +221,10 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   - Ceny nie trafiają do przeglądarki spoza listy: strona główna, sklep, produkt (także dane strukturalne), wycena koszyka
     i składanie zamówienia sprawdzają kraj po stronie serwera. Statyczna wersja strony głównej nie zawiera cen.
   - Ograniczenie: VPN pozwala zmienić widoczny kraj – to zabezpieczenie „rozsądne”, nie absolutne.
+- 2026-12-15 – **Google Analytics 4** (wątek „Podpiąć Google Analytics do strony”):
+  - Włączane zmienną `NEXT_PUBLIC_GA_MEASUREMENT_ID` (G-…); bez niej nic się nie ładuje i nie ma banera.
+  - Skrypt Google ładuje się dopiero po kliknięciu „Akceptuję statystyki” w banerze (bez zgody – zero żądań do Google).
+    Oba przyciski wyglądają tak samo (odmowa tak łatwa jak zgoda, wytyczne UODO/EROD). Decyzja w `localStorage`
+    (`cookie-consent:v1`), zmiana w stopce „Ustawienia cookies”; wycofanie zgody usuwa cookies `_ga*`.
+  - Wyłączone sygnały Google i personalizacja reklam. Tylko sklep, nie panel admina. Zdarzenia sklepu (`track()`, np.
+    `add_to_cart`, `rfq_submit`) trafiają też do GA, gdy jest zgoda. Statystyki bez cookies w panelu admina działają dalej.

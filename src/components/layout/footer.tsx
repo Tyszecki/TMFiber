@@ -7,6 +7,10 @@ import { BRAND_NAME } from "@/lib/brand";
 import { getPublicSettings } from "@/lib/settings/public";
 import { Container } from "@/components/ui/container";
 import { MessengerLinks } from "@/components/contact/messenger-links";
+import { CookieSettingsButton } from "@/components/analytics/google-analytics";
+import { gaMeasurementId } from "@/lib/analytics/consent";
+
+const GA_ENABLED = gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) !== null;
 
 async function getCurrentYear() {
   "use cache";
@@ -112,6 +116,11 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
+            {GA_ENABLED ? (
+              <li>
+                <CookieSettingsButton className="cursor-pointer text-left text-bone-100 hover:text-sand-400" />
+              </li>
+            ) : null}
             <li className="pt-2">
               {/* Required by Directive (EU) 2023/2673: a clearly visible withdrawal function. */}
               <Link
