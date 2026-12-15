@@ -108,9 +108,9 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Model CAD szpuli (STEP/glTF) – wtedy można dodać obracanie w 3D.
 
 ## Google Analytics (15.12.2026)
-- [ ] Założyć usługę Google Analytics 4 i strumień danych dla `https://www.tmfiber.pl` (instrukcja w opisie PR / w wątku).
+- [x] Założyć usługę Google Analytics 4 i strumień danych dla `https://www.tmfiber.pl` (instrukcja w opisie PR / w wątku).
       Jeden identyfikator działa na obu domenach (tmfiber.pl i tmfiber.eu).
-- [ ] Vercel → projekt tm_fiber → Settings → Environment Variables: `NEXT_PUBLIC_GA_MEASUREMENT_ID` = identyfikator
+- [x] Vercel → projekt tm_fiber → Settings → Environment Variables: `NEXT_PUBLIC_GA_MEASUREMENT_ID` = identyfikator
       zaczynający się od `G-` (środowisko Production), potem Redeploy. Bez tej zmiennej GA i baner cookies są wyłączone.
 - [ ] GA → Administracja → Ustawienia danych → Przechowywanie danych: wybrać 14 miesięcy (domyślnie 2 miesiące).
 - [ ] Prawnik: polityka prywatności – Google Analytics (Google Ireland Ltd.) jako odbiorca danych, podstawa: zgoda,
