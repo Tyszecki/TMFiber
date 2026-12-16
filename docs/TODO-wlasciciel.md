@@ -8,21 +8,22 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Domena sklepu – zmienna `NEXT_PUBLIC_SITE_URL`
 - [x] Nazwa firmy: TMFiber
 - [x] Telefony: +48 691 109 100, +48 514 259 564
-- [ ] Adres firmy, NIP, e-mail kontaktowy (oraz pełna nazwa rejestrowa, jeśli inna niż TMFiber)
-- [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC)
-- [ ] Adres do zwrotów towaru (odstąpienie od umowy)
-- [ ] Importer / podmiot odpowiedzialny w UE (dane do bloku GPSR na karcie produktu) – jeśli to Twoja firma, wystarczą jej dane
-- [ ] Dane producenta (z Chin) do bloku GPSR: nazwa, adres, kontakt
+- [x] Adres firmy (81-815 Sopot, ul. Józefa Kraszewskiego 32) i e-mail kontaktowy (kontakt@tmfiber.pl) – 16.12.2026
+- [ ] NIP i pełna nazwa rejestrowa – na razie celowo nie podajemy (pusty NIP nie jest pokazywany na stronie)
+- [ ] Numery kont bankowych do faktur proforma: PLN i EUR (z nazwą banku i SWIFT/BIC) – na razie nie podajemy, sprzedaż wyłączona
+- [x] Adres do zwrotów towaru – taki sam jak adres firmy (16.12.2026)
+- [x] Importer / podmiot odpowiedzialny w UE: TMFiber, Sopot (potwierdzone 16.12.2026)
+- [ ] Dane producenta (fabryka w Chinach) do bloku GPSR: pełna nazwa, adres, kontakt – z licencji firmy od dostawcy
 
 ## Produkty
 - [ ] Parametry techniczne każdej szpuli (typ włókna, tłumienność, średnica, masa, wymiary, temperatura pracy itd.)
 - [ ] Parametry modułów sky i ground
 - [ ] Zawartość opakowania każdego produktu
 - [ ] Ceny netto w PLN i EUR, progi ilościowe
-- [ ] Zdjęcia produktów
+- [x] Zdjęcia produktów (prawdziwe, potwierdzone 16.12.2026)
 - [ ] Karty katalogowe (PDF) i deklaracje zgodności CE
 - [ ] Ostrzeżenia bezpieczeństwa dla każdego produktu (GPSR), najlepiej z instrukcji producenta
-- [ ] Kody celne (HS) – potrzebne przy wysyłce na Ukrainę
+- [x] Kod celny (HS) szpul: 8544700000 (od dostawcy, 16.12.2026)
 
 > Informacja z etykiety od dostawcy (tylko do wiadomości, **nie** jest przypisana do żadnego produktu):
 > szpula 25,8 km, wymiary 147 × 276 mm, masa 2,50 kg. Włókno deklarowane jako G.657.A2 – do potwierdzenia kartą techniczną.
@@ -30,7 +31,7 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 ## Wysyłka i sprzedaż
 - [ ] Stawki wysyłki dla stref PL, EU1, EU2, UA, INT (progi wagowe) i ewentualny próg darmowej dostawy
 - [ ] Sprawdzenie podziału krajów na strefy EU1 i EU2 (propozycja w `docs/decyzje.md`)
-- [ ] Masa każdego produktu (potrzebna do wyliczenia kosztu wysyłki)
+- [x] Masa każdego produktu – z karty katalogowej dostawcy (włókno 80 g/km + obudowa), potwierdzone 16.12.2026
 - [ ] Przewoźnicy (UE, Ukraina, kraje NATO spoza UE)
 - [ ] Stawki wysyłki dla krajów NATO spoza UE (USA, Kanada, Wielka Brytania, Norwegia, Turcja itd.) – osobna strefa
 - [ ] Sprawdzenie z doradcą celnym / prawnikiem wymogów eksportowych dla tych krajów (np. USA, Wielka Brytania)
@@ -66,7 +67,7 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
       linki w mapie strony, hreflang, dane dla Google i obrazki do udostępniania.
 - [ ] Po wdrożeniu: dodać sklep do Google Search Console i zgłosić mapę strony `https://twojadomena/sitemap.xml`.
 - [ ] Po wdrożeniu: sprawdzić wynik w https://pagespeed.web.dev/ dla strony głównej i karty produktu (cel ≥ 90 na telefonie).
-- [ ] Prawdziwe zdjęcia produktów (teraz są rysunki zastępcze) – mają duży wpływ na wygląd w Google i przy udostępnianiu linków.
+- [x] Prawdziwe zdjęcia produktów – mają duży wpływ na wygląd w Google i przy udostępnianiu linków.
 
 ## Przed włączeniem sprzedaży (przełącznik: panel → Ustawienia → Sprzedaż)
 - [ ] Vercel: przejście na plan **Pro** (Hobby jest tylko do użytku niekomercyjnego)
@@ -115,3 +116,10 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] GA → Administracja → Ustawienia danych → Przechowywanie danych: wybrać 14 miesięcy (domyślnie 2 miesiące).
 - [ ] Prawnik: polityka prywatności – Google Analytics (Google Ireland Ltd.) jako odbiorca danych, podstawa: zgoda,
       możliwy transfer do USA (EU-U.S. Data Privacy Framework). Polityka cookies ma już wpisane cookies `_ga`.
+
+## Ceny i marże (16.12.2026)
+- [ ] Uruchomić plik SQL `zmiany-16-12-2026.sql` (pliki projektu → panel-admina/ceny-i-marze) w Supabase → SQL Editor na bazie produkcyjnej.
+      Zakłada tabelę cen zakupu, wpisuje dane firmy, adres zwrotów, importera, zmiany w opisach szpul i ceny zakupu od dostawcy.
+- [ ] Panel → Ceny i marże: kliknąć „Pobierz aktualne kursy NBP”, potem suwakiem ustawić cenę sprzedaży każdego produktu.
+- [ ] Ceny zakupu są tylko dla 10, 20, 25, 30 i 35 km oraz modułów sky/ground. Pozostałe długości (1–5, 15, 40–90 km) i Spool Case – do uzupełnienia.
+- [ ] Koszty dodatkowe na sztukę (transport z Chin, cło, opakowanie) – wpisać w polu „Koszty dodatkowe”, żeby marża była prawdziwa.

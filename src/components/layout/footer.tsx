@@ -52,7 +52,7 @@ export async function Footer() {
     { label: t("address"), value: address },
     { label: t("vatId"), value: company.vat_id },
     { label: t("email"), value: company.email },
-  ];
+  ].filter((row) => row.value); // empty fields (e.g. no VAT number yet) are not shown
 
   return (
     <footer className="mt-24 border-t border-graphite-700 bg-graphite-950 text-sm">
@@ -66,7 +66,7 @@ export async function Footer() {
             {companyRows.map((row) => (
               <div key={row.label}>
                 <dt className="sr-only">{row.label}</dt>
-                <dd className={row.value ? "" : "font-mono text-xs"}>{row.value ?? `${row.label}: ${todo}`}</dd>
+                <dd>{row.value}</dd>
               </div>
             ))}
             <div>

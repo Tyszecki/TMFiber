@@ -3,6 +3,7 @@
 //    photos; prices from the owner (10/15/30 km) and the same steps for the other lengths; EUR derived;
 //  - sky / ground modules: specs, weight, dimensions, descriptions and photos from the PDF (prices unchanged);
 //  - "Spool Case by TMFiber" (3D-printed, any colour, 65 zł gross for every size, 150 g, Made in Poland);
+//  - supplier answers (2026-12): HS code, storage conditions, OTDR report on request;
 //  - no quantity discounts (price tiers above 1 piece removed for every product).
 // Content lives in scripts/catalog-data.mjs; photos in zdjecia_produktow/ (PDF photos in zdjecia_produktow/z_pdf/).
 // Usage: node --env-file=.env.local scripts/catalog-update.mjs
@@ -10,7 +11,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { CASE, LOCALES, MODULES, SPOOL_GROSS_PLN, SPOOL_NAME, SPOOL_TEXT, SPOOLS, spoolSpecs } from "./catalog-data.mjs";
+import { CASE, LOCALES, MODULES, SPOOL_GROSS_PLN, SPOOL_NAME, SPOOL_HS_CODE, SPOOL_TEXT, SPOOLS, spoolBody, spoolSpecs } from "./catalog-data.mjs";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -117,13 +118,14 @@ for (const [kmKey, s] of Object.entries(SPOOLS)) {
     weight_kg: s.kg,
     dimensions_mm: { diameter: s.dia, height: s.h },
     specs: spoolSpecs(km),
+    hs_code: SPOOL_HS_CODE,
     allow_preorder: true,
     sort_order: km, // lengths in ascending order
   });
   await setTranslations(id, sku, (locale) => {
     const [name, slug] = SPOOL_NAME[locale](km);
     const t = SPOOL_TEXT[locale](km);
-    return { name, slug, short_description: t.short, description_md: t.body, in_the_box: t.box };
+    return { name, slug, short_description: t.short, description_md: spoolBody(locale, km), in_the_box: t.box };
   });
   await check(db.from("product_prices").delete().eq("product_id", id).gt("min_qty", 1), `${sku}: remove tiers`);
   await setPrices(id, sku, SPOOL_GROSS_PLN[km]);

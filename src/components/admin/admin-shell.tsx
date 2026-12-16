@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/orders", key: "nav.orders" },
   { href: "/admin/batches", key: "nav.batches" },
   { href: "/admin/products", key: "nav.products" },
+  { href: "/admin/prices", key: "nav.prices" },
   { href: "/admin/rfq", key: "nav.rfq" },
   { href: "/admin/withdrawals", key: "nav.withdrawals" },
   { href: "/admin/customers", key: "nav.customers" },
