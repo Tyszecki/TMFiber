@@ -42,6 +42,8 @@ export function MarginEditor(props: MarginEditorProps) {
   const [extra, setExtra] = useState(major(props.extraCostPln || null));
   const [sale, setSale] = useState(major(props.salePln));
   const [setEur, setSetEur] = useState(true);
+  // Fixed scale (0–10 000 zł), decided once – it must not change while the thumb is being dragged.
+  const [range] = useState(() => sliderRange(props.salePln));
   const [state, action, pending] = useActionState(saveMarginAction, { status: "idle" } as ActionState);
 
   const purchaseMinor = parseMajor(purchase);
@@ -55,7 +57,7 @@ export function MarginEditor(props: MarginEditorProps) {
   const saleOk = saleMinor != null && Number.isFinite(saleMinor);
   const margin = cost != null && saleOk ? marginOf(saleMinor, cost) : null;
   const eur = saleOk ? eurFromPln(saleMinor, props.eurPln) : null;
-  const range = sliderRange(cost, saleOk ? saleMinor : 0);
+
   const pct = (v: number | null) => (v == null ? "—" : v.toFixed(1).replace(".", ","));
 
   return (
@@ -100,12 +102,13 @@ export function MarginEditor(props: MarginEditorProps) {
           min={range.min / 100}
           max={range.max / 100}
           step={1}
-          value={saleOk ? saleMinor / 100 : range.min / 100}
+          value={saleOk ? Math.min(Math.max(Math.round(saleMinor / 100), range.min / 100), range.max / 100) : range.min / 100}
           onChange={(e) => setSale(e.target.value)}
-          className="w-full accent-sand-400"
+          className="h-6 w-full cursor-pointer accent-sand-400"
         />
         <div className="flex justify-between font-mono text-xs text-bone-300">
           <span>{fmt(range.min)}</span>
+          <span>{fmt(range.max / 2)}</span>
           <span>{fmt(range.max)}</span>
         </div>
       </div>
