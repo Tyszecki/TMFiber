@@ -6,6 +6,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { CompanySettings } from "@/lib/settings/schema";
 import type { BankAccount, OrderWithItems } from "@/lib/email/order-emails";
 import { proformaTranslator } from "@/lib/email/translator";
+import { pdfLocale } from "./locale";
 
 // IBM Plex Sans (OFL) with Latin Extended and Cyrillic – vendored in src/lib/pdf/fonts.
 const fontDir = path.join(process.cwd(), "src", "lib", "pdf", "fonts");
@@ -62,7 +63,7 @@ export function proformaNumber(orderNumber: string) {
 
 export async function renderProformaPdf({ order, company, bankAccount }: ProformaInput): Promise<Buffer> {
   registerFonts();
-  const locale = order.locale as AppLocale;
+  const locale = pdfLocale(order.locale as AppLocale);
   const t = await proformaTranslator(locale);
   const money = (minor: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: order.currency }).format(minor / 100);

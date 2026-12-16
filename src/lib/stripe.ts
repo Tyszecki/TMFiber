@@ -35,6 +35,7 @@ const STRIPE_LOCALES: Record<AppLocale, Stripe.Checkout.SessionCreateParams.Loca
   da: "da",
   nb: "nb",
   fi: "fi",
+  zh: "zh",
 };
 
 export function stripeLocale(locale: AppLocale): Stripe.Checkout.SessionCreateParams.Locale {

@@ -15,4 +15,5 @@ export const LOCALE_ENDONYMS: Record<AppLocale, string> = {
   da: "Dansk",
   nb: "Norsk bokmål",
   fi: "Suomi",
+  zh: "简体中文",
 };

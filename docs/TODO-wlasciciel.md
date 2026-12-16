@@ -123,3 +123,8 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Panel → Ceny i marże: kliknąć „Pobierz aktualne kursy NBP”, potem suwakiem ustawić cenę sprzedaży każdego produktu.
 - [ ] Ceny zakupu są tylko dla 10, 20, 25, 30 i 35 km oraz modułów sky/ground. Pozostałe długości (1–5, 15, 40–90 km) i Spool Case – do uzupełnienia.
 - [ ] Koszty dodatkowe na sztukę (transport z Chin, cło, opakowanie) – wpisać w polu „Koszty dodatkowe”, żeby marża była prawdziwa.
+
+## Język chiński (16.12.2026)
+- [ ] Uruchomić w produkcyjnej bazie migrację `20261216200000_locale_zh.sql` (Supabase → SQL Editor) **przed** wdrożeniem.
+- [ ] Sprawdzenie tłumaczenia przez osobę znającą chiński (interfejs, poradniki).
+- [ ] Opcjonalnie: chińskie nazwy i opisy produktów (teraz wersja angielska).
