@@ -349,7 +349,43 @@
     "related": "Liittyvät tuotteet",
     "wholesaleCta": "Suuremmat määrät tai julkisten organisaatioiden tilaukset – lähetä tukkutarjouspyyntö.",
     "askForQuote": "Pyydä tarjous",
-    "salesSoon": "Kauppa ottaa pian vastaan verkkotilauksia. Siihen asti laadimme tarjouksia pyynnöstä."
+    "salesSoon": "Kauppa ottaa pian vastaan verkkotilauksia. Siihen asti laadimme tarjouksia pyynnöstä.",
+    "guide": {
+      "forWhomTitle": "Kenelle",
+      "compatTitle": "Yhteensopivuus",
+      "worksWith": "Toimii yhdessä",
+      "toBuy": "Mitä tarvitaan lisäksi",
+      "diagramTitle": "Kytkentäkaavio",
+      "diagramLabel": "Kaavio valokuituyhteydestä operaattorin työpisteeltä miehittämättömään alukseen",
+      "current": "tämä tuote",
+      "diagramNote": "PDF-kytkentäohje lisätään kohtaan ”Ladattavat asiakirjat”.",
+      "forWhom": {
+        "spool": "FPV-lennokkien ja muiden miehittämättömien alusten käyttäjille, valmistajille ja integraattoreille, jotka tarvitsevat radiohäiriöitä kestävän yhteyden. Ohjaus ja kuva kulkevat valokuidussa, joten radiohäirintä ei katkaise yhteyttä. Kelan pituus valitaan suunnitellun kantaman ja reitin mukaan.",
+        "sky": "Miehittämättömien alusten rakentajille ja käyttäjille, jotka haluavat korvata radioyhteyden valokuidulla. Aluksessa oleva moduuli muuntaa ohjauksen, kuvan ja datan optiseksi signaaliksi, jota ei voi häiritä radiolla.",
+        "ground": "Operaattorin työpisteelle: maamoduuli yhdistää radio-ohjaimen, näytön tai tietokoneen valokuitukelaan. Ohjaus ja kuva kulkevat valokuidussa ilman radiohäiriöitä.",
+        "kit": "Niille, jotka haluavat toimivan valokuituyhteyden heti: sarjassa on kela ja molemmat moduulit. Ratkaisee radiohäiriöiden ongelman ilman yhteensopivien osien etsimistä.",
+        "accessory": "TMFiber-kelojen käyttäjille, jotka haluavat suojata kelan paremmin vaurioilta, haluamassaan värissä."
+      },
+      "works": {
+        "spool": "Yksimuotoiset optiset moduulit FC-liittimellä, esim. TMFiberin sky- ja ground-moduulit\nTMFiberin sky- ja ground-moduulien optinen kantama on enintään 40 km – pidempien kelojen kanssa kantama on tarkistettava moduulien toimittajalta",
+        "sky": "Lennonohjaimet ja vastaanottimet, joissa on SBUS tai CRSF (liitin GH1.25-8P)\nKamerat, joissa on analoginen videolähtö\nLaitteet, joissa on Ethernet 10/100 Mbit/s (RJ45), esim. IP-kamerat\nVirta aluksen sähköjärjestelmästä DC 5–27 V",
+        "ground": "Radio-ohjaimet, jotka tukevat CRSF-PPM:ää tai SBUS-PPM:ää (liitin GH1.25-8P)\nNäytöt, lasit ja tallentimet, joissa on BNC-videotulo (analoginen video)\nTietokoneet ja reitittimet, joissa on RJ45 100 Mbit/s (HD IP -video ja data)\nVirransyöttö DC 5–27 V XT60-liittimen kautta",
+        "kit": "Lennonohjaimet ja radio-ohjaimet, joissa on SBUS tai CRSF\nAnalogiset kamerat tai IP-kamerat (Ethernet)\nNäytöt ja lasit BNC-tulolla, tietokoneet RJ45:llä"
+      },
+      "buy": {
+        "spool": "Ilmamoduuli sky ja maamoduuli ground (tai valmis sarja)\nKamera, lennonohjain ja radio-ohjain – jos niitä ei vielä ole järjestelmässä",
+        "sky": "Maamoduuli ground ja valokuitukela\nKamera ja lennonohjain – eivät sisälly moduuliin",
+        "ground": "Ilmamoduuli sky ja valokuitukela\nAkku tai virtalähde DC 5–27 V XT60-liittimellä",
+        "kit": "Kamera, lennonohjain ja radio-ohjain\nAkku tai virtalähde DC 5–27 V XT60-liittimellä maamoduulille"
+      },
+      "node": {
+        "operator": "Radio-ohjain, näyttö tai tietokone",
+        "ground": "Moduuli ground",
+        "spool": "Valokuitukela",
+        "sky": "Moduuli sky",
+        "aircraft": "Lennonohjain ja kamera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Hyvä asiakas,",

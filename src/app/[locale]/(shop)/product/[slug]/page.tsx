@@ -28,6 +28,8 @@ import { defaultCurrencyForLocale } from "@/lib/pricing/money";
 import { getPublicSettings } from "@/lib/settings/public";
 import type { ContactPerson } from "@/lib/settings/schema";
 import { showPricesToVisitor } from "@/lib/geo/visitor.server";
+import { guideKind } from "@/lib/catalog/product-guide";
+import { Compatibility, ConnectionDiagram, ForWhom } from "@/components/product/product-guide";
 
 const PLACEHOLDER_SLUG = "__placeholder__";
 
@@ -152,6 +154,8 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
   const euResponsible = gpsr.eu_responsible?.name ? gpsr.eu_responsible : settings.euResponsiblePerson;
   const warnings = localizedText(gpsr.warnings ?? null, locale);
   const related = relatedProducts(product, catalog);
+  const kind = guideKind(product);
+  const tGuide = await getTranslations("Product.guide");
 
   const productUrl = absoluteUrl(locale, { pathname: "/product/[slug]", params: { slug: product.slug } });
   return (
@@ -221,6 +225,12 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
           </div>
         </div>
 
+        {kind ? (
+          <Section id="for-whom" title={tGuide("forWhomTitle")}>
+            <ForWhom kind={kind} />
+          </Section>
+        ) : null}
+
         {product.descriptionMd ? (
           <Section id="description" title={t("description")}>
             <div className="prose-doc text-bone-100">
@@ -256,6 +266,17 @@ async function ProductContent({ params }: Pick<PageProps<"/[locale]/product/[slu
             )}
           </Section>
         </div>
+
+        {kind && kind !== "accessory" ? (
+          <>
+            <Section id="compatibility" title={tGuide("compatTitle")}>
+              <Compatibility kind={kind} />
+            </Section>
+            <Section id="connection" title={tGuide("diagramTitle")}>
+              <ConnectionDiagram kind={kind} showNote={!product.documents.some((d) => d.kind === "manual")} />
+            </Section>
+          </>
+        ) : null}
 
         <div className="grid gap-x-10 lg:grid-cols-2">
           <Section id="documents" title={t("documents")}>

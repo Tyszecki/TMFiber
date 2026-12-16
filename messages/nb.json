@@ -349,7 +349,43 @@
     "related": "Relaterte produkter",
     "wholesaleCta": "Større mengder eller bestillinger for offentlige virksomheter – send en engrosforespørsel.",
     "askForQuote": "Be om tilbud",
-    "salesSoon": "Butikken tar snart imot bestillinger på nett. Inntil da lager vi tilbud på forespørsel."
+    "salesSoon": "Butikken tar snart imot bestillinger på nett. Inntil da lager vi tilbud på forespørsel.",
+    "guide": {
+      "forWhomTitle": "Hvem den passer for",
+      "compatTitle": "Kompatibilitet",
+      "worksWith": "Fungerer med",
+      "toBuy": "Dette må kjøpes i tillegg",
+      "diagramTitle": "Koblingsskjema",
+      "diagramLabel": "Skjema over fiberforbindelsen fra operatørplassen til det ubemannede fartøyet",
+      "current": "dette produktet",
+      "diagramNote": "En koblingsveiledning i PDF legges til under «Dokumenter for nedlasting».",
+      "forWhom": {
+        "spool": "For operatører, produsenter og integratorer av FPV-droner og andre ubemannede fartøy som trenger en forbindelse som radiostøy ikke påvirker. Styring og video går gjennom fiberen, så radiojamming bryter ikke forbindelsen. Spolelengden velges etter planlagt rekkevidde og rute.",
+        "sky": "For konstruktører og operatører av ubemannede fartøy som vil erstatte radioforbindelsen med fiber. Modulen om bord gjør om styring, video og data til et optisk signal som ikke kan forstyrres via radio.",
+        "ground": "For operatørplassen: bakkemodulen kobler radiosender, skjerm eller datamaskin til den fiberoptiske spolen. Styring og video kommer fram gjennom fiberen, uten radiostøy.",
+        "kit": "For dem som vil ha en fungerende fiberforbindelse med en gang: settet inneholder spolen og begge modulene. Det løser problemet med radiostøy uten at man selv må finne komponenter som passer sammen.",
+        "accessory": "For brukere av TMFiber-spoler som vil beskytte spolen bedre mot skader, i ønsket farge."
+      },
+      "works": {
+        "spool": "Singelmodus-moduler med FC-kontakt, f.eks. TMFiber-modulene sky og ground\nTMFiber-modulene sky og ground har optisk rekkevidde på opptil 40 km – for lengre spoler må rekkevidden avklares med modulleverandøren",
+        "sky": "Flykontrollere og mottakere med SBUS eller CRSF (kontakt GH1.25-8P)\nKameraer med analog videoutgang\nEnheter med Ethernet 10/100 Mbit/s (RJ45), f.eks. IP-kameraer\nStrøm fra fartøyet DC 5–27 V",
+        "ground": "Radiosendere med CRSF-PPM eller SBUS-PPM (kontakt GH1.25-8P)\nSkjermer, briller og opptakere med BNC-videoinngang (analog video)\nDatamaskiner og rutere med RJ45 100 Mbit/s (HD IP-video og data)\nStrømforsyning DC 5–27 V via XT60-kontakt",
+        "kit": "Flykontrollere og radiosendere med SBUS eller CRSF\nKameraer med analog utgang eller IP-kameraer (Ethernet)\nSkjermer og briller med BNC-inngang, datamaskiner med RJ45"
+      },
+      "buy": {
+        "spool": "Luftbåren modul sky og bakkemodul ground (eller et komplett sett)\nKamera, flykontroller og radiosender – hvis de ikke allerede finnes i systemet",
+        "sky": "Bakkemodul ground og fiberoptisk spole\nKamera og flykontroller – følger ikke med modulen",
+        "ground": "Luftbåren modul sky og fiberoptisk spole\nBatteri eller strømforsyning DC 5–27 V med XT60-kontakt",
+        "kit": "Kamera, flykontroller og radiosender\nBatteri eller strømforsyning DC 5–27 V med XT60-kontakt for bakkemodulen"
+      },
+      "node": {
+        "operator": "Radiosender, skjerm eller datamaskin",
+        "ground": "Modul ground",
+        "spool": "Fiberoptisk spole",
+        "sky": "Modul sky",
+        "aircraft": "Flykontroller og kamera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Hei,",

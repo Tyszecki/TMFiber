@@ -349,7 +349,43 @@
     "related": "Prodotti correlati",
     "wholesaleCta": "Quantità maggiori o ordini per enti: inviate una richiesta all’ingrosso.",
     "askForQuote": "Richiedi un’offerta",
-    "salesSoon": "Il negozio accetterà presto ordini online. Nel frattempo prepariamo offerte su richiesta."
+    "salesSoon": "Il negozio accetterà presto ordini online. Nel frattempo prepariamo offerte su richiesta.",
+    "guide": {
+      "forWhomTitle": "Per chi è",
+      "compatTitle": "Compatibilità",
+      "worksWith": "Funziona con",
+      "toBuy": "Cosa serve in più",
+      "diagramTitle": "Schema di collegamento",
+      "diagramLabel": "Schema del collegamento in fibra ottica dalla postazione operatore al veicolo senza pilota",
+      "current": "questo prodotto",
+      "diagramNote": "Una guida al collegamento in PDF sarà aggiunta in «Documenti da scaricare».",
+      "forWhom": {
+        "spool": "Per operatori, produttori e integratori di droni FPV e altri veicoli senza pilota che hanno bisogno di un collegamento immune alle interferenze radio. Comandi e video viaggiano nella fibra, quindi il disturbo radio non interrompe il collegamento. La lunghezza della bobina si sceglie in base alla portata e al percorso previsti.",
+        "sky": "Per costruttori e operatori di veicoli senza pilota che vogliono sostituire il collegamento radio con la fibra. Montato a bordo, il modulo converte comandi, video e dati in un segnale ottico che non può essere disturbato via radio.",
+        "ground": "Per la postazione operatore: il modulo di terra collega radiocomando, monitor o computer alla bobina in fibra ottica. Comandi e video arrivano attraverso la fibra, senza interferenze radio.",
+        "kit": "Per chi vuole un collegamento in fibra ottica subito operativo: il set comprende la bobina e entrambi i moduli. Risolve il problema delle interferenze radio senza dover abbinare i componenti.",
+        "accessory": "Per chi usa bobine TMFiber e vuole proteggerle meglio dai danni, nel colore desiderato."
+      },
+      "works": {
+        "spool": "Moduli ottici monomodali con connettore FC, ad es. moduli sky e ground TMFiber\nI moduli sky e ground TMFiber hanno una portata ottica fino a 40 km – per bobine più lunghe verificare la portata con il fornitore dei moduli",
+        "sky": "Flight controller e ricevitori SBUS o CRSF (connettore GH1.25-8P)\nTelecamere con uscita video analogica\nDispositivi Ethernet 10/100 Mbit/s (RJ45), ad es. telecamere IP\nAlimentazione di bordo DC 5–27 V",
+        "ground": "Radiocomandi con CRSF-PPM o SBUS-PPM (connettore GH1.25-8P)\nMonitor, visori e registratori con ingresso video BNC (video analogico)\nComputer e router con RJ45 100 Mbit/s (video IP HD e dati)\nAlimentazione DC 5–27 V tramite connettore XT60",
+        "kit": "Flight controller e radiocomandi SBUS o CRSF\nTelecamere con uscita analogica o telecamere IP (Ethernet)\nMonitor e visori con ingresso BNC, computer con RJ45"
+      },
+      "buy": {
+        "spool": "Modulo di bordo sky e modulo di terra ground (oppure un kit completo)\nTelecamera, flight controller e radiocomando – se non già presenti nel sistema",
+        "sky": "Modulo di terra ground e bobina in fibra ottica\nTelecamera e flight controller – non inclusi nel modulo",
+        "ground": "Modulo di bordo sky e bobina in fibra ottica\nBatteria o alimentatore DC 5–27 V con spina XT60",
+        "kit": "Telecamera, flight controller e radiocomando\nBatteria o alimentatore DC 5–27 V con spina XT60 per il modulo di terra"
+      },
+      "node": {
+        "operator": "Radiocomando, monitor o computer",
+        "ground": "Modulo ground",
+        "spool": "Bobina in fibra ottica",
+        "sky": "Modulo sky",
+        "aircraft": "Flight controller e telecamera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Buongiorno,",

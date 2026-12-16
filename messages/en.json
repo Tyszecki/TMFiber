@@ -349,7 +349,43 @@
     "related": "Related products",
     "wholesaleCta": "Larger quantities or institutional orders – send a wholesale enquiry.",
     "askForQuote": "Request a quote",
-    "salesSoon": "The shop will soon accept online orders. Until then, we prepare quotes on request."
+    "salesSoon": "The shop will soon accept online orders. Until then, we prepare quotes on request.",
+    "guide": {
+      "forWhomTitle": "Who it is for",
+      "compatTitle": "Compatibility",
+      "worksWith": "Works with",
+      "toBuy": "What else is needed",
+      "diagramTitle": "Connection diagram",
+      "diagramLabel": "Diagram of the fibre-optic link from the operator station to the unmanned vehicle",
+      "current": "this product",
+      "diagramNote": "A PDF connection guide will be added under “Downloads”.",
+      "forWhom": {
+        "spool": "For operators, manufacturers and integrators of FPV drones and other unmanned vehicles who need a link that radio interference cannot disrupt. Control and video travel through the fibre, so radio jamming does not break the link. Choose the spool length to match the planned range and route.",
+        "sky": "For builders and operators of unmanned vehicles who want to replace the radio link with fibre. Mounted on board, the module converts control, video and data into an optical signal that cannot be jammed by radio.",
+        "ground": "For the operator station: the ground module connects the radio transmitter, monitor or computer to the fibre-optic spool. Control and video arrive through the fibre, free from radio interference.",
+        "kit": "For anyone who wants a working fibre-optic link straight away: the set contains the spool and both modules. It solves radio interference without having to match components yourself.",
+        "accessory": "For users of TMFiber spools who want better protection for the spool, in a colour that suits their needs."
+      },
+      "works": {
+        "spool": "Single-mode optical modules with an FC connector, e.g. TMFiber sky and ground modules\nTMFiber sky and ground modules have an optical range of up to 40 km – for longer spools, check the range with the module supplier",
+        "sky": "Flight controllers and receivers with SBUS or CRSF (GH1.25-8P connector)\nCameras with analogue video output\nDevices with 10/100 Mbit/s Ethernet (RJ45), e.g. IP cameras\nOn-board power DC 5–27 V",
+        "ground": "Radio transmitters supporting CRSF-PPM or SBUS-PPM (GH1.25-8P connector)\nMonitors, goggles and recorders with a BNC video input (analogue video)\nComputers and routers with RJ45 100 Mbit/s (HD IP video and data)\nPower DC 5–27 V via an XT60 connector",
+        "kit": "Flight controllers and radio transmitters with SBUS or CRSF\nCameras with analogue output or IP cameras (Ethernet)\nMonitors and goggles with BNC input, computers with RJ45"
+      },
+      "buy": {
+        "spool": "Sky airborne module and ground module (or a complete kit)\nCamera, flight controller and radio transmitter – if not already part of the system",
+        "sky": "Ground module and fibre-optic spool\nCamera and flight controller – not included with the module",
+        "ground": "Sky airborne module and fibre-optic spool\nBattery or DC 5–27 V power supply with an XT60 plug",
+        "kit": "Camera, flight controller and radio transmitter\nBattery or DC 5–27 V power supply with an XT60 plug for the ground module"
+      },
+      "node": {
+        "operator": "Transmitter, monitor or computer",
+        "ground": "Ground module",
+        "spool": "Fibre-optic spool",
+        "sky": "Sky module",
+        "aircraft": "Flight controller and camera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Hello,",
