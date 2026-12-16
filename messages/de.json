@@ -349,7 +349,43 @@
     "related": "Ähnliche Produkte",
     "wholesaleCta": "Größere Mengen oder Bestellungen für Behörden – senden Sie eine Großhandelsanfrage.",
     "askForQuote": "Angebot anfragen",
-    "salesSoon": "Der Shop nimmt in Kürze Online-Bestellungen an. Bis dahin erstellen wir Angebote auf Anfrage."
+    "salesSoon": "Der Shop nimmt in Kürze Online-Bestellungen an. Bis dahin erstellen wir Angebote auf Anfrage.",
+    "guide": {
+      "forWhomTitle": "Für wen",
+      "compatTitle": "Kompatibilität",
+      "worksWith": "Funktioniert mit",
+      "toBuy": "Was zusätzlich benötigt wird",
+      "diagramTitle": "Anschlussschema",
+      "diagramLabel": "Schema der Glasfaserverbindung von der Bedienerstation zum unbemannten Fahrzeug",
+      "current": "dieses Produkt",
+      "diagramNote": "Eine Anschlussanleitung als PDF wird unter „Downloads“ ergänzt.",
+      "forWhom": {
+        "spool": "Für Betreiber, Hersteller und Integratoren von FPV-Drohnen und anderen unbemannten Fahrzeugen, die eine gegen Funkstörungen unempfindliche Verbindung benötigen. Steuerung und Video laufen über die Glasfaser, daher unterbricht Funkstörung die Verbindung nicht. Die Spulenlänge richtet sich nach geplanter Reichweite und Route.",
+        "sky": "Für Konstrukteure und Betreiber unbemannter Fahrzeuge, die die Funkverbindung durch Glasfaser ersetzen möchten. Das Bordmodul wandelt Steuerung, Video und Daten in ein optisches Signal um, das nicht per Funk gestört werden kann.",
+        "ground": "Für die Bedienerstation: Das Bodenmodul verbindet Fernsteuerung, Monitor oder Computer mit der Glasfaserspule. Steuerung und Video kommen über die Glasfaser, ohne Funkstörungen.",
+        "kit": "Für alle, die sofort eine Glasfaserverbindung in Betrieb nehmen möchten: Das Set enthält die Spule und beide Module. Es löst das Problem der Funkstörungen, ohne passende Komponenten suchen zu müssen.",
+        "accessory": "Für Nutzer von TMFiber-Spulen, die ihre Spule besser vor Beschädigung schützen möchten, in einer passenden Farbe."
+      },
+      "works": {
+        "spool": "Singlemode-Optikmodule mit FC-Stecker, z. B. TMFiber-Module sky und ground\nDie TMFiber-Module sky und ground haben eine optische Reichweite bis 40 km – bei längeren Spulen die Reichweite mit dem Modullieferanten klären",
+        "sky": "Flugcontroller und Empfänger mit SBUS oder CRSF (Stecker GH1.25-8P)\nKameras mit analogem Videoausgang\nGeräte mit Ethernet 10/100 Mbit/s (RJ45), z. B. IP-Kameras\nBordstromversorgung DC 5–27 V",
+        "ground": "Fernsteuerungen mit CRSF-PPM oder SBUS-PPM (Stecker GH1.25-8P)\nMonitore, Videobrillen und Rekorder mit BNC-Videoeingang (analoges Video)\nComputer und Router mit RJ45 100 Mbit/s (HD-IP-Video und Daten)\nStromversorgung DC 5–27 V über XT60-Stecker",
+        "kit": "Flugcontroller und Fernsteuerungen mit SBUS oder CRSF\nKameras mit Analogausgang oder IP-Kameras (Ethernet)\nMonitore und Videobrillen mit BNC-Eingang, Computer mit RJ45"
+      },
+      "buy": {
+        "spool": "Bordmodul sky und Bodenmodul ground (oder ein komplettes Set)\nKamera, Flugcontroller und Fernsteuerung – falls noch nicht im System vorhanden",
+        "sky": "Bodenmodul ground und Glasfaserspule\nKamera und Flugcontroller – nicht im Lieferumfang des Moduls",
+        "ground": "Bordmodul sky und Glasfaserspule\nAkku oder Netzteil DC 5–27 V mit XT60-Stecker",
+        "kit": "Kamera, Flugcontroller und Fernsteuerung\nAkku oder Netzteil DC 5–27 V mit XT60-Stecker für das Bodenmodul"
+      },
+      "node": {
+        "operator": "Fernsteuerung, Monitor oder Computer",
+        "ground": "Modul ground",
+        "spool": "Glasfaserspule",
+        "sky": "Modul sky",
+        "aircraft": "Flugcontroller und Kamera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Guten Tag,",

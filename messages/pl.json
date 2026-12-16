@@ -349,7 +349,43 @@
     "related": "Powiązane produkty",
     "wholesaleCta": "Większe ilości lub zamówienie dla instytucji – wyślij zapytanie hurtowe.",
     "askForQuote": "Zapytaj o ofertę",
-    "salesSoon": "Sklep wkrótce przyjmie zamówienia online. Do tego czasu przygotujemy ofertę na zapytanie."
+    "salesSoon": "Sklep wkrótce przyjmie zamówienia online. Do tego czasu przygotujemy ofertę na zapytanie.",
+    "guide": {
+      "forWhomTitle": "Dla kogo",
+      "compatTitle": "Kompatybilność",
+      "worksWith": "Współpracuje z",
+      "toBuy": "Co trzeba dokupić",
+      "diagramTitle": "Schemat podłączenia",
+      "diagramLabel": "Schemat łącza światłowodowego od stanowiska operatora do bezzałogowca",
+      "current": "ten produkt",
+      "diagramNote": "Instrukcja podłączenia w PDF zostanie dodana w sekcji „Dokumenty do pobrania”.",
+      "forWhom": {
+        "spool": "Dla operatorów, producentów i integratorów dronów FPV oraz innych bezzałogowców, którzy potrzebują łączności odpornej na zakłócenia radiowe. Sterowanie i obraz biegną światłowodem, więc zagłuszanie radiowe nie przerywa łącza. Długość szpuli dobiera się do planowanego zasięgu i trasy.",
+        "sky": "Dla konstruktorów i operatorów bezzałogowców, którzy chcą zastąpić łącze radiowe światłowodem. Moduł montowany na pokładzie zamienia sterowanie, obraz i dane na sygnał optyczny, którego nie da się zakłócić radiowo.",
+        "ground": "Dla stanowiska operatora: moduł naziemny łączy aparaturę, monitor lub komputer ze szpulą światłowodową. Sterowanie i obraz docierają przez światłowód, bez zakłóceń radiowych.",
+        "kit": "Dla osób, które chcą od razu uruchomić łącze światłowodowe: w komplecie są szpula oraz oba moduły. Rozwiązuje problem zakłóceń radiowych bez szukania pasujących do siebie elementów.",
+        "accessory": "Dla użytkowników szpul TMFiber, którzy chcą lepiej chronić szpulę przed uszkodzeniem, w kolorze dopasowanym do potrzeb."
+      },
+      "works": {
+        "spool": "Moduły optyczne jednomodowe ze złączem FC, np. moduły sky i ground TMFiber\nModuły sky i ground TMFiber mają zasięg optyczny do 40 km – przy dłuższych szpulach zasięg trzeba sprawdzić z dostawcą modułów",
+        "sky": "Kontrolery lotu i odbiorniki z protokołem SBUS lub CRSF (złącze GH1.25-8P)\nKamery z wyjściem wideo analogowego\nUrządzenia z Ethernetem 10/100 Mb/s (RJ45), np. kamery IP\nZasilanie z instalacji pokładowej DC 5–27 V",
+        "ground": "Aparatury obsługujące CRSF-PPM lub SBUS-PPM (złącze GH1.25-8P)\nMonitory, gogle i rejestratory z wejściem wideo BNC (obraz analogowy)\nKomputery i routery z RJ45 100 Mb/s (wideo IP HD i dane)\nZasilanie DC 5–27 V przez złącze XT60",
+        "kit": "Kontrolery lotu i aparatury z protokołem SBUS lub CRSF\nKamery z wyjściem analogowym lub kamery IP (Ethernet)\nMonitory i gogle z wejściem BNC, komputery z RJ45"
+      },
+      "buy": {
+        "spool": "Moduł pokładowy sky i moduł naziemny ground (albo gotowy zestaw)\nKamera, kontroler lotu i aparatura – jeśli nie ma ich jeszcze w systemie",
+        "sky": "Moduł naziemny ground i szpula światłowodowa\nKamera i kontroler lotu – nie wchodzą w skład modułu",
+        "ground": "Moduł pokładowy sky i szpula światłowodowa\nAkumulator lub zasilacz DC 5–27 V z wtykiem XT60",
+        "kit": "Kamera, kontroler lotu i aparatura\nAkumulator lub zasilacz DC 5–27 V z wtykiem XT60 dla modułu ground"
+      },
+      "node": {
+        "operator": "Aparatura, monitor lub komputer",
+        "ground": "Moduł ground",
+        "spool": "Szpula światłowodowa",
+        "sky": "Moduł sky",
+        "aircraft": "Kontroler lotu i kamera"
+      }
+    }
   },
   "Emails": {
     "greeting": "Dzień dobry,",
