@@ -8,6 +8,7 @@ import { buildSpecRows } from "@/lib/catalog/spec-rows";
 import type { ProductDetail } from "@/lib/catalog/types";
 import { getMessagesFor } from "@/lib/email/translator";
 import type { CompanySettings } from "@/lib/settings/schema";
+import { pdfLocale } from "./locale";
 
 const fontDir = path.join(process.cwd(), "src", "lib", "pdf", "fonts");
 const LOGO_PATH = path.join(process.cwd(), "src", "lib", "pdf", "assets", "tmfiber-logo.png");
@@ -95,7 +96,8 @@ export type DatasheetInput = {
 };
 
 /** Product datasheet generated from catalog data only (no extra claims). */
-export async function renderDatasheetPdf({ product, locale, company, productUrl, generatedAt }: DatasheetInput): Promise<Buffer> {
+export async function renderDatasheetPdf({ product, locale: requested, company, productUrl, generatedAt }: DatasheetInput): Promise<Buffer> {
+  const locale = pdfLocale(requested);
   registerFonts();
   const messages = await getMessagesFor(locale);
   const t = createTranslator({ locale, messages, namespace: "Datasheet" });

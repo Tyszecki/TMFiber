@@ -238,3 +238,12 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - TMFiber (Sopot) jako importer i podmiot odpowiedzialny w UE (GPSR) – potwierdzone przez właściciela. Producent: do uzupełnienia.
 - Z odpowiedzi dostawcy na stronę trafiły tylko: kod HS szpul, warunki przechowywania i protokół OTDR na życzenie.
   Ceny zakupu, MOQ, warunki płatności, gwarancja dostawcy i dane bankowe – nie są publikowane.
+
+## Język chiński (16.12.2026)
+- Chiński uproszczony jako 11. język, kod `zh` (adresy `/zh/...`, `html lang="zh"`, Open Graph `zh_CN`, Stripe `zh`).
+- Adresy podstron po chińsku = adresy angielskie (`/zh/shop`, `/zh/wholesale`) – ASCII i czytelne dla klientów B2B.
+- Treści produktów (nazwy, opisy) nie mają jeszcze wersji chińskiej – strona pokazuje wtedy wersję angielską (`fallbackChain`).
+- PDF (karta katalogowa, proforma) i obrazek do udostępniania są dla `zh` po angielsku: dołączona czcionka IBM Plex nie ma
+  znaków chińskich (`src/lib/pdf/locale.ts`).
+- Baza: migracja `20261216200000_locale_zh.sql` dopuszcza `zh` w zamówieniach, zapytaniach ofertowych i profilach.
+- Tłumaczenie interfejsu i poradników wykonane przez AI – warto, by sprawdził je native speaker.

@@ -9,7 +9,7 @@ export { absoluteUrl };
 
 export const OG_LOCALES: Record<AppLocale, string> = {
   pl: "pl_PL", en: "en_GB", uk: "uk_UA", de: "de_DE", fr: "fr_FR",
-  it: "it_IT", sv: "sv_SE", da: "da_DK", nb: "nb_NO", fi: "fi_FI",
+  it: "it_IT", sv: "sv_SE", da: "da_DK", nb: "nb_NO", fi: "fi_FI", zh: "zh_CN",
 };
 
 /** Canonical URL plus hreflang alternates (all locales and x-default = Polish). */

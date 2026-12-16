@@ -137,6 +137,19 @@ const H = {
     stats: "Jos Plausible-tilastot ovat käytössä, ne toimivat ilman evästeitä.",
     stripe: "Verkkomaksut käsittelee Stripe omalla sivullaan; Stripe voi käyttää omia evästeitään.",
   },
+  zh: {
+    terms: ["总则", "定义", "下单", "价格与付款", "履约与配送", "撤销权", "投诉", "企业客户", "出口限制", "个人数据", "最终条款"],
+    privacy: ["数据控制者", "处理范围和目的", "法律依据", "数据接收方", "向欧洲经济区以外传输", "保存期限", "数据主体的权利", "Cookie", "联系方式"],
+    cookies: ["什么是 Cookie", "本店使用的 Cookie", "浏览器存储", "统计", "管理 Cookie"],
+    table: ["名称", "用途", "保存期限"],
+    rows: [
+      ["NEXT_LOCALE", "记住所选语言", "1 年"],
+      ["sb-…-auth-token", "保持登录状态（仅限已登录用户）", "直至退出登录"],
+    ],
+    storage: ["cart:v1 – 购物车内容", "buyer-type – “我以企业身份购买”选项", "clear-cart-after-order – 下单后清空购物车的技术标记（会话）"],
+    stats: "如启用 Plausible 统计，则其不使用 Cookie。",
+    stripe: "在线支付由 Stripe 在单独页面上处理；Stripe 可能使用其自己的 Cookie。",
+  },
 };
 
 const front = (version) => `---\nversion: ${version}\nstatus: draft\n---\n\n`;

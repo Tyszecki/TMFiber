@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { createTranslator } from "next-intl";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { BRAND_NAME } from "@/lib/brand";
+import { pdfLocale } from "@/lib/pdf/locale";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -14,7 +15,7 @@ const fontDir = join(process.cwd(), "src/lib/pdf/fonts");
 /** Default share image per language: brand logo, tagline and a technical label (design tokens, no gradients). */
 export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: current } = await params;
-  const locale: AppLocale = (routing.locales as readonly string[]).includes(current) ? (current as AppLocale) : routing.defaultLocale;
+  const locale = pdfLocale((routing.locales as readonly string[]).includes(current) ? (current as AppLocale) : routing.defaultLocale);
   const [messages, regular, semibold, logo] = await Promise.all([
     import(`../../../messages/${locale}.json`).then((m) => m.default),
     readFile(join(fontDir, "IBMPlexSans-Regular.woff")),
