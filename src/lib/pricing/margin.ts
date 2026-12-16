@@ -45,12 +45,16 @@ export function eurFromPln(plnNet: number, eurPln: number | null): number | null
   return Math.round(plnNet / eurPln / 100) * 100;
 }
 
-/** Slider range for the sale price: from half of the cost (or 0) to 5× the cost, always covering the current price. */
-export function sliderRange(cost: number | null, current: number): { min: number; max: number } {
-  const base = cost && cost > 0 ? cost : Math.max(current, 10000);
-  const min = cost && cost > 0 ? Math.floor(cost / 2 / 100) * 100 : 0;
-  const max = Math.ceil(Math.max(base * 5, current * 1.2) / 100) * 100;
-  return { min: Math.min(min, current), max };
+/** Default top of the sale price slider: 10 000 zł (in grosze). */
+export const SLIDER_MAX_DEFAULT = 1_000_000;
+
+/**
+ * Fixed slider range for the sale price: 0 … 10 000 zł, or up to the next full 1000 zł when the
+ * current price is already higher. Computed once per product so the scale does not move while dragging.
+ */
+export function sliderRange(current: number | null): { min: number; max: number } {
+  const max = current != null && current > SLIDER_MAX_DEFAULT ? Math.ceil(current / 100_000) * 100_000 : SLIDER_MAX_DEFAULT;
+  return { min: 0, max };
 }
 
 /** Parses "12,34" / "12.34" → 1234 minor units; empty → null; invalid → NaN. */

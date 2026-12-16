@@ -38,10 +38,10 @@ describe("saleForMarkup / eurFromPln / sliderRange", () => {
     expect(eurFromPln(422000, 4.22)).toBe(100000);
     expect(eurFromPln(100000, null)).toBeNull();
   });
-  it("slider covers half the cost to 5× the cost and the current price", () => {
-    expect(sliderRange(100000, 150000)).toEqual({ min: 50000, max: 500000 });
-    expect(sliderRange(100000, 900000).max).toBe(1080000);
-    expect(sliderRange(null, 0)).toEqual({ min: 0, max: 50000 });
+  it("slider is 0–10 000 zł, longer only for a higher current price", () => {
+    expect(sliderRange(null)).toEqual({ min: 0, max: 1_000_000 });
+    expect(sliderRange(150000)).toEqual({ min: 0, max: 1_000_000 });
+    expect(sliderRange(1_154_400)).toEqual({ min: 0, max: 1_200_000 });
   });
 });
 
