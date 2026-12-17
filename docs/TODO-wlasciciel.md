@@ -117,6 +117,12 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Prawnik: polityka prywatności – Google Analytics (Google Ireland Ltd.) jako odbiorca danych, podstawa: zgoda,
       możliwy transfer do USA (EU-U.S. Data Privacy Framework). Polityka cookies ma już wpisane cookies `_ga`.
 
+## Statystyki Vercel (17.12.2026)
+- [x] Włączone Vercel Web Analytics w projekcie tm_fiber (plan Hobby, bez opłat). Wyniki: Vercel → tm_fiber → Analytics.
+- [ ] Prawnik: polityka prywatności – Vercel Web Analytics (Vercel Inc.) jako dostawca statystyk bez cookies
+      (odwiedzone strony, kraj, urządzenie, przeglądarka, źródło wejścia; bez cookies, odwiedzający rozpoznawany
+      tylko przez skrót ważny jeden dzień), podstawa prawna i ewentualny transfer do USA – do oceny prawnika.
+
 ## Ceny i marże (16.12.2026)
 - [ ] Uruchomić plik SQL `zmiany-16-12-2026.sql` (pliki projektu → panel-admina/ceny-i-marze) w Supabase → SQL Editor na bazie produkcyjnej.
       Zakłada tabelę cen zakupu, wpisuje dane firmy, adres zwrotów, importera, zmiany w opisach szpul i ceny zakupu od dostawcy.

@@ -247,3 +247,11 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
   znaków chińskich (`src/lib/pdf/locale.ts`).
 - Baza: migracja `20261216200000_locale_zh.sql` dopuszcza `zh` w zamówieniach, zapytaniach ofertowych i profilach.
 - Tłumaczenie interfejsu i poradników wykonane przez AI – warto, by sprawdził je native speaker.
+
+## Statystyki Vercel (17.12.2026)
+- Vercel Web Analytics (`@vercel/analytics`) w układzie sklepu – liczy odsłony na wszystkich wersjach językowych,
+  bez cookies, więc bez zgody w banerze; Google Analytics dalej działa tylko po zgodzie.
+- Skrypt ładowany tylko w buildach na Vercel (`VERCEL=1`); na innych hostach i w testach e2e go nie ma.
+- Z adresów usuwane są parametry zapytania poza `utm_*` (np. identyfikatory sesji płatności).
+- Zdarzenia własne (dodanie do koszyka, zapytanie o ofertę) w Vercel wymagają planu Pro – pominięte.
+  Te kliknięcia zbiera już własny licznik sklepu (panel → Statystyki) i Google Analytics.
