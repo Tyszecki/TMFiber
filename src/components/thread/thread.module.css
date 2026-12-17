@@ -1293,7 +1293,7 @@
 }
 @media (min-width: 48rem) {
   .trust {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .trust li {
@@ -1313,28 +1313,6 @@
   background: var(--core);
   box-shadow: 0 0 6px rgba(var(--glow), 0.9);
 }
-/* Stock highlight: the amount in the gold of the TMFiber logo. */
-.trustStock {
-  color: var(--text);
-}
-.trust li.trustStock::before {
-  background: var(--color-sand-400);
-  box-shadow: 0 0 6px rgba(200, 178, 122, 0.8);
-}
-.gold {
-  display: block;
-  margin-block: 0.1rem;
-  font-family: var(--font-inter-tight), var(--font-plex-sans), sans-serif;
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--color-sand-400);
-  white-space: nowrap;
-  text-decoration: underline 1px rgba(200, 178, 122, 0.6);
-  text-underline-offset: 0.2em;
-}
-
 /* ---------------- Scene 8: connected ---------------- */
 
 .connect {

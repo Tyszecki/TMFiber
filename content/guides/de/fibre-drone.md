@@ -37,6 +37,6 @@ Vergleich beider Technologien: [Glasfaser oder Funk](guide:fibre-vs-radio).
 
 ## Einsatzbereiche
 
-Überall dort, wo Funk unzuverlässig oder unerwünscht ist: bei starken elektromagnetischen Störungen, bei der Inspektion von Anlagen sowie in Verteidigung und Ausbildung. TMFiber-Spulen und -Module werden in Polen montiert und von einem polnischen Unternehmen mit Rechnung inkl. MwSt. verkauft, Versand in die EU, die Ukraine und NATO-Staaten.
+Überall dort, wo Funk unzuverlässig oder unerwünscht ist: bei starken elektromagnetischen Störungen, bei der Inspektion von Anlagen sowie in Verteidigung und Ausbildung. TMFiber-Spulen und -Module durchlaufen eine Qualitätskontrolle und werden von einem polnischen Unternehmen mit Rechnung inkl. MwSt. aus Polen versandt, in die EU und NATO-Staaten.
 
 Für Großbestellungen oder besondere Anwendungen bitten wir um eine [Angebotsanfrage](route:/wholesale).

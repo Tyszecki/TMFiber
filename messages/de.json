@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Glasfaser für FPV-Drohnen: Spulen 1–90 km und Module",
-    "description": "Glasfaser für FPV-Drohnen und unbemannte Fahrzeuge: Glasfaserspulen von 1 bis 90 km sowie Sky- und Ground-Module für eine Steuerung ohne Funkstörungen. Polnisches Unternehmen, Rechnung mit MwSt., Versand in die EU, die Ukraine und NATO-Staaten."
+    "description": "Glasfaser für FPV-Drohnen und unbemannte Fahrzeuge: Glasfaserspulen von 1 bis 90 km sowie Sky- und Ground-Module für eine Steuerung ohne Funkstörungen. Polnisches Unternehmen, Rechnung mit MwSt., Versand in die EU und NATO-Staaten."
   },
   "Common": {
     "skipToContent": "Zum Inhalt springen",
@@ -49,7 +49,7 @@
     "paymentHeading": "Zahlung",
     "paymentMethods": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Unternehmen können zusätzlich per Überweisung auf Proforma-Rechnung zahlen.",
     "shippingHeading": "Versand",
-    "shippingCountries": "Alle 27 Länder der Europäischen Union, die Ukraine sowie weitere NATO-Staaten.",
+    "shippingCountries": "Alle 27 Länder der Europäischen Union und NATO-Staaten. Die vollständige Länderliste steht auf der Seite „Versand und Zahlung“.",
     "rights": "© {year} {brand}. Alle Rechte vorbehalten."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "Wie lange dauert die Abwicklung einer Bestellung?",
       "a1": "Der Versand erfolgt derzeit innerhalb von {min}–{max} Tagen nach Zahlungseingang. Das voraussichtliche Versanddatum steht bei jedem Produkt und in der Bestellbestätigung.",
       "q2": "In welche Länder wird geliefert?",
-      "a2": "In alle 27 Länder der Europäischen Union, in die Ukraine und in weitere NATO-Staaten (u. a. USA, Kanada, Vereinigtes Königreich, Norwegen, Türkei). Lieferungen nach Russland und Belarus sind nicht möglich.",
+      "a2": "In alle 27 Länder der Europäischen Union und in NATO-Staaten (u. a. USA, Kanada, Vereinigtes Königreich, Norwegen, Türkei). Die vollständige Länderliste steht auf der Seite „Versand und Zahlung“. Lieferungen nach Russland und Belarus sind nicht möglich.",
       "q3": "Welche Zahlungsarten gibt es?",
       "a3": "Zahlungskarte, BLIK, Przelewy24, Apple Pay, Google Pay und SEPA. Unternehmen können außerdem per Überweisung auf Proforma-Rechnung zahlen.",
       "q4": "Erhalte ich eine Rechnung mit ausgewiesener MwSt.?",
@@ -213,10 +213,9 @@
         "attenuationText": "Typisch bei 1550 nm, maximal 0,25 dB/km.",
         "trustLabel": "Warum TMFiber",
         "trust": {
-          "poland": "In Polen montiert",
+          "poland": "Qualitätskontrolle und Versand aus Polen",
           "company": "Polnisches Unternehmen, polnischer Vertrag, Rechnung mit MwSt.",
-          "shipping": "Versand in die EU, die Ukraine und NATO-Länder",
-          "stock": "Ca. <gold>800.000 km</gold> Glasfaser jederzeit verfügbar"
+          "shipping": "Versand in die EU und NATO-Länder"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Gewicht"
   },
   "Shop": {
-    "intro": "Glasfaserspulen von 1 bis 90 km, Sky- und Ground-Module sowie Komplettsets. Verfügbar sind rund 800.000 km Glasfaser.",
+    "intro": "Glasfaserspulen von 1 bis 90 km, Sky- und Ground-Module sowie Komplettsets.",
     "filtersLabel": "Filter",
     "type": "Typ",
     "all": "Alle",
@@ -305,7 +304,8 @@
     "preorderShipping": "Voraussichtlicher Versand: {from}–{to}",
     "preorderShippingDays": "Voraussichtlicher Versand {min}–{max} Tage nach Zahlungseingang",
     "unavailable": "Vorübergehend nicht verfügbar",
-    "unavailableHint": "Bitte kontaktieren Sie uns zum Liefertermin."
+    "unavailableHint": "Bitte kontaktieren Sie uns zum Liefertermin.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Brotkrumennavigation",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Anfrage für größere Mengen, Angebote für Behörden oder wiederkehrende Beschaffung. Das Angebot erhalten Sie per E-Mail. Verfügbar sind rund 800.000 km Glasfaser.",
+    "intro": "Anfrage für größere Mengen, Angebote für Behörden oder wiederkehrende Beschaffung. Das Angebot erhalten Sie per E-Mail.",
     "vatId": "Steuernummer / USt-IdNr. (optional)",
     "products": "Produkte und Mengen",
     "product": "Produkt",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Rechnungen",
       "invoicesText": "Für jede Bestellung stellen wir eine Rechnung mit ausgewiesener MwSt. aus.",
       "invoicesEu": "Unternehmen aus anderen EU-Ländern mit in VIES aktiver USt-IdNr. erhalten eine Rechnung mit 0 % (Reverse Charge).",
-      "invoicesExport": "Lieferungen in die Ukraine und in Länder außerhalb der EU werden als Ausfuhr mit 0 % abgerechnet.",
+      "invoicesExport": "Lieferungen in Länder außerhalb der EU werden als Ausfuhr mit 0 % abgerechnet.",
       "wholesaleLink": "Großhandels- und Behördenbestellungen – Angebot anfragen"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Glasfaserspulen und Kommunikationsmodule zur Steuerung unbemannter Fahrzeuge über Glasfaser.",
       "offerTitle": "Angebot",
-      "offerText": "Glasfaserspulen von 1 bis 90 km, Bordmodule sky, Bodenmodule ground und Sets. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union, der Ukraine und NATO-Staaten.",
+      "offerText": "Glasfaserspulen von 1 bis 90 km, Bordmodule sky, Bodenmodule ground und Sets. Für Hersteller, Unternehmen, Behörden und Privatkunden in Polen, der Europäischen Union und NATO-Staaten.",
       "shopLink": "Produkte ansehen",
-      "lead": "TMFiber liefert Glasfaserspulen und Module für die Glasfaserkommunikation mit unbemannten Fahrzeugen. Die Produkte werden in Polen montiert.",
+      "lead": "TMFiber liefert Glasfaserspulen und Module für die Glasfaserkommunikation mit unbemannten Fahrzeugen. Die Produkte durchlaufen eine Qualitätskontrolle und werden aus Polen versandt.",
       "ctaContact": "Kontakt",
       "heroImageAlt": "Spulengehäuse Spool Case by TMFiber in Oliv",
       "stats": {
         "label": "In Zahlen",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "Spulenlängen",
-        "fibreValue": "ca. 800.000 km",
-        "fibreLabel": "Glasfaser bestellbar",
         "leadLabel": "Versandzeit für Vorbestellprodukte",
-        "shippingValue": "EU · UA · NATO",
+        "shippingValue": "EU · NATO",
         "shippingLabel": "Versandländer"
       },
       "offerLabel": "Produkte",
@@ -868,7 +866,7 @@
         "step3Title": "Abwicklung",
         "step3Text": "Lagerware wird in 1–3 Werktagen versandt, Vorbestellprodukte innerhalb von {min}–{max} Tagen nach Zahlungseingang.",
         "step4Title": "Versand und Rechnung",
-        "step4Text": "Versand mit Sendungsverfolgung in die EU, die Ukraine und NATO-Länder. Rechnung zu jeder Bestellung."
+        "step4Text": "Versand mit Sendungsverfolgung. Rechnung zu jeder Bestellung."
       },
       "companyLabel": "Verkäufer",
       "companyDataTitle": "Firmendaten",
@@ -889,7 +887,7 @@
       "businessCta": "Großhandelsanfrage"
     },
     "documents": {
-      "intro": "Datenblätter, CE-Konformitätserklärungen und Anleitungen der Produkte sowie die Dokumente des Shops.",
+      "intro": "Datenblätter der Produkte sowie die Dokumente des Shops.",
       "productsTitle": "Produktdokumente",
       "legalTitle": "Dokumente des Shops"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Warum TMFiber",
-    "title": "Polnisches Produkt, polnisches Unternehmen",
-    "intro": "TMFiber-Spulen und -Module werden in Polen montiert. Der Verkauf erfolgt durch ein polnisches Unternehmen: polnischer Vertrag, polnische Rechnung und klare Bedingungen.",
+    "title": "Polnisches Unternehmen, klare Bedingungen",
+    "intro": "Der Verkauf erfolgt durch ein polnisches Unternehmen: polnischer Vertrag, polnische Rechnung und klare Bedingungen. Die Produkte durchlaufen eine Qualitätskontrolle und werden aus Polen versandt.",
     "madeInPoland": {
-      "title": "In Polen montiert",
-      "text": "Spulen und Module werden in Polen montiert. Ein heimisches Produkt, für das ein konkretes Unternehmen verantwortlich ist."
+      "title": "Qualitätskontrolle und Versand aus Polen",
+      "text": "Die Produkte durchlaufen eine Qualitätskontrolle und werden aus Polen versandt. Ein konkretes polnisches Unternehmen ist für sie verantwortlich."
     },
     "polishCompany": {
       "title": "Polnisches Unternehmen, polnischer Vertrag",
@@ -915,8 +913,8 @@
       "text": "Eine Rechnung zu jeder Bestellung. Für Unternehmen aus der EU Reverse-Charge nach Prüfung der USt-IdNr."
     },
     "tested": {
-      "title": "Geprüft und zertifiziert",
-      "text": "Ein bewährtes Produkt mit vollständigen technischen Daten auf der Website und im PDF-Datenblatt."
+      "title": "Vollständige technische Daten",
+      "text": "Vollständige technische Daten auf der Website und im PDF-Datenblatt."
     },
     "clearTerms": {
       "title": "Klare Bedingungen",

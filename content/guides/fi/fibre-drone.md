@@ -37,6 +37,6 @@ Tekniikoiden vertailu: [valokuitu vai radio](guide:fibre-vs-radio).
 
 ## Missä valokuitudrooneja käytetään
 
-Kaikkialla, missä radioyhteys on epäluotettava tai ei-toivottu: voimakkaiden sähkömagneettisten häiriöiden ympäristöissä, rakenteiden tarkastuksissa sekä puolustus- ja koulutuskäytössä. TMFiberin kelat ja moduulit kootaan Puolassa, ja niitä myy puolalainen yritys ALV-laskulla, toimitus EU:hun, Ukrainaan ja Nato-maihin.
+Kaikkialla, missä radioyhteys on epäluotettava tai ei-toivottu: voimakkaiden sähkömagneettisten häiriöiden ympäristöissä, rakenteiden tarkastuksissa sekä puolustus- ja koulutuskäytössä. TMFiberin kelat ja moduulit läpäisevät laadunvalvonnan, ja puolalainen yritys lähettää ne Puolasta ALV-laskulla EU:hun ja Nato-maihin.
 
 Tukkutilauksissa tai erityisissä käyttökohteissa pyydämme lähettämään [tarjouspyynnön](route:/wholesale).

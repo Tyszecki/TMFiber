@@ -37,6 +37,6 @@ Sammenligning af teknologierne: [fiber eller radio](guide:fibre-vs-radio).
 
 ## Hvor bruges fiberstyrede droner
 
-Overalt hvor radio er upålidelig eller uønsket: i miljøer med kraftige elektromagnetiske forstyrrelser, ved inspektion af anlæg samt inden for forsvar og uddannelse. TMFibers spoler og moduler samles i Polen og sælges af en polsk virksomhed med momsfaktura, levering til EU, Ukraine og NATO-lande.
+Overalt hvor radio er upålidelig eller uønsket: i miljøer med kraftige elektromagnetiske forstyrrelser, ved inspektion af anlæg samt inden for forsvar og uddannelse. TMFibers spoler og moduler kvalitetskontrolleres og sendes fra Polen af en polsk virksomhed med momsfaktura, til EU og NATO-lande.
 
 Ved engrosordrer eller særlige anvendelser bedes du sende en [tilbudsforespørgsel](route:/wholesale).

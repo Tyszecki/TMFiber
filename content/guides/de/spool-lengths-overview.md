@@ -27,4 +27,4 @@ Für große Reichweiten und größere Plattformen mit ausreichender Nutzlast. Hi
 
 ## Verfügbarkeit und Lieferung
 
-Die meisten Spulen sind im Vorverkauf: Wir bestellen sie nach Zahlungseingang, das voraussichtliche Versanddatum steht bei jedem Produkt. Zu jeder Bestellung gibt es eine Rechnung mit MwSt. Versand in EU-Länder, die Ukraine und NATO-Staaten. Alle Längen: [Shop](route:/shop). Größere Mengen: [Angebotsanfrage](route:/wholesale).
+Die meisten Spulen sind im Vorverkauf: Wir bestellen sie nach Zahlungseingang, das voraussichtliche Versanddatum steht bei jedem Produkt. Zu jeder Bestellung gibt es eine Rechnung mit MwSt. Versand in EU- und NATO-Staaten. Alle Längen: [Shop](route:/shop). Größere Mengen: [Angebotsanfrage](route:/wholesale).

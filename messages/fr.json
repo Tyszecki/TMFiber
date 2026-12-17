@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fibre optique pour drone FPV : bobines 1–90 km et modules",
-    "description": "Fibre optique pour drones FPV et véhicules sans pilote : bobines de fibre optique de 1 à 90 km et modules sky et ground pour un pilotage insensible au brouillage radio. Société polonaise, facture avec TVA, livraison dans l’UE, en Ukraine et dans les pays de l’OTAN."
+    "description": "Fibre optique pour drones FPV et véhicules sans pilote : bobines de fibre optique de 1 à 90 km et modules sky et ground pour un pilotage insensible au brouillage radio. Société polonaise, facture avec TVA, livraison dans l’UE et les pays de l’OTAN."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -49,7 +49,7 @@
     "paymentHeading": "Paiement",
     "paymentMethods": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Les professionnels peuvent aussi payer par virement sur facture proforma.",
     "shippingHeading": "Livraison",
-    "shippingCountries": "Les 27 pays de l’Union européenne, l’Ukraine et les autres pays de l’OTAN.",
+    "shippingCountries": "Les 27 pays de l’Union européenne et les pays de l’OTAN. La liste complète des pays figure sur la page « Livraison et paiement ».",
     "rights": "© {year} {brand}. Tous droits réservés."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "Quel est le délai de traitement d’une commande ?",
       "a1": "L’expédition intervient actuellement sous {min} à {max} jours après réception du paiement. La date d’expédition estimée figure sur chaque produit et dans la confirmation de commande.",
       "q2": "Dans quels pays livrez-vous ?",
-      "a2": "Dans les 27 pays de l’Union européenne, en Ukraine et dans les autres pays de l’OTAN (notamment États-Unis, Canada, Royaume-Uni, Norvège, Turquie). La livraison vers la Russie et la Biélorussie n’est pas possible.",
+      "a2": "Dans les 27 pays de l’Union européenne et dans les pays de l’OTAN (notamment États-Unis, Canada, Royaume-Uni, Norvège, Turquie). La liste complète des pays figure sur la page « Livraison et paiement ». La livraison vers la Russie et la Biélorussie n’est pas possible.",
       "q3": "Quels moyens de paiement sont acceptés ?",
       "a3": "Carte bancaire, BLIK, Przelewy24, Apple Pay, Google Pay et SEPA. Les professionnels peuvent également payer par virement sur facture proforma.",
       "q4": "Une facture avec TVA est-elle émise ?",
@@ -213,10 +213,9 @@
         "attenuationText": "Typique à 1550 nm, maximum 0,25 dB/km.",
         "trustLabel": "Pourquoi TMFiber",
         "trust": {
-          "poland": "Assemblé en Pologne",
+          "poland": "Contrôle qualité et expédition depuis la Pologne",
           "company": "Entreprise polonaise, contrat polonais, facture avec TVA",
-          "shipping": "Livraison dans l’UE, en Ukraine et dans les pays de l’OTAN",
-          "stock": "Env. <gold>800 000 km</gold> de fibre disponibles à tout moment"
+          "shipping": "Livraison dans l’UE et les pays de l’OTAN"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Masse"
   },
   "Shop": {
-    "intro": "Bobines de fibre optique de 1 à 90 km, modules sky et ground et kits complets. Environ 800 000 km de fibre sont disponibles.",
+    "intro": "Bobines de fibre optique de 1 à 90 km, modules sky et ground et kits complets.",
     "filtersLabel": "Filtres",
     "type": "Type",
     "all": "Tous",
@@ -305,7 +304,8 @@
     "preorderShipping": "Expédition estimée : {from}–{to}",
     "preorderShippingDays": "Expédition estimée sous {min} à {max} jours après le paiement",
     "unavailable": "Temporairement indisponible",
-    "unavailableHint": "Contactez-nous pour connaître le délai de livraison."
+    "unavailableHint": "Contactez-nous pour connaître le délai de livraison.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Fil d’Ariane",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Demande pour des quantités importantes, une offre institutionnelle ou des achats récurrents. Le devis sera envoyé par e-mail. Environ 800 000 km de fibre sont disponibles.",
+    "intro": "Demande pour des quantités importantes, une offre institutionnelle ou des achats récurrents. Le devis sera envoyé par e-mail.",
     "vatId": "Numéro fiscal / TVA (facultatif)",
     "products": "Produits et quantités",
     "product": "Produit",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Factures",
       "invoicesText": "Une facture avec TVA est émise pour chaque commande.",
       "invoicesEu": "Les entreprises d’autres pays de l’UE dont le numéro de TVA est actif dans VIES reçoivent une facture à 0 % (autoliquidation).",
-      "invoicesExport": "Les livraisons vers l’Ukraine et les pays hors UE sont facturées comme exportations à 0 %.",
+      "invoicesExport": "Les livraisons vers les pays hors UE sont facturées comme exportations à 0 %.",
       "wholesaleLink": "Commandes en gros et institutionnelles – demande de devis"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Bobines de fibre optique et modules de communication pour le pilotage de véhicules sans pilote par fibre optique.",
       "offerTitle": "Offre",
-      "offerText": "Bobines de fibre optique de 1 à 90 km, modules embarqués sky, modules sol ground et kits. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne, en Ukraine et dans les pays de l’OTAN.",
+      "offerText": "Bobines de fibre optique de 1 à 90 km, modules embarqués sky, modules sol ground et kits. Vente aux fabricants, entreprises, institutions et particuliers en Pologne, dans l’Union européenne et dans les pays de l’OTAN.",
       "shopLink": "Voir les produits",
-      "lead": "TMFiber fournit des bobines de fibre optique et des modules pour la communication par fibre avec des véhicules sans pilote. Les produits sont assemblés en Pologne.",
+      "lead": "TMFiber fournit des bobines de fibre optique et des modules pour la communication par fibre avec des véhicules sans pilote. Les produits passent un contrôle qualité et sont expédiés depuis la Pologne.",
       "ctaContact": "Contact",
       "heroImageAlt": "Boîtier de bobine Spool Case by TMFiber, couleur olive",
       "stats": {
         "label": "En chiffres",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "longueurs de bobine",
-        "fibreValue": "env. 800 000 km",
-        "fibreLabel": "de fibre disponible à la commande",
         "leadLabel": "délai d’expédition des produits en précommande",
-        "shippingValue": "UE · UA · OTAN",
+        "shippingValue": "UE · OTAN",
         "shippingLabel": "pays de livraison"
       },
       "offerLabel": "Produits",
@@ -868,7 +866,7 @@
         "step3Title": "Traitement",
         "step3Text": "Les produits en stock sont expédiés sous 1–3 jours ouvrés, les produits en précommande sous {min}–{max} jours après réception du paiement.",
         "step4Title": "Livraison et facture",
-        "step4Text": "Envoi avec numéro de suivi vers l’UE, l’Ukraine et les pays de l’OTAN. Une facture pour chaque commande."
+        "step4Text": "Envoi avec numéro de suivi. Une facture pour chaque commande."
       },
       "companyLabel": "Vendeur",
       "companyDataTitle": "Coordonnées de l’entreprise",
@@ -889,7 +887,7 @@
       "businessCta": "Demande de devis"
     },
     "documents": {
-      "intro": "Fiches techniques, déclarations de conformité CE et notices des produits, ainsi que les documents de la boutique.",
+      "intro": "Fiches techniques des produits et documents de la boutique.",
       "productsTitle": "Documents des produits",
       "legalTitle": "Documents de la boutique"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Pourquoi TMFiber",
-    "title": "Un produit polonais, une entreprise polonaise",
-    "intro": "Les bobines et modules TMFiber sont assemblés en Pologne. La vente est assurée par une entreprise polonaise : contrat polonais, facture polonaise et conditions claires.",
+    "title": "Une entreprise polonaise, des conditions claires",
+    "intro": "La vente est assurée par une entreprise polonaise : contrat polonais, facture polonaise et conditions claires. Les produits passent un contrôle qualité et sont expédiés depuis la Pologne.",
     "madeInPoland": {
-      "title": "Assemblé en Pologne",
-      "text": "Les bobines et modules sont assemblés en Pologne. Un produit national dont une entreprise précise est responsable."
+      "title": "Contrôle qualité et expédition depuis la Pologne",
+      "text": "Les produits passent un contrôle qualité et sont expédiés depuis la Pologne. Une entreprise polonaise précise en est responsable."
     },
     "polishCompany": {
       "title": "Entreprise polonaise, contrat polonais",
@@ -915,8 +913,8 @@
       "text": "Une facture pour chaque commande. Pour les entreprises de l’UE, autoliquidation après vérification du numéro de TVA."
     },
     "tested": {
-      "title": "Testé et certifié",
-      "text": "Un produit éprouvé, avec l’ensemble des paramètres techniques sur le site et dans la fiche technique PDF."
+      "title": "Données techniques complètes",
+      "text": "L’ensemble des paramètres techniques sur le site et dans la fiche technique PDF."
     },
     "clearTerms": {
       "title": "Conditions claires",

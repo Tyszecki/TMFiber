@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fibre optic for FPV drones: 1–90 km spools and modules",
-    "description": "Fibre optic for FPV drones and unmanned vehicles: fibre-optic spools from 1 to 90 km plus sky and ground modules for control that radio jamming cannot reach. Polish company, VAT invoice, shipping to the EU, Ukraine and NATO countries."
+    "description": "Fibre optic for FPV drones and unmanned vehicles: fibre-optic spools from 1 to 90 km plus sky and ground modules for control that radio jamming cannot reach. Polish company, VAT invoice, shipping to the EU and NATO countries."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -49,7 +49,7 @@
     "paymentHeading": "Payment",
     "paymentMethods": "Payment card, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Businesses can also pay by bank transfer against a proforma invoice.",
     "shippingHeading": "Shipping",
-    "shippingCountries": "All 27 European Union countries, Ukraine and other NATO countries.",
+    "shippingCountries": "All 27 European Union countries and NATO countries. The full list of countries is on the “Shipping and payment” page.",
     "rights": "© {year} {brand}. All rights reserved."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "How long does order fulfilment take?",
       "a1": "Orders are currently dispatched within {min}–{max} days of payment being received. The estimated dispatch date is shown on each product and in the order confirmation.",
       "q2": "Which countries do you ship to?",
-      "a2": "All 27 European Union countries, Ukraine and other NATO countries (including the USA, Canada, the United Kingdom, Norway and Türkiye). Shipping to Russia and Belarus is not possible.",
+      "a2": "All 27 European Union countries and NATO countries (including the USA, Canada, the United Kingdom, Norway and Türkiye). The full list of countries is on the “Shipping and payment” page. Shipping to Russia and Belarus is not possible.",
       "q3": "Which payment methods are available?",
       "a3": "Payment card, BLIK, Przelewy24, Apple Pay, Google Pay and SEPA. Businesses can also pay by bank transfer against a proforma invoice.",
       "q4": "Do I get a VAT invoice?",
@@ -213,10 +213,9 @@
         "attenuationText": "Typical at 1550 nm, maximum 0.25 dB/km.",
         "trustLabel": "Why TMFiber",
         "trust": {
-          "poland": "Assembled in Poland",
+          "poland": "Quality control and dispatch from Poland",
           "company": "Polish company, Polish contract, VAT invoice",
-          "shipping": "Shipping to the EU, Ukraine and NATO countries",
-          "stock": "Approx. <gold>800,000 km</gold> of fibre available at any time"
+          "shipping": "Shipping to the EU and NATO countries"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Weight"
   },
   "Shop": {
-    "intro": "Fibre-optic spools from 1 to 90 km, sky and ground modules and complete kits. Approximately 800,000 km of fibre is available.",
+    "intro": "Fibre-optic spools from 1 to 90 km, sky and ground modules and complete kits.",
     "filtersLabel": "Filters",
     "type": "Type",
     "all": "All",
@@ -305,7 +304,8 @@
     "preorderShipping": "Estimated dispatch: {from}–{to}",
     "preorderShippingDays": "Estimated dispatch within {min}–{max} days of payment",
     "unavailable": "Temporarily unavailable",
-    "unavailableHint": "Please contact us about the delivery date."
+    "unavailableHint": "Please contact us about the delivery date.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Breadcrumb",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Enquiry for larger quantities, institutional offers or recurring purchases. A quote will be sent by email. Approximately 800,000 km of fibre is available.",
+    "intro": "Enquiry for larger quantities, institutional offers or recurring purchases. A quote will be sent by email.",
     "vatId": "Tax ID / VAT number (optional)",
     "products": "Products and quantities",
     "product": "Product",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Invoices",
       "invoicesText": "A VAT invoice is issued for every order.",
       "invoicesEu": "Businesses in other EU countries with a VAT number active in VIES receive a 0% invoice (reverse charge).",
-      "invoicesExport": "Deliveries to Ukraine and countries outside the EU are invoiced as exports at 0%.",
+      "invoicesExport": "Deliveries to countries outside the EU are invoiced as exports at 0%.",
       "wholesaleLink": "Wholesale and institutional orders – request a quote"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Fibre-optic spools and communication modules for fibre-optic control of unmanned vehicles.",
       "offerTitle": "Products",
-      "offerText": "Fibre-optic spools from 1 to 90 km, sky airborne and ground station modules, and kits. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union, Ukraine and NATO countries.",
+      "offerText": "Fibre-optic spools from 1 to 90 km, sky airborne and ground station modules, and kits. Supplying manufacturers, companies, institutions and individual customers in Poland, the European Union and NATO countries.",
       "shopLink": "View products",
-      "lead": "TMFiber supplies fibre-optic spools and modules for fibre-optic communication with unmanned vehicles. The products are assembled in Poland.",
+      "lead": "TMFiber supplies fibre-optic spools and modules for fibre-optic communication with unmanned vehicles. The products undergo quality control and are dispatched from Poland.",
       "ctaContact": "Contact",
       "heroImageAlt": "Spool Case by TMFiber in olive",
       "stats": {
         "label": "Key figures",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "spool lengths",
-        "fibreValue": "approx. 800,000 km",
-        "fibreLabel": "of fibre available to order",
         "leadLabel": "shipping time for pre-order products",
-        "shippingValue": "EU · UA · NATO",
+        "shippingValue": "EU · NATO",
         "shippingLabel": "shipping countries"
       },
       "offerLabel": "Products",
@@ -868,7 +866,7 @@
         "step3Title": "Fulfilment",
         "step3Text": "In-stock products ship within 1–3 working days, pre-order products within {min}–{max} days of payment being received.",
         "step4Title": "Shipping and invoice",
-        "step4Text": "Tracked shipping to the EU, Ukraine and NATO countries. A VAT invoice for every order."
+        "step4Text": "Tracked shipping. A VAT invoice for every order."
       },
       "companyLabel": "Seller",
       "companyDataTitle": "Company details",
@@ -889,7 +887,7 @@
       "businessCta": "Wholesale enquiry"
     },
     "documents": {
-      "intro": "Product datasheets, CE declarations of conformity and manuals, plus the shop documents.",
+      "intro": "Product datasheets and the shop documents.",
       "productsTitle": "Product documents",
       "legalTitle": "Shop documents"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Why TMFiber",
-    "title": "A Polish product from a Polish company",
-    "intro": "TMFiber spools and modules are assembled in Poland. Sales are handled by a Polish company: a Polish contract, a Polish invoice and clear terms.",
+    "title": "A Polish company, clear terms",
+    "intro": "Sales are handled by a Polish company: a Polish contract, a Polish invoice and clear terms. The products undergo quality control and are dispatched from Poland.",
     "madeInPoland": {
-      "title": "Assembled in Poland",
-      "text": "Spools and modules are assembled in Poland. A domestic product with a specific company responsible for it."
+      "title": "Quality control and dispatch from Poland",
+      "text": "The products undergo quality control and are dispatched from Poland. A specific Polish company is responsible for them."
     },
     "polishCompany": {
       "title": "Polish company, Polish contract",
@@ -915,8 +913,8 @@
       "text": "A VAT invoice for every order. EU businesses get reverse charge after VAT number verification."
     },
     "tested": {
-      "title": "Tested and certified",
-      "text": "A proven product with full technical parameters on the website and in the PDF datasheet."
+      "title": "Full technical data",
+      "text": "Full technical parameters on the website and in the PDF datasheet."
     },
     "clearTerms": {
       "title": "Clear terms",

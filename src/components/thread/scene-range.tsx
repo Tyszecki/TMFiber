@@ -55,9 +55,9 @@ export function SceneRange({ spools, lengths, salesEnabled, showPrices, currency
   const availabilityText = !availability
     ? null
     : availability.kind === "in_stock"
-      ? `${tA("inStock")}. ${tA("inStockShipping")}`
+      ? tA("withDetail", { status: tA("inStock"), detail: tA("inStockShipping") })
       : availability.kind === "preorder"
-        ? `${tA("preorder")}. ${tA("preorderShippingDays", availability.leadTime)}`
+        ? tA("withDetail", { status: tA("preorder"), detail: tA("preorderShippingDays", availability.leadTime) })
         : tA("unavailable");
 
   // Odometer readouts.

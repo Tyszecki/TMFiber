@@ -92,8 +92,10 @@ async function setTranslations(productId, sku, rowFor) {
     const { name, slug, ...content } = rowFor(locale);
     if (have.has(locale)) {
       await check(db.from("product_translations").update(content).eq("product_id", productId).eq("locale", locale), `${sku}: ${locale}`);
-    } else {
+    } else if (name && slug) {
       await check(db.from("product_translations").insert({ product_id: productId, locale, name, slug, ...content }), `${sku}: ${locale}`);
+    } else {
+      console.log(`${sku}: brak tłumaczenia ${locale} w bazie (nazwa nie jest w catalog-data) – pominięto`);
     }
   }
 }

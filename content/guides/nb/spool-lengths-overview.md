@@ -27,4 +27,4 @@ For store rekkevidder og større plattformer med tilstrekkelig løfteevne. Ved d
 
 ## Tilgjengelighet og levering
 
-De fleste spolene selges på forhåndsbestilling: vi bestiller dem når betalingen er mottatt, og forventet sendingsdato står ved hvert produkt. Hver bestilling får en mva-faktura. Levering til EU-land, Ukraina og NATO-land. Alle lengder: [butikk](route:/shop). Større mengder: [tilbudsforespørsel](route:/wholesale).
+De fleste spolene selges på forhåndsbestilling: vi bestiller dem når betalingen er mottatt, og forventet sendingsdato står ved hvert produkt. Hver bestilling får en mva-faktura. Levering til EU- og NATO-land. Alle lengder: [butikk](route:/shop). Større mengder: [tilbudsforespørsel](route:/wholesale).

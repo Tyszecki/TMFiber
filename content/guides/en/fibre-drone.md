@@ -37,6 +37,6 @@ Comparison of both technologies: [fibre or radio](guide:fibre-vs-radio).
 
 ## Where fibre-optic drones are used
 
-Wherever a radio link is unreliable or undesirable: in environments with strong electromagnetic interference, for inspecting structures, and in defence and training applications. TMFiber spools and modules are assembled in Poland and sold by a Polish company with a VAT invoice, shipping to the EU, Ukraine and NATO countries.
+Wherever a radio link is unreliable or undesirable: in environments with strong electromagnetic interference, for inspecting structures, and in defence and training applications. TMFiber spools and modules undergo quality control and are dispatched from Poland by a Polish company with a VAT invoice, to the EU and NATO countries.
 
 For wholesale orders or unusual applications, please send a [request for quote](route:/wholesale).

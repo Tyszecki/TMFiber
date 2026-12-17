@@ -27,4 +27,4 @@ För stora räckvidder och större plattformar med tillräcklig lastförmåga. V
 
 ## Tillgänglighet och leverans
 
-De flesta spolar säljs på förbeställning: vi beställer dem när betalningen har kommit in, och beräknat leveransdatum anges vid varje produkt. Varje order får en momsfaktura. Leverans till EU-länder, Ukraina och NATO-länder. Alla längder: [butik](route:/shop). Större volymer: [offertförfrågan](route:/wholesale).
+De flesta spolar säljs på förbeställning: vi beställer dem när betalningen har kommit in, och beräknat leveransdatum anges vid varje produkt. Varje order får en momsfaktura. Leverans till EU- och NATO-länder. Alla längder: [butik](route:/shop). Större volymer: [offertförfrågan](route:/wholesale).

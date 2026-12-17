@@ -37,6 +37,6 @@ Comparaison des deux technologies : [fibre ou radio](guide:fibre-vs-radio).
 
 ## Domaines d’utilisation
 
-Partout où la radio est peu fiable ou indésirable : environnements à fortes perturbations électromagnétiques, inspection d’ouvrages, applications de défense et de formation. Les bobines et modules TMFiber sont assemblés en Pologne et vendus par une société polonaise avec facture TVA, livraison dans l’UE, en Ukraine et dans les pays de l’OTAN.
+Partout où la radio est peu fiable ou indésirable : environnements à fortes perturbations électromagnétiques, inspection d’ouvrages, applications de défense et de formation. Les bobines et modules TMFiber passent un contrôle qualité et sont expédiés depuis la Pologne par une société polonaise avec facture TVA, vers l’UE et les pays de l’OTAN.
 
 Pour les commandes en gros ou les applications particulières, merci d’envoyer une [demande de devis](route:/wholesale).

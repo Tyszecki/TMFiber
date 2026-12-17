@@ -27,4 +27,4 @@ Suurille kantamille ja suuremmille alustoille, joilla on riittävä kantokyky. N
 
 ## Saatavuus ja toimitus
 
-Useimmat kelat ovat ennakkomyynnissä: tilaamme ne, kun maksu on vastaanotettu, ja arvioitu lähetyspäivä näkyy jokaisen tuotteen kohdalla. Jokaiseen tilaukseen laaditaan ALV-lasku. Toimitus EU-maihin, Ukrainaan ja Nato-maihin. Kaikki pituudet: [kauppa](route:/shop). Suuremmat määrät: [tarjouspyyntö](route:/wholesale).
+Useimmat kelat ovat ennakkomyynnissä: tilaamme ne, kun maksu on vastaanotettu, ja arvioitu lähetyspäivä näkyy jokaisen tuotteen kohdalla. Jokaiseen tilaukseen laaditaan ALV-lasku. Toimitus EU- ja Nato-maihin. Kaikki pituudet: [kauppa](route:/shop). Suuremmat määrät: [tarjouspyyntö](route:/wholesale).
