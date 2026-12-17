@@ -1,16 +1,16 @@
 import { getTranslations } from "next-intl/server";
-import { BadgeCheck, Factory, FileText, Handshake, ListChecks } from "lucide-react";
+import { FileText, Gauge, Handshake, ListChecks, PackageCheck } from "lucide-react";
 import { TechLabel } from "@/components/ui/tech-label";
 
 const POINTS = [
-  { key: "madeInPoland", Icon: Factory },
+  { key: "madeInPoland", Icon: PackageCheck },
   { key: "polishCompany", Icon: Handshake },
   { key: "invoice", Icon: FileText },
-  { key: "tested", Icon: BadgeCheck },
+  { key: "tested", Icon: Gauge },
   { key: "clearTerms", Icon: ListChecks },
 ] as const;
 
-/** "Why TMFiber" – a Polish product, company, contract and invoice (texts in the WhyUs messages). */
+/** "Why TMFiber" – Polish company, contract, invoice, quality control and dispatch from Poland (texts in the WhyUs messages). */
 export async function WhyUs({ headingId = "why-title" }: { headingId?: string }) {
   const t = await getTranslations("WhyUs");
   return (

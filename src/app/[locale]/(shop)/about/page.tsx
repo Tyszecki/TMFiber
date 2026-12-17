@@ -48,7 +48,6 @@ export default async function AboutPage() {
 
   const stats = [
     { value: t("stats.lengthsValue"), label: t("stats.lengthsLabel") },
-    { value: t("stats.fibreValue"), label: t("stats.fibreLabel") },
     { value: tc("leadTimeDays", lead), label: t("stats.leadLabel") },
     { value: t("stats.shippingValue"), label: t("stats.shippingLabel") },
   ];

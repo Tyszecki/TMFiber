@@ -24,6 +24,10 @@ najważniejsze pozycje nie zostaną uzupełnione (lista warunków pojawi się w 
 - [ ] Karty katalogowe (PDF) i deklaracje zgodności CE
 - [ ] Ostrzeżenia bezpieczeństwa dla każdego produktu (GPSR), najlepiej z instrukcji producenta
 - [x] Kod celny (HS) szpul: 8544700000 (od dostawcy, 16.12.2026)
+- [ ] Tolerancja średnicy włókna od dostawcy (karta podaje ±0,1 mm dla 1–20 km i ±0,01 mm dla dłuższych) – na stronie na razie samo „0,25 mm”
+- [ ] Moduł sky ma status „W magazynie” (stan > 0) – jeśli fizycznie go nie ma, ustawić stan 0 w panelu (Produkty)
+- [ ] Potwierdzić z dostawcą termin 7–21 dni (czas produkcji, odprawa w Chinach, transport)
+- [ ] Umowa z dostawcą na sprzedaż pod marką TMFiber (OEM) i zgoda na użycie jego opisów i zdjęć
 
 > Informacja z etykiety od dostawcy (tylko do wiadomości, **nie** jest przypisana do żadnego produktu):
 > szpula 25,8 km, wymiary 147 × 276 mm, masa 2,50 kg. Włókno deklarowane jako G.657.A2 – do potwierdzenia kartą techniczną.

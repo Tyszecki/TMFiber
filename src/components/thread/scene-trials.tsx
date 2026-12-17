@@ -6,7 +6,7 @@ import { easeOut, lin, mix, useReducedMotion, useScrollScene } from "./engine";
 import s from "./thread.module.css";
 
 const TILES = ["bend", "tension", "temperature", "attenuation"] as const;
-const TRUST = ["poland", "company", "shipping", "stock"] as const;
+const TRUST = ["poland", "company", "shipping"] as const;
 
 /**
  * Scene 7. Four tiles with values from the datasheet (no invented test results) and small scroll-driven
@@ -107,15 +107,9 @@ export function SceneTrials() {
         </ul>
 
         <ul className={`${s.occlude} ${s.trust}`} aria-label={t("trustLabel")}>
-          {TRUST.map((k) =>
-            k === "stock" ? (
-              <li key={k} className={s.trustStock}>
-                {t.rich("trust.stock", { gold: (chunks) => <strong className={s.gold}>{chunks}</strong> })}
-              </li>
-            ) : (
-              <li key={k}>{t(`trust.${k}`)}</li>
-            ),
-          )}
+          {TRUST.map((k) => (
+            <li key={k}>{t(`trust.${k}`)}</li>
+          ))}
         </ul>
       </div>
     </section>

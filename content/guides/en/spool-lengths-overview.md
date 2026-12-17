@@ -27,4 +27,4 @@ For long ranges and larger platforms with adequate payload. At these lengths spo
 
 ## Availability and delivery
 
-Most spools are on pre-order: we order them once payment is received, and the estimated shipping date is shown with each product. Every order comes with a VAT invoice. Shipping to EU countries, Ukraine and NATO countries. All lengths: [shop](route:/shop). Larger quantities: [request for quote](route:/wholesale).
+Most spools are on pre-order: we order them once payment is received, and the estimated shipping date is shown with each product. Every order comes with a VAT invoice. Shipping to EU and NATO countries. All lengths: [shop](route:/shop). Larger quantities: [request for quote](route:/wholesale).

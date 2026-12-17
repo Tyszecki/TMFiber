@@ -255,3 +255,16 @@ Drobne decyzje podjęte w trakcie budowy (format: data – decyzja – powód).
 - Z adresów usuwane są parametry zapytania poza `utm_*` (np. identyfikatory sesji płatności).
 - Zdarzenia własne (dodanie do koszyka, zapytanie o ofertę) w Vercel wymagają planu Pro – pominięte.
   Te kliknięcia zbiera już własny licznik sklepu (panel → Statystyki) i Google Analytics.
+- 2026-12-17 – **Przegląd strony oczami chińskiego dostawcy** (decyzja właściciela): Ukraina i Chiny nie są eksponowane.
+  Nagłówki, stopka, „O nas”, FAQ, opis strony i poradniki mówią „UE i kraje NATO” z odesłaniem do pełnej listy krajów
+  na stronie „Dostawa i płatności” (Ukraina zostaje w strefach wysyłki i na listach krajów w formularzach). Chiny: tylko
+  język chiński w przełączniku, bez innych wzmianek (bez WeChat, bez Chin na liście krajów).
+- 2026-12-17 – **Pochodzenie**: „Złożone w Polsce” zastąpione przez „Kontrola jakości i wysyłka z Polski” (strona, poradniki,
+  opisy i parametry produktów). Spool Case nadal „Made in Poland”.
+- 2026-12-17 – Usunięte do czasu potwierdzenia: „ok. 800 000 km światłowodu dostępne” (deklaracja mocy dostawcy),
+  „Sprawdzony i certyfikowany” (zamiast tego „Pełne dane techniczne”), wzmianka o deklaracjach CE na stronie „Do pobrania”.
+- 2026-12-17 – Średnica włókna: „0,25 mm” bez tolerancji – karta dostawcy podaje ±0,1 mm dla 1–20 km i ±0,01 mm dla
+  dłuższych szpul (niespójne). Pytanie do dostawcy w `docs/TODO-wlasciciel.md`.
+- 2026-12-17 – Wersja chińska: nazwy, opisy i parametry produktów po chińsku (`zh` w `scripts/catalog-data.mjs`, na produkcji
+  plik SQL z plików projektu `dostawca/opisy-produktow-zh-i-pochodzenie.sql`); spokojniejsze sformułowania przy zakłóceniach;
+  znak „。” między statusem a terminem dostępności (`Availability.withDetail`).

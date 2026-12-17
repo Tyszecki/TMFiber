@@ -27,4 +27,4 @@ Til store rækkevidder og større platforme med tilstrækkelig lasteevne. Ved di
 
 ## Tilgængelighed og levering
 
-De fleste spoler sælges på forudbestilling: vi bestiller dem, når betalingen er modtaget, og den forventede afsendelsesdato står ved hvert produkt. Hver ordre får en momsfaktura. Levering til EU-lande, Ukraine og NATO-lande. Alle længder: [butik](route:/shop). Større mængder: [tilbudsforespørgsel](route:/wholesale).
+De fleste spoler sælges på forudbestilling: vi bestiller dem, når betalingen er modtaget, og den forventede afsendelsesdato står ved hvert produkt. Hver ordre får en momsfaktura. Levering til EU- og NATO-lande. Alle længder: [butik](route:/shop). Større mængder: [tilbudsforespørgsel](route:/wholesale).

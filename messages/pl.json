@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Światłowód do drona FPV: szpule 1–90 km i moduły",
-    "description": "Światłowód do dronów FPV i bezzałogowców: szpule światłowodowe od 1 do 90 km oraz moduły sky i ground do sterowania odpornego na zakłócenia radiowe. Polska firma, faktura VAT, wysyłka do UE, na Ukrainę i do krajów NATO."
+    "description": "Światłowód do dronów FPV i bezzałogowców: szpule światłowodowe od 1 do 90 km oraz moduły sky i ground do sterowania odpornego na zakłócenia radiowe. Polska firma, faktura VAT, wysyłka do UE i krajów NATO."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -49,7 +49,7 @@
     "paymentHeading": "Płatności",
     "paymentMethods": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Dla firm również przelew tradycyjny na podstawie faktury proforma.",
     "shippingHeading": "Wysyłka",
-    "shippingCountries": "27 krajów Unii Europejskiej, Ukraina oraz pozostałe kraje NATO.",
+    "shippingCountries": "27 krajów Unii Europejskiej i kraje NATO. Pełna lista krajów jest na stronie „Dostawa i płatności”.",
     "rights": "© {year} {brand}. Wszelkie prawa zastrzeżone."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "Jak długo trwa realizacja zamówienia?",
       "a1": "Termin wysyłki wynosi obecnie {min}–{max} dni od zaksięgowania płatności. Szacowana data wysyłki jest podana przy każdym produkcie i w potwierdzeniu zamówienia.",
       "q2": "Do jakich krajów jest realizowana wysyłka?",
-      "a2": "Do wszystkich 27 krajów Unii Europejskiej, na Ukrainę oraz do pozostałych krajów NATO (m.in. USA, Kanada, Wielka Brytania, Norwegia, Turcja). Wysyłka do Rosji i Białorusi nie jest możliwa.",
+      "a2": "Do wszystkich 27 krajów Unii Europejskiej i do krajów NATO (m.in. USA, Kanada, Wielka Brytania, Norwegia, Turcja). Pełna lista krajów jest na stronie „Dostawa i płatności”. Wysyłka do Rosji i Białorusi nie jest możliwa.",
       "q3": "Jakie są metody płatności?",
       "a3": "Karta płatnicza, BLIK, Przelewy24, Apple Pay, Google Pay i SEPA. Firmy mogą również zapłacić przelewem tradycyjnym na podstawie faktury proforma.",
       "q4": "Czy do zamówienia jest wystawiana faktura VAT?",
@@ -213,10 +213,9 @@
         "attenuationText": "Typowo przy 1550 nm, maksymalnie 0,25 dB/km.",
         "trustLabel": "Dlaczego TMFiber",
         "trust": {
-          "poland": "Złożone w Polsce",
+          "poland": "Kontrola jakości i wysyłka z Polski",
           "company": "Polska firma, polska umowa, faktura VAT",
-          "shipping": "Wysyłka do UE, na Ukrainę i do krajów NATO",
-          "stock": "W każdej chwili dostępne ok. <gold>800 000 km</gold> światłowodu"
+          "shipping": "Wysyłka do UE i krajów NATO"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Masa"
   },
   "Shop": {
-    "intro": "Szpule światłowodowe od 1 do 90 km, moduły sky i ground oraz kompletne zestawy. Dostępne jest ok. 800 000 km światłowodu.",
+    "intro": "Szpule światłowodowe od 1 do 90 km, moduły sky i ground oraz kompletne zestawy.",
     "filtersLabel": "Filtry",
     "type": "Typ",
     "all": "Wszystkie",
@@ -305,7 +304,8 @@
     "preorderShipping": "Wysyłka szacowana: {from}–{to}",
     "preorderShippingDays": "Wysyłka szacowana w ciągu {min}–{max} dni od płatności",
     "unavailable": "Chwilowo niedostępny",
-    "unavailableHint": "Prosimy o kontakt w sprawie terminu dostawy."
+    "unavailableHint": "Prosimy o kontakt w sprawie terminu dostawy.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Ścieżka nawigacji",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Zapytanie o większe ilości, ofertę dla instytucji lub zakupy cykliczne. Odpowiedź z wyceną zostanie wysłana e-mailem. Dostępne jest ok. 800 000 km światłowodu.",
+    "intro": "Zapytanie o większe ilości, ofertę dla instytucji lub zakupy cykliczne. Odpowiedź z wyceną zostanie wysłana e-mailem.",
     "vatId": "NIP / numer VAT (opcjonalnie)",
     "products": "Produkty i ilości",
     "product": "Produkt",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Faktury",
       "invoicesText": "Do każdego zamówienia wystawiamy fakturę VAT.",
       "invoicesEu": "Firmy z innych krajów UE z numerem VAT aktywnym w systemie VIES otrzymują fakturę ze stawką 0% (odwrotne obciążenie).",
-      "invoicesExport": "Wysyłka na Ukrainę i do krajów spoza UE jest rozliczana jako eksport ze stawką 0%.",
+      "invoicesExport": "Wysyłka do krajów spoza UE jest rozliczana jako eksport ze stawką 0%.",
       "wholesaleLink": "Zamówienia hurtowe i dla instytucji – zapytanie ofertowe"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Szpule światłowodowe i moduły komunikacyjne do sterowania bezzałogowcami przez światłowód.",
       "offerTitle": "Oferta",
-      "offerText": "Szpule światłowodowe o długości od 1 do 90 km, moduły pokładowe sky i naziemne ground oraz zestawy. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej, na Ukrainie i w krajach NATO.",
+      "offerText": "Szpule światłowodowe o długości od 1 do 90 km, moduły pokładowe sky i naziemne ground oraz zestawy. Sprzedaż dla producentów, firm, instytucji i klientów indywidualnych w Polsce, Unii Europejskiej i krajach NATO.",
       "shopLink": "Zobacz produkty",
-      "lead": "TMFiber dostarcza szpule światłowodowe i moduły do łączności światłowodowej z bezzałogowcami. Produkty są składane w Polsce.",
+      "lead": "TMFiber dostarcza szpule światłowodowe i moduły do łączności światłowodowej z bezzałogowcami. Produkty przechodzą kontrolę jakości i są wysyłane z Polski.",
       "ctaContact": "Kontakt",
       "heroImageAlt": "Obudowa szpuli Spool Case by TMFiber w kolorze oliwkowym",
       "stats": {
         "label": "W liczbach",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "długości szpul",
-        "fibreValue": "ok. 800 000 km",
-        "fibreLabel": "światłowodu dostępnego do zamówienia",
         "leadLabel": "termin wysyłki produktów w przedsprzedaży",
-        "shippingValue": "UE · UA · NATO",
+        "shippingValue": "UE · NATO",
         "shippingLabel": "kraje wysyłki"
       },
       "offerLabel": "Produkty",
@@ -868,7 +866,7 @@
         "step3Title": "Realizacja",
         "step3Text": "Produkty na stanie są wysyłane w 1–3 dni robocze, produkty w przedsprzedaży w ciągu {min}–{max} dni od zaksięgowania płatności.",
         "step4Title": "Wysyłka i faktura",
-        "step4Text": "Przesyłka z numerem śledzenia do UE, na Ukrainę i do krajów NATO. Faktura VAT do każdego zamówienia."
+        "step4Text": "Przesyłka z numerem śledzenia. Faktura VAT do każdego zamówienia."
       },
       "companyLabel": "Sprzedawca",
       "companyDataTitle": "Dane firmy",
@@ -889,7 +887,7 @@
       "businessCta": "Zapytanie hurtowe"
     },
     "documents": {
-      "intro": "Karty katalogowe, deklaracje zgodności CE i instrukcje produktów oraz dokumenty sklepu.",
+      "intro": "Karty katalogowe produktów oraz dokumenty sklepu.",
       "productsTitle": "Dokumenty produktów",
       "legalTitle": "Dokumenty sklepu"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Dlaczego TMFiber",
-    "title": "Polski produkt, polska firma",
-    "intro": "Szpule i moduły TMFiber są składane w Polsce. Sprzedaż prowadzi polska firma: polska umowa, polska faktura i jasne zasady.",
+    "title": "Polska firma, jasne zasady",
+    "intro": "Sprzedaż prowadzi polska firma: polska umowa, polska faktura i jasne zasady. Produkty przechodzą kontrolę jakości i są wysyłane z Polski.",
     "madeInPoland": {
-      "title": "Złożone w Polsce",
-      "text": "Szpule i moduły są składane w Polsce. To krajowy produkt, za który odpowiada konkretna firma."
+      "title": "Kontrola jakości i wysyłka z Polski",
+      "text": "Produkty przechodzą kontrolę jakości i są wysyłane z Polski. Odpowiada za nie konkretna polska firma."
     },
     "polishCompany": {
       "title": "Polska firma, polska umowa",
@@ -915,8 +913,8 @@
       "text": "Faktura VAT do każdego zamówienia. Dla firm z UE odwrotne obciążenie po weryfikacji numeru VAT."
     },
     "tested": {
-      "title": "Sprawdzony i certyfikowany",
-      "text": "Sprawdzony produkt z kompletem parametrów technicznych na stronie i w karcie katalogowej PDF."
+      "title": "Pełne dane techniczne",
+      "text": "Komplet parametrów technicznych na stronie i w karcie katalogowej PDF."
     },
     "clearTerms": {
       "title": "Jasne zasady",

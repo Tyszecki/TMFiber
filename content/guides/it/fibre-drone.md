@@ -37,6 +37,6 @@ Confronto tra le due tecnologie: [fibra o radio](guide:fibre-vs-radio).
 
 ## Dove si usano i droni in fibra ottica
 
-Ovunque la radio sia inaffidabile o indesiderata: in ambienti con forti disturbi elettromagnetici, nelle ispezioni di strutture, in applicazioni di difesa e addestramento. Bobine e moduli TMFiber sono assemblati in Polonia e venduti da un’azienda polacca con fattura IVA, spedizione in UE, Ucraina e paesi NATO.
+Ovunque la radio sia inaffidabile o indesiderata: in ambienti con forti disturbi elettromagnetici, nelle ispezioni di strutture, in applicazioni di difesa e addestramento. Bobine e moduli TMFiber passano un controllo qualità e vengono spediti dalla Polonia da un’azienda polacca con fattura IVA, verso UE e paesi NATO.
 
 Per ordini all’ingrosso o applicazioni particolari, inviare una [richiesta di preventivo](route:/wholesale).

@@ -27,4 +27,4 @@ Pour les grandes portées et les plateformes plus grandes à charge utile suffis
 
 ## Disponibilité et livraison
 
-La plupart des bobines sont en précommande : nous les commandons après réception du paiement, et la date d’expédition estimée est indiquée pour chaque produit. Chaque commande est accompagnée d’une facture TVA. Livraison dans l’UE, en Ukraine et dans les pays de l’OTAN. Toutes les longueurs : [boutique](route:/shop). Quantités importantes : [demande de devis](route:/wholesale).
+La plupart des bobines sont en précommande : nous les commandons après réception du paiement, et la date d’expédition estimée est indiquée pour chaque produit. Chaque commande est accompagnée d’une facture TVA. Livraison dans l’UE et les pays de l’OTAN. Toutes les longueurs : [boutique](route:/shop). Quantités importantes : [demande de devis](route:/wholesale).

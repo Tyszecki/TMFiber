@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Valokuitu FPV-drooniin: kelat 1–90 km ja moduulit",
-    "description": "Valokuitu FPV-drooneihin ja miehittämättömiin aluksiin: valokuitukelat 1–90 km sekä sky- ja ground-moduulit ohjaukseen, johon radiohäirintä ei ulotu. Puolalainen yritys, ALV-lasku, toimitus EU:hun, Ukrainaan ja Nato-maihin."
+    "description": "Valokuitu FPV-drooneihin ja miehittämättömiin aluksiin: valokuitukelat 1–90 km sekä sky- ja ground-moduulit ohjaukseen, johon radiohäirintä ei ulotu. Puolalainen yritys, ALV-lasku, toimitus EU:hun ja Nato-maihin."
   },
   "Common": {
     "skipToContent": "Siirry sisältöön",
@@ -49,7 +49,7 @@
     "paymentHeading": "Maksaminen",
     "paymentMethods": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
     "shippingHeading": "Toimitus",
-    "shippingCountries": "Kaikki 27 EU-maata, Ukraina sekä muut Nato-maat.",
+    "shippingCountries": "Kaikki 27 EU-maata ja Nato-maat. Täydellinen maaluettelo on sivulla ”Toimitus ja maksaminen”.",
     "rights": "© {year} {brand}. Kaikki oikeudet pidätetään."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "Kuinka kauan tilauksen toimitus kestää?",
       "a1": "Lähetys tapahtuu tällä hetkellä {min}–{max} päivän kuluessa maksun vastaanottamisesta. Arvioitu lähetyspäivä näkyy jokaisen tuotteen kohdalla ja tilausvahvistuksessa.",
       "q2": "Mihin maihin toimitetaan?",
-      "a2": "Kaikkiin 27 EU-maahan, Ukrainaan ja muihin Nato-maihin (mm. Yhdysvallat, Kanada, Iso-Britannia, Norja, Turkki). Toimitus Venäjälle ja Valko-Venäjälle ei ole mahdollista.",
+      "a2": "Kaikkiin 27 EU-maahan ja Nato-maihin (mm. Yhdysvallat, Kanada, Iso-Britannia, Norja, Turkki). Täydellinen maaluettelo on sivulla ”Toimitus ja maksaminen”. Toimitus Venäjälle ja Valko-Venäjälle ei ole mahdollista.",
       "q3": "Mitä maksutapoja on käytettävissä?",
       "a3": "Maksukortti, BLIK, Przelewy24, Apple Pay, Google Pay ja SEPA. Yritykset voivat maksaa myös tilisiirrolla proformalaskua vastaan.",
       "q4": "Saako tilauksesta ALV-laskun?",
@@ -213,10 +213,9 @@
         "attenuationText": "Tyypillisesti 1550 nm:ssä, enintään 0,25 dB/km.",
         "trustLabel": "Miksi TMFiber",
         "trust": {
-          "poland": "Koottu Puolassa",
+          "poland": "Laadunvalvonta ja lähetys Puolasta",
           "company": "Puolalainen yritys, puolalainen sopimus, ALV-lasku",
-          "shipping": "Toimitus EU:hun, Ukrainaan ja Nato-maihin",
-          "stock": "Aina saatavilla n. <gold>800 000 km</gold> valokuitua"
+          "shipping": "Toimitus EU:hun ja Nato-maihin"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Paino"
   },
   "Shop": {
-    "intro": "Valokuitukelat 1–90 km, sky- ja ground-moduulit sekä valmiit sarjat. Saatavilla on noin 800 000 km valokuitua.",
+    "intro": "Valokuitukelat 1–90 km, sky- ja ground-moduulit sekä valmiit sarjat.",
     "filtersLabel": "Suodattimet",
     "type": "Tyyppi",
     "all": "Kaikki",
@@ -305,7 +304,8 @@
     "preorderShipping": "Arvioitu lähetys: {from}–{to}",
     "preorderShippingDays": "Arvioitu lähetys {min}–{max} päivän kuluessa maksusta",
     "unavailable": "Tilapäisesti loppu",
-    "unavailableHint": "Ota yhteyttä toimitusajan selvittämiseksi."
+    "unavailableHint": "Ota yhteyttä toimitusajan selvittämiseksi.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Murupolku",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Tarjouspyyntö suuremmista määristä, julkisten organisaatioiden tarjouksista tai säännöllisistä hankinnoista. Tarjous lähetetään sähköpostitse. Saatavilla on noin 800 000 km valokuitua.",
+    "intro": "Tarjouspyyntö suuremmista määristä, julkisten organisaatioiden tarjouksista tai säännöllisistä hankinnoista. Tarjous lähetetään sähköpostitse.",
     "vatId": "Y-tunnus / ALV-tunniste (valinnainen)",
     "products": "Tuotteet ja määrät",
     "product": "Tuote",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Laskut",
       "invoicesText": "Jokaisesta tilauksesta laaditaan ALV-lasku.",
       "invoicesEu": "Muiden EU-maiden yritykset, joiden ALV-tunniste on voimassa VIES-järjestelmässä, saavat 0 %:n laskun (käännetty verovelvollisuus).",
-      "invoicesExport": "Toimitukset Ukrainaan ja EU:n ulkopuolisiin maihin laskutetaan vientinä 0 %:n verokannalla.",
+      "invoicesExport": "Toimitukset EU:n ulkopuolisiin maihin laskutetaan vientinä 0 %:n verokannalla.",
       "wholesaleLink": "Tukku- ja julkisten organisaatioiden tilaukset – pyydä tarjous"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Valokuitukelat ja viestintämoduulit miehittämättömien alusten ohjaukseen valokuidun kautta.",
       "offerTitle": "Valikoima",
-      "offerText": "Valokuitukelat 1–90 km, ilmamoduulit sky, maamoduulit ground ja sarjat. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa, Ukrainassa ja Nato-maissa.",
+      "offerText": "Valokuitukelat 1–90 km, ilmamoduulit sky, maamoduulit ground ja sarjat. Myynti valmistajille, yrityksille, julkisille organisaatioille ja yksityisasiakkaille Puolassa, Euroopan unionissa ja Nato-maissa.",
       "shopLink": "Katso tuotteet",
-      "lead": "TMFiber toimittaa valokuitukeloja ja moduuleja miehittämättömien alusten valokuituyhteyksiin. Tuotteet kootaan Puolassa.",
+      "lead": "TMFiber toimittaa valokuitukeloja ja moduuleja miehittämättömien alusten valokuituyhteyksiin. Tuotteet läpäisevät laadunvalvonnan ja lähetetään Puolasta.",
       "ctaContact": "Yhteystiedot",
       "heroImageAlt": "Oliivinvihreä kelakotelo Spool Case by TMFiber",
       "stats": {
         "label": "Lukuina",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "kelojen pituudet",
-        "fibreValue": "n. 800 000 km",
-        "fibreLabel": "kuitua tilattavissa",
         "leadLabel": "ennakkotilaustuotteiden toimitusaika",
-        "shippingValue": "EU · UA · NATO",
+        "shippingValue": "EU · NATO",
         "shippingLabel": "toimitusmaat"
       },
       "offerLabel": "Tuotteet",
@@ -868,7 +866,7 @@
         "step3Title": "Toimitus",
         "step3Text": "Varastotuotteet lähetetään 1–3 arkipäivässä, ennakkotilaustuotteet {min}–{max} päivässä maksun saapumisesta.",
         "step4Title": "Lähetys ja lasku",
-        "step4Text": "Seurattava lähetys EU:hun, Ukrainaan ja NATO-maihin. Lasku jokaisesta tilauksesta."
+        "step4Text": "Seurattava lähetys. Lasku jokaisesta tilauksesta."
       },
       "companyLabel": "Myyjä",
       "companyDataTitle": "Yrityksen tiedot",
@@ -889,7 +887,7 @@
       "businessCta": "Tukkutarjouspyyntö"
     },
     "documents": {
-      "intro": "Tuotteiden tuote-esitteet, CE-vaatimustenmukaisuusvakuutukset ja käyttöohjeet sekä kaupan asiakirjat.",
+      "intro": "Tuotteiden tuote-esitteet ja kaupan asiakirjat.",
       "productsTitle": "Tuoteasiakirjat",
       "legalTitle": "Kaupan asiakirjat"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Miksi TMFiber",
-    "title": "Puolalainen tuote, puolalainen yritys",
-    "intro": "TMFiber-kelat ja -moduulit kootaan Puolassa. Myynnistä vastaa puolalainen yritys: puolalainen sopimus, puolalainen lasku ja selkeät ehdot.",
+    "title": "Puolalainen yritys, selkeät ehdot",
+    "intro": "Myynnistä vastaa puolalainen yritys: puolalainen sopimus, puolalainen lasku ja selkeät ehdot. Tuotteet läpäisevät laadunvalvonnan ja lähetetään Puolasta.",
     "madeInPoland": {
-      "title": "Koottu Puolassa",
-      "text": "Kelat ja moduulit kootaan Puolassa. Kotimainen tuote, josta vastaa tietty yritys."
+      "title": "Laadunvalvonta ja lähetys Puolasta",
+      "text": "Tuotteet läpäisevät laadunvalvonnan ja lähetetään Puolasta. Niistä vastaa tietty puolalainen yritys."
     },
     "polishCompany": {
       "title": "Puolalainen yritys, puolalainen sopimus",
@@ -915,8 +913,8 @@
       "text": "Lasku jokaisesta tilauksesta. EU-yrityksille käännetty verovelvollisuus ALV-tunnisteen tarkistuksen jälkeen."
     },
     "tested": {
-      "title": "Testattu ja sertifioitu",
-      "text": "Hyväksi havaittu tuote, jonka kaikki tekniset tiedot ovat sivustolla ja PDF-tuoteselosteessa."
+      "title": "Täydelliset tekniset tiedot",
+      "text": "Kaikki tekniset tiedot sivustolla ja PDF-tuoteselosteessa."
     },
     "clearTerms": {
       "title": "Selkeät ehdot",

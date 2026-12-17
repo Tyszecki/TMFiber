@@ -37,6 +37,6 @@ Porównanie obu technologii: [światłowód czy radio](guide:fibre-vs-radio).
 
 ## Gdzie stosuje się drony na światłowodzie
 
-Wszędzie tam, gdzie łączność radiowa jest zawodna lub niepożądana: w środowisku silnych zakłóceń elektromagnetycznych, przy inspekcjach obiektów, w zastosowaniach obronnych i szkoleniowych. Szpule i moduły TMFiber są składane w Polsce i sprzedawane przez polską firmę z fakturą VAT, z wysyłką do UE, na Ukrainę i do krajów NATO.
+Wszędzie tam, gdzie łączność radiowa jest zawodna lub niepożądana: w środowisku silnych zakłóceń elektromagnetycznych, przy inspekcjach obiektów, w zastosowaniach obronnych i szkoleniowych. Szpule i moduły TMFiber przechodzą kontrolę jakości i są wysyłane z Polski przez polską firmę, z fakturą VAT, do UE i krajów NATO.
 
 Przy zamówieniach hurtowych lub nietypowych zastosowaniach prosimy o [zapytanie ofertowe](route:/wholesale).

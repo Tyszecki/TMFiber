@@ -27,4 +27,4 @@ Per grandi portate e piattaforme più grandi con carico utile adeguato. A queste
 
 ## Disponibilità e consegna
 
-La maggior parte delle bobine è in preordine: le ordiniamo dopo l’accredito del pagamento e la data di spedizione stimata è indicata per ogni prodotto. Ogni ordine è accompagnato da fattura IVA. Spedizione nei paesi UE, in Ucraina e nei paesi NATO. Tutte le lunghezze: [negozio](route:/shop). Quantità maggiori: [richiesta di preventivo](route:/wholesale).
+La maggior parte delle bobine è in preordine: le ordiniamo dopo l’accredito del pagamento e la data di spedizione stimata è indicata per ogni prodotto. Ogni ordine è accompagnato da fattura IVA. Spedizione nei paesi UE e NATO. Tutte le lunghezze: [negozio](route:/shop). Quantità maggiori: [richiesta di preventivo](route:/wholesale).

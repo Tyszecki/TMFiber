@@ -27,4 +27,4 @@ Dla dużych zasięgów i większych platform o odpowiednim udźwigu. Przy takich
 
 ## Dostępność i dostawa
 
-Większość szpul jest w przedsprzedaży: zamawiamy je po zaksięgowaniu płatności, a szacowany termin wysyłki jest podany przy każdym produkcie. Do każdego zamówienia wystawiamy fakturę VAT. Wysyłka do krajów UE, na Ukrainę i do krajów NATO. Wszystkie długości: [sklep](route:/shop). Większe ilości: [zapytanie ofertowe](route:/wholesale).
+Większość szpul jest w przedsprzedaży: zamawiamy je po zaksięgowaniu płatności, a szacowany termin wysyłki jest podany przy każdym produkcie. Do każdego zamówienia wystawiamy fakturę VAT. Wysyłka do krajów UE i krajów NATO. Wszystkie długości: [sklep](route:/shop). Większe ilości: [zapytanie ofertowe](route:/wholesale).

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Fiberoptik til FPV-droner: spoler 1–90 km og moduler",
-    "description": "Fiberoptik til FPV-droner og ubemandede fartøjer: fiberoptiske spoler fra 1 til 90 km samt sky- og ground-moduler til styring, som radiostøj ikke når. Polsk virksomhed, faktura med moms, levering til EU, Ukraine og NATO-lande."
+    "description": "Fiberoptik til FPV-droner og ubemandede fartøjer: fiberoptiske spoler fra 1 til 90 km samt sky- og ground-moduler til styring, som radiostøj ikke når. Polsk virksomhed, faktura med moms, levering til EU og NATO-lande."
   },
   "Common": {
     "skipToContent": "Gå til indhold",
@@ -49,7 +49,7 @@
     "paymentHeading": "Betaling",
     "paymentMethods": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay, SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
     "shippingHeading": "Levering",
-    "shippingCountries": "Alle 27 EU-lande, Ukraine samt øvrige NATO-lande.",
+    "shippingCountries": "Alle 27 EU-lande og NATO-lande. Den fulde liste over lande findes på siden ”Levering og betaling”.",
     "rights": "© {year} {brand}. Alle rettigheder forbeholdes."
   },
   "Pages": {
@@ -91,7 +91,7 @@
       "q1": "Hvor lang tid tager en ordre?",
       "a1": "Afsendelse sker i øjeblikket inden for {min}–{max} dage efter modtaget betaling. Forventet afsendelsesdato står ved hvert produkt og i ordrebekræftelsen.",
       "q2": "Hvilke lande leveres der til?",
-      "a2": "Til alle 27 EU-lande, Ukraine og øvrige NATO-lande (bl.a. USA, Canada, Storbritannien, Norge og Tyrkiet). Levering til Rusland og Belarus er ikke mulig.",
+      "a2": "Til alle 27 EU-lande og NATO-lande (bl.a. USA, Canada, Storbritannien, Norge og Tyrkiet). Den fulde liste over lande findes på siden ”Levering og betaling”. Levering til Rusland og Belarus er ikke mulig.",
       "q3": "Hvilke betalingsmetoder findes der?",
       "a3": "Betalingskort, BLIK, Przelewy24, Apple Pay, Google Pay og SEPA. Virksomheder kan også betale via bankoverførsel mod proformafaktura.",
       "q4": "Udstedes der momsfaktura?",
@@ -213,10 +213,9 @@
         "attenuationText": "Typisk ved 1550 nm, højst 0,25 dB/km.",
         "trustLabel": "Hvorfor TMFiber",
         "trust": {
-          "poland": "Samlet i Polen",
+          "poland": "Kvalitetskontrol og afsendelse fra Polen",
           "company": "Polsk virksomhed, polsk aftale, faktura med moms",
-          "shipping": "Levering til EU, Ukraine og NATO-lande",
-          "stock": "Ca. <gold>800.000 km</gold> fiber tilgængelig når som helst"
+          "shipping": "Levering til EU og NATO-lande"
         }
       },
       "connect": {
@@ -256,7 +255,7 @@
     "sampleSpecWeight": "Vægt"
   },
   "Shop": {
-    "intro": "Fiberoptiske spoler på 1–90 km, sky- og ground-moduler samt komplette sæt. Der er ca. 800.000 km fiber til rådighed.",
+    "intro": "Fiberoptiske spoler på 1–90 km, sky- og ground-moduler samt komplette sæt.",
     "filtersLabel": "Filtre",
     "type": "Type",
     "all": "Alle",
@@ -305,7 +304,8 @@
     "preorderShipping": "Forventet afsendelse: {from}–{to}",
     "preorderShippingDays": "Forventet afsendelse inden for {min}–{max} dage efter betaling",
     "unavailable": "Midlertidigt udsolgt",
-    "unavailableHint": "Kontakt os om leveringstiden."
+    "unavailableHint": "Kontakt os om leveringstiden.",
+    "withDetail": "{status}. {detail}"
   },
   "Product": {
     "breadcrumb": "Brødkrumme",
@@ -774,7 +774,7 @@
     }
   },
   "Wholesale": {
-    "intro": "Forespørgsel om større mængder, tilbud til institutioner eller tilbagevendende indkøb. Tilbuddet sendes pr. e-mail. Der er ca. 800.000 km fiber til rådighed.",
+    "intro": "Forespørgsel om større mængder, tilbud til institutioner eller tilbagevendende indkøb. Tilbuddet sendes pr. e-mail.",
     "vatId": "CVR-nummer / momsnummer (valgfrit)",
     "products": "Produkter og antal",
     "product": "Produkt",
@@ -817,7 +817,7 @@
       "invoicesTitle": "Fakturaer",
       "invoicesText": "Vi udsteder en momsfaktura for hver ordre.",
       "invoicesEu": "Virksomheder i andre EU-lande med momsnummer aktivt i VIES får en faktura med 0 % (omvendt betalingspligt).",
-      "invoicesExport": "Leveringer til Ukraine og lande uden for EU faktureres som eksport med 0 %.",
+      "invoicesExport": "Leveringer til lande uden for EU faktureres som eksport med 0 %.",
       "wholesaleLink": "Engros- og institutionsordrer – anmod om tilbud"
     },
     "returns": {
@@ -832,19 +832,17 @@
     "about": {
       "intro": "Fiberoptiske spoler og kommunikationsmoduler til styring af ubemandede fartøjer via fiber.",
       "offerTitle": "Sortiment",
-      "offerText": "Fiberoptiske spoler på 1 til 90 km, luftbårne moduler sky, jordmoduler ground og sæt. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union, Ukraine og NATO-lande.",
+      "offerText": "Fiberoptiske spoler på 1 til 90 km, luftbårne moduler sky, jordmoduler ground og sæt. Salg til producenter, virksomheder, institutioner og privatkunder i Polen, Den Europæiske Union og NATO-lande.",
       "shopLink": "Se produkterne",
-      "lead": "TMFiber leverer fiberoptiske spoler og moduler til fiberoptisk kommunikation med ubemandede fartøjer. Produkterne samles i Polen.",
+      "lead": "TMFiber leverer fiberoptiske spoler og moduler til fiberoptisk kommunikation med ubemandede fartøjer. Produkterne kvalitetskontrolleres og sendes fra Polen.",
       "ctaContact": "Kontakt",
       "heroImageAlt": "Spolehus Spool Case by TMFiber i oliven",
       "stats": {
         "label": "I tal",
         "lengthsValue": "1–90 km",
         "lengthsLabel": "spolelængder",
-        "fibreValue": "ca. 800.000 km",
-        "fibreLabel": "fiber, der kan bestilles",
         "leadLabel": "leveringstid for forudbestillingsprodukter",
-        "shippingValue": "EU · UA · NATO",
+        "shippingValue": "EU · NATO",
         "shippingLabel": "leveringslande"
       },
       "offerLabel": "Produkter",
@@ -868,7 +866,7 @@
         "step3Title": "Ekspedition",
         "step3Text": "Varer på lager afsendes inden for 1–3 hverdage, forudbestillingsprodukter inden for {min}–{max} dage efter modtaget betaling.",
         "step4Title": "Forsendelse og faktura",
-        "step4Text": "Forsendelse med sporing til EU, Ukraine og NATO-lande. Faktura til hver ordre."
+        "step4Text": "Forsendelse med sporing. Faktura til hver ordre."
       },
       "companyLabel": "Sælger",
       "companyDataTitle": "Virksomhedsoplysninger",
@@ -889,7 +887,7 @@
       "businessCta": "Engrosforespørgsel"
     },
     "documents": {
-      "intro": "Datablade, CE-overensstemmelseserklæringer og brugsanvisninger samt butikkens dokumenter.",
+      "intro": "Produktdatablade og butikkens dokumenter.",
       "productsTitle": "Produktdokumenter",
       "legalTitle": "Butikkens dokumenter"
     }
@@ -900,11 +898,11 @@
   },
   "WhyUs": {
     "label": "Hvorfor TMFiber",
-    "title": "Polsk produkt, polsk virksomhed",
-    "intro": "TMFibers spoler og moduler samles i Polen. Salget varetages af en polsk virksomhed: polsk aftale, polsk faktura og klare vilkår.",
+    "title": "Polsk virksomhed, klare vilkår",
+    "intro": "Salget varetages af en polsk virksomhed: polsk aftale, polsk faktura og klare vilkår. Produkterne kvalitetskontrolleres og sendes fra Polen.",
     "madeInPoland": {
-      "title": "Samlet i Polen",
-      "text": "Spoler og moduler samles i Polen. Et hjemligt produkt, som en bestemt virksomhed står inde for."
+      "title": "Kvalitetskontrol og afsendelse fra Polen",
+      "text": "Produkterne kvalitetskontrolleres og sendes fra Polen. En bestemt polsk virksomhed står inde for dem."
     },
     "polishCompany": {
       "title": "Polsk virksomhed, polsk aftale",
@@ -915,8 +913,8 @@
       "text": "Faktura til hver ordre. For virksomheder i EU omvendt betalingspligt efter kontrol af momsnummeret."
     },
     "tested": {
-      "title": "Testet og certificeret",
-      "text": "Et gennemprøvet produkt med alle tekniske parametre på hjemmesiden og i PDF-databladet."
+      "title": "Fulde tekniske data",
+      "text": "Alle tekniske parametre på hjemmesiden og i PDF-databladet."
     },
     "clearTerms": {
       "title": "Klare vilkår",
